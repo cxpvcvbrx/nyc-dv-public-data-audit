@@ -1,5 +1,11 @@
 # Development Log & Milestone Tracking
 
+## [2026-11-24] - Public data dashboard (branch `claude/dv-dashboard`)
+* **What:** `docs/dashboard/index.html`, a self-contained bilingual (English/Spanish) dashboard of the cleaned public tables: hotline calls, NYPD domestic incident reports (citywide and by borough), Family Justice Center civil visits, the 2022 Pets in Shelter figures, and 311 animal-abuse complaints by year. Every chart has a table view.
+* **How:** `scripts/build_dashboard.py` reads only committed public tables (never `raw/`, never writes `processed/`), computes every number, and inlines it into `docs/dashboard/dashboard.template.html`. Hidden cells stay hidden and are drawn as dashed outlines; borough is the finest level; no ZIP map because 2,961 of 5,539 ZIP cells are hidden.
+* **Data checks found:** the 2002 citywide total of all DV incident reports (22,492) does not match its borough sum (222,492), so 2002 is left out of that series; the 2023 Family Justice Center citywide figure is 20 below its borough sum and is shown as published.
+* **Not done (owner):** GitHub Pages and a README link wait until the repository is public. Made by Claude (cloud coding session).
+
 ## [2026-11-24] - Fresh repository (Gate 1 closed for this repository)
 * **Owner decision:** GitHub Support did not answer the request to purge pull-request refs, so the owner chose to start a fresh repository instead.
 * **What was done:** one commit holding the tree of the earlier `main` plus the README pass (earlier pull request 29). No other branches, no tags, no pull-request refs and no earlier history were carried over. Made by Claude (cloud coding session); the repository is private.
