@@ -186,7 +186,7 @@ def privacy_panel():
 
 # Pet-inclusive domestic violence shelter in NYC. Published figures from New York State Senate Resolution
 # J1066 of 2023 (adopted 2023-05-23), https://www.nysenate.gov/legislation/bills/2023/J1066, read 2026-11-24.
-# Logged in docs/SOURCE_REGISTER.md (S4). No shelter names or locations are recorded.
+# Visit logged in docs/SOURCE_REGISTER.md row S4 (added on the source-register branch, PR 4). No shelter names or locations are recorded.
 PALS_2023 = {"shelters": 10, "units": 304, "pets_served": 500, "year": 2023}
 
 
