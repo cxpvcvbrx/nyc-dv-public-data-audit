@@ -95,6 +95,18 @@ class ContractsTest(unittest.TestCase):
         self.assertFalse(out["agency"].str.contains("\x1a").any())
         self.assertTrue(out["year"].eq(2024).all())
 
+    def test_vendor_with_date_time_or_contact_is_masked(self):
+        raw = contracts_raw()
+        raw.loc[7, "vendorname"] = "Road Co 10:30 shift"
+        raw.loc[6, "vendorname"] = "Bench Co since 2019-04-01"
+        raw.loc[5, "vendorname"] = "Other Org 2 call 212-555-0100"
+        p.read_raw = lambda name: raw
+        p.process_contracts()  # would raise SystemExit (rules A and C) without the mask
+        _, out = p.PENDING[-1]
+        masked = out["vendor"].eq("[vendor withheld: contains a date, time or contact detail]")
+        self.assertGreaterEqual(int(out.loc[masked, "awards"].sum()), 2)
+        self.assertFalse(out["vendor"].str.contains("10:30|2019-04-01|555", regex=True).any())
+
 
 class SecondarySuppressionTest(unittest.TestCase):
     def test_no_group_with_one_hidden_cell(self):

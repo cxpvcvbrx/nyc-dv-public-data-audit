@@ -440,6 +440,12 @@ def process_contracts():
     vendor = out["vendorname"].fillna("").astype(str)
     site_vendor = (sensitive | social) & (vendor.str.contains(SITE_VENDOR) | vendor.str.contains(ADDRESS))
     vendor = vendor.mask(site_vendor, "[vendor withheld: names a site]").replace("", "[vendor not listed]")
+    # A vendor name that holds a date, a time of day, an email address or a phone number is masked, so the
+    # guardrail (rules A and C) is met by removing the detail, not by loosening the check.
+    detail = (vendor.str.contains(DATETIME_VALUE, regex=True) | vendor.str.contains(TIME_VALUE, regex=True)
+              | vendor.str.contains(DATE_VALUE, regex=True) | vendor.str.contains(EMAIL_VALUE, regex=True)
+              | vendor.str.contains(PHONE_VALUE, regex=True))
+    vendor = vendor.mask(detail, "[vendor withheld: contains a date, time or contact detail]")
     totals = (pd.DataFrame({
                   "year": year_of(out["startdate"]),
                   "agency": out["agencyname"].fillna("[agency not listed]"),
@@ -454,7 +460,8 @@ def process_contracts():
               .reset_index(drop=True))
     totals["total_amount_usd"] = totals["total_amount_usd"].round(0).astype("Int64")
     log(f"  - contracts: published as totals only; {int(sensitive.sum()):,} DV/shelter/animal-related awards "
-        f"included in totals; {int(site_vendor.sum()):,} vendor names masked because they name a site")
+        f"included in totals; {int(site_vendor.sum()):,} vendor names masked because they name a site; "
+        f"{int(detail.sum()):,} masked because they contain a date, time or contact detail")
     write_public(totals, "city_contract_totals_by_agency_vendor_year.csv", src, len(df))
 
 
