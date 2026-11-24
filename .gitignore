@@ -79,3 +79,11 @@ outputs/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Private detailed layer (scripts/process_data.py --private-out, docs/ACCESS_PROTOCOL.md):
+# unsuppressed tables live in a separate private repository, never here. Check 1 also refuses them.
+*__private*
+PRIVATE_LAYER*
+PRIVATE_LOG*
+private_layer/
+/tables/

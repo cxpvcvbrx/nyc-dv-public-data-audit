@@ -20,7 +20,17 @@ Sanitization rules A-G (full text: docs/SANITIZATION_RULES.md):
 
 Usage (from the repo root):
     python scripts/process_data.py
+    python scripts/process_data.py --private-out ../nyc-dv-private-analysis
+
+Private mode (--private-out): writes the same aggregate tables with rule F (small-cell suppression)
+switched off, for the owner's private detailed layer (docs/ACCESS_PROTOCOL.md). Every other rule
+still applies: rules A, B, C, E and G and the FORBIDDEN column guardrail are unchanged, so the private
+tables never hold record keys, names, addresses, coordinates, exact times, demographics below borough
+level, or shelter data below borough level. Output goes only to <folder>/tables/ outside this
+repository, each file named *__private.csv; processed/ and its log are not touched, and the approved
+files in processed/ are skipped. Never copy private files into this repository (check 1 refuses them).
 """
+import argparse
 import re
 from pathlib import Path
 
@@ -30,6 +40,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw"
 OUT = ROOT / "processed" / "public"
 K_MIN = 5  # small-cell suppression threshold
+PRIVATE = None  # set by --private-out: folder of the private layer, outside this repository
+PRIVATE_SUFFIX = "__private.csv"
 
 # Column-name patterns that must never appear in a public file (rules A-C). Fail-safe: when in doubt, block.
 FORBIDDEN = re.compile(
@@ -90,6 +102,10 @@ def suppress(df, count_col="count", margins=()):
     hidden cell can be recovered by subtraction from a published total (owner decision on B2-08).
     `suppressed_reason` is "under 5" (true count 1-4) or "secondary" (true count 5 or more)."""
     df = df.copy()
+    if PRIVATE is not None:  # private layer: counts stay visible; same columns as the public table
+        df["suppressed"] = False
+        df["suppressed_reason"] = ""
+        return df
     small = df[count_col] < K_MIN
     df["suppressed"] = small
     df["suppressed_reason"] = small.map({True: "under 5", False: ""})
@@ -169,9 +185,16 @@ def write_public(df, name, source, rows_in):
         if c not in ID_COLUMNS and (text.str.contains(EMAIL_VALUE, regex=True).any()
                                     or text.str.contains(PHONE_VALUE, regex=True).any()):
             raise SystemExit(f"[BLOCKED] {name} column {c!r} contains an email address or phone number (rule A)")
-    if "count" in df.columns and (pd.to_numeric(df["count"], errors="coerce") < K_MIN).any():
-        raise SystemExit(f"[BLOCKED] {name} has a visible count below K_MIN (rule F)")
-    PENDING.append((OUT / name, df))
+    if PRIVATE is not None:
+        # The private layer holds aggregates only, never row-level data: a table with as many rows as
+        # its raw input is refused.
+        if rows_in > 100 and len(df) >= rows_in:
+            raise SystemExit(f"[BLOCKED] {name} has as many rows as its raw input; the private layer is aggregates only")
+        PENDING.append((PRIVATE / "tables" / name.replace(".csv", PRIVATE_SUFFIX), df))
+    else:
+        if "count" in df.columns and (pd.to_numeric(df["count"], errors="coerce") < K_MIN).any():
+            raise SystemExit(f"[BLOCKED] {name} has a visible count below K_MIN (rule F)")
+        PENDING.append((OUT / name, df))
     n_sup = int(df["suppressed"].sum()) if "suppressed" in df.columns else 0
     # Input totals are rounded to the nearest 100 so the log cannot be used to recover hidden cells (B2-08).
     log(f"- `{name}` <- `{source}`: about {int(round(rows_in, -2)):,} raw rows (rounded) -> {len(df):,} public rows"
@@ -417,6 +440,12 @@ def process_contracts():
     vendor = out["vendorname"].fillna("").astype(str)
     site_vendor = (sensitive | social) & (vendor.str.contains(SITE_VENDOR) | vendor.str.contains(ADDRESS))
     vendor = vendor.mask(site_vendor, "[vendor withheld: names a site]").replace("", "[vendor not listed]")
+    # A vendor name that holds a date, a time of day, an email address or a phone number is masked, so the
+    # guardrail (rules A and C) is met by removing the detail, not by loosening the check.
+    detail = (vendor.str.contains(DATETIME_VALUE, regex=True) | vendor.str.contains(TIME_VALUE, regex=True)
+              | vendor.str.contains(DATE_VALUE, regex=True) | vendor.str.contains(EMAIL_VALUE, regex=True)
+              | vendor.str.contains(PHONE_VALUE, regex=True))
+    vendor = vendor.mask(detail, "[vendor withheld: contains a date, time or contact detail]")
     totals = (pd.DataFrame({
                   "year": year_of(out["startdate"]),
                   "agency": out["agencyname"].fillna("[agency not listed]"),
@@ -431,7 +460,8 @@ def process_contracts():
               .reset_index(drop=True))
     totals["total_amount_usd"] = totals["total_amount_usd"].round(0).astype("Int64")
     log(f"  - contracts: published as totals only; {int(sensitive.sum()):,} DV/shelter/animal-related awards "
-        f"included in totals; {int(site_vendor.sum()):,} vendor names masked because they name a site")
+        f"included in totals; {int(site_vendor.sum()):,} vendor names masked because they name a site; "
+        f"{int(detail.sum()):,} masked because they contain a date, time or contact detail")
     write_public(totals, "city_contract_totals_by_agency_vendor_year.csv", src, len(df))
 
 
@@ -475,6 +505,10 @@ def _hide_small_in_groups(df, groups, marker="suppressed_cells"):
 
 
 def process_approved():
+    if PRIVATE is not None:
+        log("- SKIPPED approved files in processed/: they are already suppressed in place, so private mode "
+            "cannot recover their small counts")
+        return
     name = "endgbv_fact_sheet_clean_base.csv"
     path = APPROVED / name
     if path.exists():
@@ -539,8 +573,32 @@ def write_approved(df, path, count_cols, rows=None):
         f"{'cells' if 'suppressed' in df.columns else 'rows with hidden cells'})")
 
 
-def main():
-    log(f"# Sanitization log\n\nRun: {pd.Timestamp.now():%Y-%m-%d %H:%M}  |  small-cell threshold K_MIN = {K_MIN}\n")
+def private_folder(path):
+    """Resolve the private-layer folder and refuse one inside this repository."""
+    folder = Path(path).expanduser().resolve()
+    if folder == ROOT or ROOT in folder.parents:
+        raise SystemExit("[BLOCKED] --private-out must be a folder outside this repository "
+                         "(for example ../nyc-dv-private-analysis)")
+    return folder
+
+
+def write_private_marker(folder):
+    (folder / "PRIVATE_LAYER.md").write_text(
+        "# Private detailed layer\n\nGenerated by scripts/process_data.py --private-out. Small counts are "
+        "visible. Never publish these files and never copy them into the public repository. "
+        "See docs/ACCESS_PROTOCOL.md in the public repository.\n", encoding="utf-8")
+
+
+def main(argv=None):
+    global PRIVATE
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--private-out", metavar="FOLDER",
+                    help="write unsuppressed aggregate tables to FOLDER/tables/ (outside this repository)")
+    args = ap.parse_args(argv)
+    if args.private_out:
+        PRIVATE = private_folder(args.private_out)
+    mode = "PRIVATE (rule F off)" if PRIVATE is not None else f"small-cell threshold K_MIN = {K_MIN}"
+    log(f"# Sanitization log\n\nRun: {pd.Timestamp.now():%Y-%m-%d %H:%M}  |  {mode}\n")
     process_311_animal_abuse()
     process_311_animal_related()
     process_nypd_arrests()
@@ -549,11 +607,17 @@ def main():
     process_approved()
     # Every output passed its checks (a failure above stops the run before anything is written),
     # so the files and the log are written together and always agree.
-    OUT.mkdir(parents=True, exist_ok=True)
+    dest = PRIVATE / "tables" if PRIVATE is not None else OUT
+    dest.mkdir(parents=True, exist_ok=True)
     for path, df in PENDING:
         tmp = path.with_name(path.name + ".tmp")
         df.to_csv(tmp, index=False)
         tmp.replace(path)
+    if PRIVATE is not None:
+        write_private_marker(PRIVATE)
+        (dest / "PRIVATE_LOG.md").write_text("\n".join(LOG) + "\n", encoding="utf-8")
+        print(f"\nDone. Private files are in {dest}. Do not copy them into this repository.")
+        return
     (OUT / "SANITIZATION_LOG.md").write_text("\n".join(LOG) + "\n", encoding="utf-8")
     print(f"\nDone. Public files are in {OUT}")
 

@@ -4,7 +4,10 @@ from common import Report, tracked_files, main_wrapper
 
 PATTERNS = ["raw/*", "*/raw/*", "raw_opendata_*/*", "*.zip", "*/data.csv", "data.csv", "CL_RAW_*", "*/CL_RAW_*",
             "outputs/*", "*/outputs/*", "*.txt", "*.obsidian/*", "*/.obsidian/*", "DataAnalysisDV.Obsidian/*",
-            "obsidian_vault_data/nyc-dv-crisis-infrastructure/*", "raw/friction/*", "raw/disclosures/*"]
+            "obsidian_vault_data/nyc-dv-crisis-infrastructure/*", "raw/friction/*", "raw/disclosures/*",
+            # Private detailed layer (scripts/process_data.py --private-out): never in this repository.
+            "*__private*", "*/*__private*", "PRIVATE_LAYER*", "*/PRIVATE_LAYER*", "PRIVATE_LOG*", "*/PRIVATE_LOG*",
+            "private_layer/*", "*/private_layer/*", "tables/*"]
 VAULT_ALLOWED = {"obsidian_vault_data/dataset_audit_311_pets.md", "obsidian_vault_data/dataset_audit_nypd_arrests.md"}
 
 

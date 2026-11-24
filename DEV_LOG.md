@@ -6,6 +6,12 @@
 * **Data checks found:** the 2002 citywide total of all DV incident reports (22,492) does not match its borough sum (222,492), so 2002 is left out of that series; the 2023 Family Justice Center citywide figure is 20 below its borough sum and is shown as published.
 * **Not done (owner):** GitHub Pages and a README link wait until the repository is public. Made by Claude (cloud coding session).
 
+## [2026-11-24] - Private mode for the detailed layer (branch `feature/private-mode`)
+* **What:** `scripts/process_data.py --private-out <folder>` writes the same aggregate tables with rule F off, for the private detailed layer in `docs/ACCESS_PROTOCOL.md`. Rules A, B, C, E and G and the forbidden-column guardrail are unchanged.
+* **Separation:** output only outside this repository, named `*__private.csv`; `.gitignore` ignores those names and check 1 refuses them. Approved files in `processed/` are skipped in private mode.
+* **Tests:** 7 new offline tests (synthetic data only). Not run against raw data in a cloud session.
+* **Owner action:** run the command locally, review `PRIVATE_LOG.md`, then commit the tables to the private repository only.
+
 ## [2026-11-24] - Fresh repository (Gate 1 closed for this repository)
 * **Owner decision:** GitHub Support did not answer the request to purge pull-request refs, so the owner chose to start a fresh repository instead.
 * **What was done:** one commit holding the tree of the earlier `main` plus the README pass (earlier pull request 29). No other branches, no tags, no pull-request refs and no earlier history were carried over. Made by Claude (cloud coding session); the repository is private.
