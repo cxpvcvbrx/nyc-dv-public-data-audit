@@ -244,6 +244,12 @@ footer .wrap { padding-block: 0 32px; }
       </article>
 
       <article class="card">
+        <h2 data-i18n="pals_title"></h2>
+        <p class="finding" id="pals_finding"></p>
+        <p class="source" data-i18n-html="src_pals"></p>
+      </article>
+
+      <article class="card">
         <h2 data-i18n="petsq_title"></h2>
         <p class="finding" id="petsq_finding"></p>
         <ul class="legend" id="l_petsq"></ul>
@@ -317,7 +323,10 @@ footer .wrap { padding-block: 0 32px; }
       fjc_title: "Civil client visits to Family Justice Centers",
       fjc_finding: function () { return "Visits dropped <strong>" + pctAbs(H.fjc_change_2019_2020_pct) + "</strong> in 2020, from " + nf(H.fjc_2019) + " to " + nf(H.fjc_2020) + ", and reached their highest level, " + nf(H.fjc_peak.value) + ", in " + H.fjc_peak.year + "."; },
       fjc_series: "Civil client visits",
-      pets_title: "People who came to City shelter with a pet, February to September 2022",
+      pets_title: "People who came to City homeless shelter with a pet, February to September 2022",
+      pals_title: "Domestic violence shelter where survivors can bring their pets",
+      pals_finding: function () { var p = H.pals; return "In May 2023, a New York State Senate resolution said the PALS program (People and Animals Living Safely), which lets survivors bring their pets into domestic violence shelter, had grown to <strong>" + nf(p.shelters) + " shelters with " + nf(p.units) + " apartment-style units</strong> across New York City, and that it served its " + nf(p.pets_served) + "th pet that year. No source we could use publishes waitlists, wait times, or how many survivors were turned away because of a pet, so this page cannot show whether these places meet the need. The figures may have changed since " + p.year + "."; },
+      src_pals: 'Source: New York State Senate Resolution J1066 of 2023, adopted May 23, 2023, <a href="https://www.nysenate.gov/legislation/bills/2023/J1066">nysenate.gov</a>. Read on November 24, 2026.',
       pets_finding: function () { var p = H.pets_annual; return "From February 1 to September 30, 2022, the questionnaire's first eight months, <strong>" + nf(p.had_pet) + "</strong> of " + nf(p.applicants) + " shelter applicants had a pet. <strong>" + H.pets_would_enter_share_pct + "%</strong> of them (" + p.would_enter_with_pet + ") said they would have entered shelter with the pet if it were allowed, and " + p.forgo_shelter + " chose to go without shelter. This row is an eight-month total, so it is not added to the quarters below, and it is still being checked by hand against the City's PDF report."; },
       p_had: "Had a pet", p_would: "Would have entered with the pet if allowed", p_regain: "Planned to get the pet back after shelter", p_forgo: "Chose to go without shelter",
       petsq_title: "Shelter applicants with a pet, by quarter",
@@ -384,7 +393,10 @@ footer .wrap { padding-block: 0 32px; }
       fjc_title: "Visitas civiles a los Centros de Justicia Familiar",
       fjc_finding: function () { return "Las visitas bajaron un <strong>" + pctAbs(H.fjc_change_2019_2020_pct) + "</strong> en 2020, de " + nf(H.fjc_2019) + " a " + nf(H.fjc_2020) + ", y llegaron a su nivel más alto, " + nf(H.fjc_peak.value) + ", en " + H.fjc_peak.year + "."; },
       fjc_series: "Visitas civiles",
-      pets_title: "Personas que llegaron a un albergue de la Ciudad con mascota, febrero a septiembre de 2022",
+      pets_title: "Personas que llegaron a un albergue para personas sin hogar de la Ciudad con mascota, febrero a septiembre de 2022",
+      pals_title: "Albergues de violencia doméstica donde las personas sobrevivientes pueden llevar a sus mascotas",
+      pals_finding: function () { var p = H.pals; return "En mayo de 2023, una resolución del Senado del Estado de Nueva York dijo que el programa PALS (People and Animals Living Safely), que permite a las personas sobrevivientes llevar a sus mascotas al albergue de violencia doméstica, había crecido a <strong>" + nf(p.shelters) + " albergues con " + nf(p.units) + " unidades tipo apartamento</strong> en la Ciudad de Nueva York, y que ese año atendió a su mascota número " + nf(p.pets_served) + ". Ninguna fuente que pudimos usar publica listas de espera, tiempos de espera ni cuántas personas sobrevivientes quedaron sin albergue por tener mascota, así que esta página no puede mostrar si estos lugares cubren la necesidad. Las cifras pueden haber cambiado desde " + p.year + "."; },
+      src_pals: 'Fuente: Resolución J1066 de 2023 del Senado del Estado de Nueva York, aprobada el 23 de mayo de 2023, <a href="https://www.nysenate.gov/legislation/bills/2023/J1066">nysenate.gov</a>. Consultada el 24 de noviembre de 2026.',
       pets_finding: function () { var p = H.pets_annual; return "Del 1 de febrero al 30 de septiembre de 2022, los primeros ocho meses del cuestionario, <strong>" + nf(p.had_pet) + "</strong> de " + nf(p.applicants) + " solicitantes de albergue tenían mascota. El <strong>" + H.pets_would_enter_share_pct + "%</strong> de ellas (" + p.would_enter_with_pet + ") dijo que habría entrado al albergue con su mascota si se lo permitieran, y " + p.forgo_shelter + " decidieron quedarse sin albergue. Esta fila suma ocho meses, así que no se suma a los trimestres de abajo, y todavía se está revisando a mano contra el informe PDF de la Ciudad."; },
       p_had: "Tenían mascota", p_would: "Habrían entrado con la mascota si se lo permitieran", p_regain: "Pensaban recuperar la mascota al salir", p_forgo: "Decidieron quedarse sin albergue",
       petsq_title: "Solicitantes de albergue con mascota, por trimestre",
@@ -683,7 +695,7 @@ footer .wrap { padding-block: 0 32px; }
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-html]").forEach(function (n) { n.innerHTML = t(n.getAttribute("data-i18n-html")); });
-    ["hot", "dir", "boro", "fjc", "reach", "fjcb", "prog", "pets", "petsq", "aa", "priv"].forEach(function (k) { document.getElementById(k + "_finding").innerHTML = t(k + "_finding"); });
+    ["hot", "dir", "boro", "fjc", "reach", "fjcb", "prog", "pets", "pals", "petsq", "aa", "priv"].forEach(function (k) { document.getElementById(k + "_finding").innerHTML = t(k + "_finding"); });
     document.getElementById("methods").innerHTML = t("methods");
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
   }

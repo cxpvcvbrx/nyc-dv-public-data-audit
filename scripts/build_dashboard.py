@@ -184,6 +184,12 @@ def privacy_panel():
     return out
 
 
+# Pet-inclusive domestic violence shelter in NYC. Published figures from New York State Senate Resolution
+# J1066 of 2023 (adopted 2023-05-23), https://www.nysenate.gov/legislation/bills/2023/J1066, read 2026-11-24.
+# Logged in docs/SOURCE_REGISTER.md (S4). No shelter names or locations are recorded.
+PALS_2023 = {"shelters": 10, "units": 304, "pets_served": 500, "year": 2023}
+
+
 def pct(a, b):
     return round((a - b) / b * 100, 1)
 
@@ -208,6 +214,7 @@ def headline_numbers(e, p, a):
         "fjc_latest": {"year": max(fjc), "value": fjc[max(fjc)]},
         "fjc_peak": {"year": max(fjc, key=fjc.get), "value": max(fjc.values())},
         "pets_annual": p["annual"],
+        "pals": PALS_2023,
         "pets_would_enter_share_pct": round(p["annual"]["would_enter_with_pet"] / p["annual"]["had_pet"] * 100),
         "aa_first": {"year": first_aa, "value": aa[first_aa]},
         "aa_last": {"year": last_aa, "value": aa[last_aa]},
