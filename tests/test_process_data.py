@@ -180,3 +180,72 @@ class AllOrNothingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrivateModeTest(unittest.TestCase):
+    """--private-out: rule F off, every other rule on, output only outside the repository."""
+
+    def setUp(self):
+        p.PENDING.clear()
+        p.LOG.clear()
+        self.tmp = tempfile.TemporaryDirectory()
+        p.PRIVATE = Path(self.tmp.name)
+
+    def tearDown(self):
+        p.PRIVATE = None
+        p.PENDING.clear()
+        self.tmp.cleanup()
+
+    def test_small_counts_stay_visible(self):
+        df = pd.DataFrame({"year": [2024, 2024, 2024], "borough": ["Bronx", "Bronx", "Queens"], "count": [2, 9, 3]})
+        out = p.suppress(df, margins=[["year"]])
+        self.assertEqual(out["count"].tolist(), [2, 9, 3])
+        self.assertFalse(out["suppressed"].any())
+        p.write_public(out, "x.csv", "test", 1000)
+        path, _ = p.PENDING[-1]
+        self.assertEqual(path, p.PRIVATE / "tables" / "x__private.csv")
+
+    def test_other_rules_still_block(self):
+        for df in (pd.DataFrame({"incident_address": ["x"], "count": [2]}),
+                   pd.DataFrame({"latitude": [40.8], "count": [2]}),
+                   pd.DataFrame({"year": [2024], "note": ["10:30"], "count": [2]}),
+                   pd.DataFrame({"year": [2024], "day": ["2024-01-15"], "count": [2]}),
+                   pd.DataFrame({"year": [2024], "agency": ["someone@example.org"], "count": [2]}),
+                   pd.DataFrame({"agegroup": ["18-24"], "boro_cd": ["101"], "count": [2]})):
+            with self.assertRaises(SystemExit):
+                p.write_public(df, "x.csv", "test", 1000)
+
+    def test_row_level_table_refused(self):
+        df = pd.DataFrame({"year": [2024] * 200, "borough": ["Bronx"] * 200, "count": [1] * 200})
+        with self.assertRaises(SystemExit):
+            p.write_public(df, "x.csv", "test", 200)
+
+    def test_folder_inside_repository_refused(self):
+        with self.assertRaises(SystemExit):
+            p.private_folder(p.ROOT / "processed")
+        with self.assertRaises(SystemExit):
+            p.private_folder(p.ROOT)
+        self.assertEqual(p.private_folder(self.tmp.name), Path(self.tmp.name).resolve())
+
+    def test_approved_files_skipped(self):
+        p.process_approved()
+        self.assertFalse(p.PENDING)
+
+    def test_public_mode_unchanged(self):
+        p.PRIVATE = None
+        with self.assertRaises(SystemExit):
+            p.write_public(pd.DataFrame({"year": [2024], "count": [3]}), "x.csv", "test", 1)
+        out = p.suppress(pd.DataFrame({"year": [2024, 2024], "count": [2, 9]}), margins=[["year"]])
+        self.assertTrue(out["suppressed"].all())
+
+
+class PrivatePathCheckTest(unittest.TestCase):
+    def test_check_1_refuses_private_files(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "checks"))
+        import fnmatch
+        import check_forbidden_paths as c
+        for path in ("tables/facilities_by_district_type__private.csv", "processed/public/x__private.csv",
+                     "PRIVATE_LAYER.md", "tables/PRIVATE_LOG.md", "private_layer/a.csv"):
+            self.assertTrue(any(fnmatch.fnmatch(path, pat) for pat in c.PATTERNS), path)
+        for path in ("processed/public/facilities_by_district_type.csv", "docs/ACCESS_PROTOCOL.md"):
+            self.assertFalse(any(fnmatch.fnmatch(path, pat) for pat in c.PATTERNS), path)
