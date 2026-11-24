@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NYC DV Public Data Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="Privacy-first dashboard of NYC public data on domestic violence services and survivors with pets. Counts under 5 are hidden.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <!--
+  No third-party requests: system fonts only, nothing is stored on the device.
   GENERATED FILE. Edit docs/dashboard/dashboard.template.html, then run:
       python scripts/build_dashboard.py
   Every number comes from that script, which reads only tables already published in this repo.
@@ -33,8 +32,8 @@
   --band: #10243a;
   --band-ink: #eef3f8;
   --band-ink-2: #b4c4d6;
-  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -68,6 +67,15 @@ header.band .wrap { padding-block: 28px 30px; display: grid; gap: 14px; }
 .eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-ink-2); }
 .lang { display: inline-flex; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 2px; }
 .lang button { font: 600 13px var(--font-body); color: var(--band-ink-2); background: transparent; border: 0; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.exit { position: fixed; z-index: 20; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); font: 600 13px var(--font-body); color: var(--band); background: var(--band-ink); border: 1px solid var(--band); border-radius: 999px; padding: 6px 14px; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+header.band .topline { padding-right: 190px; }
+@media (max-width: 560px) { header.band .topline { padding-right: 0; padding-top: 34px; } }
+.exit:focus-visible { outline-color: var(--band-ink); }
+.topright { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.minis { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+.mini { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.mini h3 { font-size: 13.5px; font-weight: 600; margin: 0; color: var(--ink); }
+.mini .sub { font-size: 12.5px; color: var(--ink-3); margin: 0; }
 .lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band); }
 h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.12; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; max-width: 24ch; }
 .lede { margin: 0; color: var(--band-ink-2); max-width: 68ch; font-size: 16px; }
@@ -90,6 +98,8 @@ main .wrap { padding-block: 24px 40px; display: grid; gap: 24px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
 .legend li { display: inline-flex; align-items: center; gap: 6px; }
 .key { width: 14px; height: 3px; border-radius: 2px; display: inline-block; vertical-align: middle; }
+.key.ring { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--s3); background: var(--surface); }
+.key.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--s1); }
 .key.hatch { height: 10px; width: 12px; border: 1px dashed var(--hidden-ink); background: transparent; }
 .chart { position: relative; width: 100%; min-width: 0; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -133,19 +143,26 @@ footer .wrap { padding-block: 0 32px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .prow { grid-template-columns: minmax(0, 1fr) 8rem; }
+  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .minis { grid-template-columns: minmax(0, 1fr); }
   .prow .meter { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<a class="exit" id="quick-exit" href="https://www.weather.gov/" data-i18n="exit">Leave this page quickly</a>
 <header class="band">
   <div class="wrap">
     <div class="topline">
       <span class="eyebrow" data-i18n="eyebrow"></span>
-      <div class="lang" role="group" aria-label="Language / Idioma">
-        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
-        <button type="button" id="lang-es" data-lang="es" aria-pressed="false">Español</button>
+      <div class="topright">
+        <div class="lang" role="group" aria-label="Language / Idioma">
+          <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" id="lang-es" data-lang="es" aria-pressed="false">Español</button>
+        </div>
       </div>
     </div>
     <h1 data-i18n="title"></h1>
@@ -193,6 +210,31 @@ footer .wrap { padding-block: 0 32px; }
         <p class="source" data-i18n="src_endgbv"></p>
       </article>
 
+      <article class="card wide">
+        <h2 data-i18n="reach_title"></h2>
+        <p class="finding" id="reach_finding"></p>
+        <div class="minis" id="c_reach"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_reach"></div></details>
+        <p class="source" data-i18n="src_reach"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="fjcb_title"></h2>
+        <p class="finding" id="fjcb_finding"></p>
+        <ul class="legend" id="l_fjcb"></ul>
+        <div class="chart" id="c_fjcb"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_fjcb"></div></details>
+        <p class="source" data-i18n="src_endgbv"></p>
+      </article>
+
+      <article class="card wide">
+        <h2 data-i18n="prog_title"></h2>
+        <p class="finding" id="prog_finding"></p>
+        <div class="minis" id="c_prog" style="--cols: 4"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_prog"></div></details>
+        <p class="source" data-i18n="src_endgbv"></p>
+      </article>
+
       <article class="card">
         <h2 data-i18n="pets_title"></h2>
         <p class="finding" id="pets_finding"></p>
@@ -233,7 +275,7 @@ footer .wrap { padding-block: 0 32px; }
 </main>
 <footer><div class="wrap" data-i18n-html="footer"></div></footer>
 
-<script id="dashboard-data" type="application/json">{"endgbv":{"hotline":[{"year":2002,"value":151276},{"year":2003,"value":147169},{"year":2004,"value":155375},{"year":2005,"value":124515},{"year":2006,"value":146612},{"year":2007,"value":123409},{"year":2008,"value":134903},{"year":2009,"value":140985},{"year":2010,"value":119177},{"year":2011,"value":114760},{"year":2012,"value":108131},{"year":2013,"value":99719},{"year":2015,"value":85172},{"year":2016,"value":83672},{"year":2017,"value":81759},{"year":2018,"value":81603},{"year":2019,"value":81406},{"year":2020,"value":93235},{"year":2021,"value":93753},{"year":2022,"value":85458},{"year":2023,"value":87985}],"hotline_missing_years":[2014],"dirs_all":[{"year":2006,"value":221071},{"year":2007,"value":229354},{"year":2008,"value":234988},{"year":2009,"value":250349},{"year":2010,"value":249440},{"year":2011,"value":257813},{"year":2012,"value":263207},{"year":2013,"value":284858},{"year":2014,"value":282648},{"year":2015,"value":279051}],"dirs_ipv":[{"year":2016,"value":91617},{"year":2017,"value":108821},{"year":2018,"value":111330},{"year":2019,"value":111917},{"year":2020,"value":105781},{"year":2021,"value":113059},{"year":2022,"value":119204},{"year":2023,"value":116878}],"dirs_fam":[{"year":2017,"value":81554},{"year":2018,"value":83662},{"year":2019,"value":80503},{"year":2020,"value":74595},{"year":2021,"value":76727},{"year":2022,"value":85109},{"year":2023,"value":89223}],"ipv_by_borough":[{"year":2016,"Bronx":22527,"Brooklyn":27966,"Manhattan":13900,"Queens":21398,"Staten Island":5826,"citywide":91617},{"year":2017,"Bronx":28269,"Brooklyn":32868,"Manhattan":17360,"Queens":23863,"Staten Island":6461,"citywide":108821},{"year":2018,"Bronx":29762,"Brooklyn":32560,"Manhattan":17783,"Queens":24577,"Staten Island":6648,"citywide":111330},{"year":2019,"Bronx":30665,"Brooklyn":32206,"Manhattan":18058,"Queens":24930,"Staten Island":6058,"citywide":111917},{"year":2020,"Bronx":29213,"Brooklyn":30348,"Manhattan":16424,"Queens":24138,"Staten Island":5658,"citywide":105781},{"year":2021,"Bronx":30458,"Brooklyn":33208,"Manhattan":18140,"Queens":25203,"Staten Island":6050,"citywide":113059},{"year":2022,"Bronx":32376,"Brooklyn":34481,"Manhattan":18446,"Queens":27292,"Staten Island":6609,"citywide":119204},{"year":2023,"Bronx":31286,"Brooklyn":33708,"Manhattan":17928,"Queens":27579,"Staten Island":6377,"citywide":116878}],"fjc_civil_visits":[{"year":2017,"value":45238},{"year":2018,"value":47700},{"year":2019,"value":43869},{"year":2020,"value":24612},{"year":2021,"value":42746},{"year":2022,"value":51498},{"year":2023,"value":49143}],"fjc_civil_visits_by_borough":[{"year":2017,"Bronx":9734,"Brooklyn":12106,"Manhattan":8178,"Queens":10434,"Staten Island":4786,"citywide":45238},{"year":2018,"Bronx":9172,"Brooklyn":12234,"Manhattan":9729,"Queens":9932,"Staten Island":6633,"citywide":47700},{"year":2019,"Bronx":8176,"Brooklyn":11161,"Manhattan":9174,"Queens":10274,"Staten Island":5084,"citywide":43869},{"year":2020,"Bronx":2669,"Brooklyn":4459,"Manhattan":5262,"Queens":8718,"Staten Island":3504,"citywide":24612},{"year":2021,"Bronx":7792,"Brooklyn":8267,"Manhattan":7938,"Queens":11995,"Staten Island":6754,"citywide":42746},{"year":2022,"Bronx":12888,"Brooklyn":11414,"Manhattan":9028,"Queens":11463,"Staten Island":6705,"citywide":51498},{"year":2023,"Bronx":11033,"Brooklyn":10492,"Manhattan":8931,"Queens":11906,"Staten Island":6801,"citywide":49143}],"quality_mismatches":[{"category":"DIRS","year":2002,"citywide":22492,"borough_sum":222492},{"category":"FJC_Total_Civil_Client_Visits","year":2023,"citywide":49143,"borough_sum":49163}]},"pets":{"annual":{"year":2022,"quarter":null,"applicants":31498,"had_pet":73,"would_enter_with_pet":52,"forgo_shelter":26,"intend_regain":31},"quarterly":[{"year":2023,"quarter":"Qtr 2","applicants":15371,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":0},{"year":2023,"quarter":"Qtr 3","applicants":15974,"had_pet":6,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":null},{"year":2023,"quarter":"Qtr 4","applicants":17256,"had_pet":34,"would_enter_with_pet":33,"forgo_shelter":17,"intend_regain":33},{"year":2024,"quarter":"Qtr 1","applicants":11651,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":null},{"year":2024,"quarter":"Qtr 2","applicants":12274,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2024,"quarter":"Qtr 3","applicants":11901,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2024,"quarter":"Qtr 4","applicants":11874,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 1","applicants":11901,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 2","applicants":11847,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 3","applicants":11704,"had_pet":10,"would_enter_with_pet":8,"forgo_shelter":null,"intend_regain":null},{"year":2025,"quarter":"Qtr 4","applicants":12727,"had_pet":10,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":10},{"year":2026,"quarter":"Qtr 1","applicants":12062,"had_pet":16,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":14},{"year":2026,"quarter":"Qtr 2","applicants":12118,"had_pet":17,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":15}]},"animal_abuse_311":[{"year":2020,"Bronx":1310,"Brooklyn":2118,"Manhattan":1189,"Queens":1792,"Staten Island":481,"citywide":6890,"hidden_cells":2},{"year":2021,"Bronx":1098,"Brooklyn":2276,"Manhattan":1284,"Queens":1741,"Staten Island":389,"citywide":6788,"hidden_cells":4},{"year":2022,"Bronx":1296,"Brooklyn":2436,"Manhattan":1242,"Queens":2031,"Staten Island":422,"citywide":7427,"hidden_cells":2},{"year":2023,"Bronx":1599,"Brooklyn":2407,"Manhattan":1310,"Queens":2063,"Staten Island":560,"citywide":7939,"hidden_cells":2},{"year":2024,"Bronx":1862,"Brooklyn":2689,"Manhattan":1967,"Queens":2396,"Staten Island":688,"citywide":9602,"hidden_cells":2},{"year":2025,"Bronx":2150,"Brooklyn":3233,"Manhattan":1882,"Queens":2551,"Staten Island":628,"citywide":10444,"hidden_cells":2}],"privacy":[{"table":"animal_abuse_311_by_precinct_year","rows":564,"hidden":18},{"table":"animal_abuse_311_by_zip_year","rows":5539,"hidden":2961},{"table":"animal_related_311_by_community_board_year","rows":2330,"hidden":1393},{"table":"facilities_by_district_type","rows":2105,"hidden":1799},{"table":"nypd_animal_crime_arrests_by_borough_year","rows":12,"hidden":10},{"table":"nypd_arrests_by_precinct_offense_year","rows":4254,"hidden":1382},{"table":"nypd_arrests_demographics_by_borough_year","rows":7049,"hidden":3456}],"headline":{"hotline_first":{"year":2002,"value":151276},"hotline_2019":81406,"hotline_2020":93235,"hotline_change_2019_2020_pct":14.5,"hotline_change_first_2019_pct":-46.2,"ipv_2019":111917,"ipv_2020":105781,"ipv_change_2019_2020_pct":-5.5,"ipv_latest":{"year":2023,"value":116878},"fam_latest":{"year":2023,"value":89223},"hotline_latest":{"year":2023,"value":87985},"fjc_2019":43869,"fjc_2020":24612,"fjc_change_2019_2020_pct":-43.9,"fjc_latest":{"year":2023,"value":49143},"fjc_peak":{"year":2022,"value":51498},"pets_annual":{"year":2022,"quarter":null,"applicants":31498,"had_pet":73,"would_enter_with_pet":52,"forgo_shelter":26,"intend_regain":31},"pets_would_enter_share_pct":71,"aa_first":{"year":2020,"value":6890},"aa_last":{"year":2025,"value":10444},"aa_change_pct":51.6},"k_min":5}</script>
+<script id="dashboard-data" type="application/json">{"endgbv":{"hotline":[{"year":2002,"value":151276},{"year":2003,"value":147169},{"year":2004,"value":155375},{"year":2005,"value":124515},{"year":2006,"value":146612},{"year":2007,"value":123409},{"year":2008,"value":134903},{"year":2009,"value":140985},{"year":2010,"value":119177},{"year":2011,"value":114760},{"year":2012,"value":108131},{"year":2013,"value":99719},{"year":2015,"value":85172},{"year":2016,"value":83672},{"year":2017,"value":81759},{"year":2018,"value":81603},{"year":2019,"value":81406},{"year":2020,"value":93235},{"year":2021,"value":93753},{"year":2022,"value":85458},{"year":2023,"value":87985}],"hotline_missing_years":[2014],"dirs_all":[{"year":2006,"value":221071},{"year":2007,"value":229354},{"year":2008,"value":234988},{"year":2009,"value":250349},{"year":2010,"value":249440},{"year":2011,"value":257813},{"year":2012,"value":263207},{"year":2013,"value":284858},{"year":2014,"value":282648},{"year":2015,"value":279051}],"dirs_ipv":[{"year":2016,"value":91617},{"year":2017,"value":108821},{"year":2018,"value":111330},{"year":2019,"value":111917},{"year":2020,"value":105781},{"year":2021,"value":113059},{"year":2022,"value":119204},{"year":2023,"value":116878}],"dirs_fam":[{"year":2017,"value":81554},{"year":2018,"value":83662},{"year":2019,"value":80503},{"year":2020,"value":74595},{"year":2021,"value":76727},{"year":2022,"value":85109},{"year":2023,"value":89223}],"ipv_by_borough":[{"year":2016,"Bronx":22527,"Brooklyn":27966,"Manhattan":13900,"Queens":21398,"Staten Island":5826,"citywide":91617},{"year":2017,"Bronx":28269,"Brooklyn":32868,"Manhattan":17360,"Queens":23863,"Staten Island":6461,"citywide":108821},{"year":2018,"Bronx":29762,"Brooklyn":32560,"Manhattan":17783,"Queens":24577,"Staten Island":6648,"citywide":111330},{"year":2019,"Bronx":30665,"Brooklyn":32206,"Manhattan":18058,"Queens":24930,"Staten Island":6058,"citywide":111917},{"year":2020,"Bronx":29213,"Brooklyn":30348,"Manhattan":16424,"Queens":24138,"Staten Island":5658,"citywide":105781},{"year":2021,"Bronx":30458,"Brooklyn":33208,"Manhattan":18140,"Queens":25203,"Staten Island":6050,"citywide":113059},{"year":2022,"Bronx":32376,"Brooklyn":34481,"Manhattan":18446,"Queens":27292,"Staten Island":6609,"citywide":119204},{"year":2023,"Bronx":31286,"Brooklyn":33708,"Manhattan":17928,"Queens":27579,"Staten Island":6377,"citywide":116878}],"fjc_civil_visits":[{"year":2017,"value":45238},{"year":2018,"value":47700},{"year":2019,"value":43869},{"year":2020,"value":24612},{"year":2021,"value":42746},{"year":2022,"value":51498},{"year":2023,"value":49143}],"fjc_civil_visits_by_borough":[{"year":2017,"Bronx":9734,"Brooklyn":12106,"Manhattan":8178,"Queens":10434,"Staten Island":4786,"citywide":45238},{"year":2018,"Bronx":9172,"Brooklyn":12234,"Manhattan":9729,"Queens":9932,"Staten Island":6633,"citywide":47700},{"year":2019,"Bronx":8176,"Brooklyn":11161,"Manhattan":9174,"Queens":10274,"Staten Island":5084,"citywide":43869},{"year":2020,"Bronx":2669,"Brooklyn":4459,"Manhattan":5262,"Queens":8718,"Staten Island":3504,"citywide":24612},{"year":2021,"Bronx":7792,"Brooklyn":8267,"Manhattan":7938,"Queens":11995,"Staten Island":6754,"citywide":42746},{"year":2022,"Bronx":12888,"Brooklyn":11414,"Manhattan":9028,"Queens":11463,"Staten Island":6705,"citywide":51498},{"year":2023,"Bronx":11033,"Brooklyn":10492,"Manhattan":8931,"Queens":11906,"Staten Island":6801,"citywide":49143}],"hope_unique_visitors":[{"year":2019,"value":28300},{"year":2020,"value":89000},{"year":2021,"value":18200},{"year":2022,"value":54300},{"year":2023,"value":37332}],"fjc_unique_clients":[{"year":2019,"value":15040},{"year":2020,"value":11421},{"year":2021,"value":13272},{"year":2022,"value":15906},{"year":2023,"value":16059}],"fjc_unique_clients_by_borough":[{"year":2019,"Bronx":2902,"Brooklyn":4478,"Manhattan":2510,"Queens":3634,"Staten Island":1516,"citywide":15040},{"year":2020,"Bronx":1618,"Brooklyn":2703,"Manhattan":1730,"Queens":4003,"Staten Island":1367,"citywide":11421},{"year":2021,"Bronx":2193,"Brooklyn":2939,"Manhattan":1932,"Queens":4558,"Staten Island":1650,"citywide":13272},{"year":2022,"Bronx":3637,"Brooklyn":3574,"Manhattan":2412,"Queens":4600,"Staten Island":1683,"citywide":15906},{"year":2023,"Bronx":4180,"Brooklyn":3427,"Manhattan":2312,"Queens":4445,"Staten Island":1695,"citywide":16059}],"programs":{"rapp_students":[{"year":2021,"value":22369},{"year":2022,"value":43246},{"year":2023,"value":35833}],"home_pers":[{"year":2021,"value":26},{"year":2022,"value":606},{"year":2023,"value":1446}],"fjc_mental_health":[{"year":2021,"value":209},{"year":2022,"value":262},{"year":2023,"value":237}],"immigration_legal":[{"year":2021,"value":189},{"year":2022,"value":134},{"year":2023,"value":176}]},"quality_mismatches":[{"category":"DIRS","year":2002,"citywide":22492,"borough_sum":222492},{"category":"FJC_Total_Civil_Client_Visits","year":2023,"citywide":49143,"borough_sum":49163}]},"pets":{"annual":{"year":2022,"quarter":null,"applicants":31498,"had_pet":73,"would_enter_with_pet":52,"forgo_shelter":26,"intend_regain":31},"quarterly":[{"year":2023,"quarter":"Qtr 2","applicants":15371,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":0},{"year":2023,"quarter":"Qtr 3","applicants":15974,"had_pet":6,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":null},{"year":2023,"quarter":"Qtr 4","applicants":17256,"had_pet":34,"would_enter_with_pet":33,"forgo_shelter":17,"intend_regain":33},{"year":2024,"quarter":"Qtr 1","applicants":11651,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":null},{"year":2024,"quarter":"Qtr 2","applicants":12274,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2024,"quarter":"Qtr 3","applicants":11901,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2024,"quarter":"Qtr 4","applicants":11874,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 1","applicants":11901,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 2","applicants":11847,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 3","applicants":11704,"had_pet":10,"would_enter_with_pet":8,"forgo_shelter":null,"intend_regain":null},{"year":2025,"quarter":"Qtr 4","applicants":12727,"had_pet":10,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":10},{"year":2026,"quarter":"Qtr 1","applicants":12062,"had_pet":16,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":14},{"year":2026,"quarter":"Qtr 2","applicants":12118,"had_pet":17,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":15}]},"animal_abuse_311":[{"year":2020,"Bronx":1310,"Brooklyn":2118,"Manhattan":1189,"Queens":1792,"Staten Island":481,"citywide":6890,"hidden_cells":2},{"year":2021,"Bronx":1098,"Brooklyn":2276,"Manhattan":1284,"Queens":1741,"Staten Island":389,"citywide":6788,"hidden_cells":4},{"year":2022,"Bronx":1296,"Brooklyn":2436,"Manhattan":1242,"Queens":2031,"Staten Island":422,"citywide":7427,"hidden_cells":2},{"year":2023,"Bronx":1599,"Brooklyn":2407,"Manhattan":1310,"Queens":2063,"Staten Island":560,"citywide":7939,"hidden_cells":2},{"year":2024,"Bronx":1862,"Brooklyn":2689,"Manhattan":1967,"Queens":2396,"Staten Island":688,"citywide":9602,"hidden_cells":2},{"year":2025,"Bronx":2150,"Brooklyn":3233,"Manhattan":1882,"Queens":2551,"Staten Island":628,"citywide":10444,"hidden_cells":2}],"privacy":[{"table":"animal_abuse_311_by_precinct_year","rows":564,"hidden":18},{"table":"animal_abuse_311_by_zip_year","rows":5539,"hidden":2961},{"table":"animal_related_311_by_community_board_year","rows":2330,"hidden":1393},{"table":"facilities_by_district_type","rows":2105,"hidden":1799},{"table":"nypd_animal_crime_arrests_by_borough_year","rows":12,"hidden":10},{"table":"nypd_arrests_by_precinct_offense_year","rows":4254,"hidden":1382},{"table":"nypd_arrests_demographics_by_borough_year","rows":7049,"hidden":3456}],"headline":{"hotline_first":{"year":2002,"value":151276},"hotline_2019":81406,"hotline_2020":93235,"hotline_change_2019_2020_pct":14.5,"hotline_change_first_2019_pct":-46.2,"ipv_2019":111917,"ipv_2020":105781,"ipv_change_2019_2020_pct":-5.5,"ipv_latest":{"year":2023,"value":116878},"fam_latest":{"year":2023,"value":89223},"hotline_latest":{"year":2023,"value":87985},"fjc_2019":43869,"fjc_2020":24612,"fjc_change_2019_2020_pct":-43.9,"fjc_latest":{"year":2023,"value":49143},"fjc_peak":{"year":2022,"value":51498},"pets_annual":{"year":2022,"quarter":null,"applicants":31498,"had_pet":73,"would_enter_with_pet":52,"forgo_shelter":26,"intend_regain":31},"pets_would_enter_share_pct":71,"aa_first":{"year":2020,"value":6890},"aa_last":{"year":2025,"value":10444},"aa_change_pct":51.6,"hope_2019":28300,"hope_2020":89000,"hope_ratio_2020_2019":3.1,"hope_2021":18200,"hope_latest":{"year":2023,"value":37332},"fju_2019":15040,"fju_2020":11421,"fju_change_2019_2020_pct":-24.1,"fju_latest":{"year":2023,"value":16059},"fju_change_2019_latest_pct":6.8,"fjcb_first_year":2019,"fjcb_last_year":2023,"fjcb_change_pct":{"Bronx":44.0,"Brooklyn":-23.5,"Manhattan":-7.9,"Queens":22.3,"Staten Island":11.8},"rapp_latest":{"year":2023,"value":35833},"pers_first":{"year":2021,"value":26},"pers_last":{"year":2023,"value":1446}},"k_min":5}</script>
 <script>
 (function () {
   "use strict";
@@ -241,12 +283,13 @@ footer .wrap { padding-block: 0 32px; }
   var H = D.headline;
   var REPO = "https://github.com/cxpvcvbrx/nyc-dv-public-data-audit/blob/main/";
   var BOROS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"];
+  /* The language choice is not saved anywhere: a DV page should leave no trace on the device. */
   var lang = "en";
-  try { var saved = localStorage.getItem("dvdash-lang"); if (saved === "es" || saved === "en") lang = saved; } catch (e) {}
 
   function nf(v, opts) { return new Intl.NumberFormat(lang === "es" ? "es-US" : "en-US", opts || {}).format(v); }
   function pctAbs(v) { return nf(Math.abs(v), { maximumFractionDigits: 1 }) + "%"; }
-  function compact(v) { return v >= 10000 ? nf(v / 1000, { maximumFractionDigits: 0 }) + "K" : nf(v); }
+  function compact(v) { return v >= 10000 ? nf(v / 1000, { maximumFractionDigits: v % 1000 ? 1 : 0 }) + "K" : nf(v); }
+  function joinList(arr, and) { return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " " + and + " " + arr[arr.length - 1]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   var T = {
@@ -260,7 +303,7 @@ footer .wrap { padding-block: 0 32px; }
       src_pets: 'Source: Local Law 97 of 2021 Pets in Shelter Report (NYC Department of Homeless Services), NYC Open Data <a href="https://data.cityofnewyork.us/d/5nux-zfmw">5nux-zfmw</a>. Answers are given by applicants. See <a href="' + REPO + 'docs/findings/FINDING_04_data_integrity.md">Finding 4</a> for how this file compares with the City\'s PDF reports.',
       src_311: 'Source: NYC 311 Service Requests, NYPD animal-abuse complaints, 2020 to 2025, from this repo\'s precinct table. 2026 is left out because the extract ends on March 16, 2026. See <a href="' + REPO + 'docs/findings/FINDING_07_dv_vs_animal_reports.md">Finding 7</a> for how these compare with domestic incident reports.',
       kpi_ipv: "Police reports of partner violence", kpi_hot: "Calls to the City's DV hotline", kpi_fjc: "Civil visits to Family Justice Centers", kpi_pet: "Shelter applicants who had a pet",
-      kpi_pet_note: function (y, n) { return "in " + y + " · " + n + " would have come in with the pet if allowed"; },
+      kpi_pet_note: function (y, n) { return "Feb to Sep " + y + " · " + n + " would have come in with the pet if allowed"; },
       in_year: function (y) { return "in " + y; },
       hot_title: "Calls to the City's DV hotline, 2002 to 2023",
       hot_finding: function () { return "Calls fell by about <strong>" + pctAbs(H.hotline_change_first_2019_pct) + "</strong> from " + H.hotline_first.year + " to 2019, then rose <strong>" + pctAbs(H.hotline_change_2019_2020_pct) + "</strong> in 2020, the first pandemic year. 2014 is missing from the fact sheet, so the line has a gap there."; },
@@ -274,8 +317,8 @@ footer .wrap { padding-block: 0 32px; }
       fjc_title: "Civil client visits to Family Justice Centers",
       fjc_finding: function () { return "Visits dropped <strong>" + pctAbs(H.fjc_change_2019_2020_pct) + "</strong> in 2020, from " + nf(H.fjc_2019) + " to " + nf(H.fjc_2020) + ", and reached their highest level, " + nf(H.fjc_peak.value) + ", in " + H.fjc_peak.year + "."; },
       fjc_series: "Civil client visits",
-      pets_title: "People who came to City shelter with a pet, 2022",
-      pets_finding: function () { var p = H.pets_annual; return "Of " + nf(p.applicants) + " shelter applicants in 2022, <strong>" + nf(p.had_pet) + "</strong> had a pet. <strong>" + H.pets_would_enter_share_pct + "%</strong> of them (" + p.would_enter_with_pet + ") said they would have entered shelter with the pet if it were allowed, and " + p.forgo_shelter + " chose to go without shelter."; },
+      pets_title: "People who came to City shelter with a pet, February to September 2022",
+      pets_finding: function () { var p = H.pets_annual; return "From February 1 to September 30, 2022, the questionnaire's first eight months, <strong>" + nf(p.had_pet) + "</strong> of " + nf(p.applicants) + " shelter applicants had a pet. <strong>" + H.pets_would_enter_share_pct + "%</strong> of them (" + p.would_enter_with_pet + ") said they would have entered shelter with the pet if it were allowed, and " + p.forgo_shelter + " chose to go without shelter. This row is an eight-month total, so it is not added to the quarters below, and it is still being checked by hand against the City's PDF report."; },
       p_had: "Had a pet", p_would: "Would have entered with the pet if allowed", p_regain: "Planned to get the pet back after shelter", p_forgo: "Chose to go without shelter",
       petsq_title: "Shelter applicants with a pet, by quarter",
       petsq_finding: function () { return "Most quarters are hidden. When a count is under 5, or could be worked out from other cells, it is left blank, so a hidden quarter is not a zero."; },
@@ -297,10 +340,24 @@ footer .wrap { padding-block: 0 32px; }
           "<p><strong>Years only.</strong> Time is reduced to the year, or to the quarter where the City reports by quarter. The fact sheet is published yearly.</p>",
           "<p><strong>Data checks.</strong> The build script compares each citywide total with its borough sum: " + dq + ".</p>",
           "<p><strong>Counts are not rates.</strong> Reports and calls depend on who reports and how agencies count. A change in a count does not, by itself, show a change in how much harm happens.</p>",
-          "<p><strong>Accessibility.</strong> Every chart has a table view, a text summary above it, and labels that do not rely on color alone. The page follows your light or dark setting.</p>"
+          "<p><strong>Accessibility.</strong> Every chart has a table view, a text summary above it, and labels that do not rely on color alone. The page follows your light or dark setting.</p>",
+          "<p><strong>Nothing saved by this page.</strong> The page loads nothing from other sites, uses no cookies and saves nothing, not even the language choice. The browser still keeps its own history, so a private window or a device the other person cannot reach leaves less behind. The quick-exit button (or the Esc key) opens a weather page so the Back button does not return here.</p>",
+          "<p><strong>Left out.</strong> The fact sheet gives the same number of outreach events (111) for 2022 and 2023, so that series is not charted. Program counts are workshop participants or clients as the fact sheet names them; a person can be counted in more than one year.</p>"
         ].join("");
       },
       footer: 'Part of the <a href="' + REPO + 'README.md">NYC Domestic Violence Crisis Infrastructure public data audit</a> by Denise Cabral. Not legal advice. To report anything that could identify a person or a confidential place, follow <a href="' + REPO + 'SECURITY.md">SECURITY.md</a>, privately.',
+      exit: "Leave this page quickly",
+      pets_period: "Feb to Sep 2022",
+      reach_title: "How people reached help, 2019 to 2023",
+      reach_finding: function () { return "In 2020, Family Justice Centers saw <strong>" + pctAbs(H.fju_change_2019_2020_pct) + "</strong> fewer unique clients. In the same year, hotline calls rose <strong>" + pctAbs(H.hotline_change_2019_2020_pct) + "</strong>, and NYC HOPE, the City's online guide to help, had about <strong>" + nf(H.hope_ratio_2020_2019) + " times</strong> as many website visitors (" + nf(H.hope_2019) + " to " + nf(H.hope_2020) + "; " + nf(H.hope_2021) + " in 2021). The data does not show whether the same people moved from one service to another. By " + H.fju_latest.year + ", the centers served " + nf(H.fju_latest.value) + " unique clients, <strong>" + pctAbs(H.fju_change_2019_latest_pct) + " more</strong> than in 2019. Each panel has its own scale."; },
+      r_hot: "Calls to the City's DV hotline", r_hope: "NYC HOPE website, unique visitors", r_fju: "Family Justice Centers, unique civil clients",
+      src_reach: "Source: ENDGBV annual fact sheet, citywide totals as published. NYC HOPE visitor counts for 2019 to 2022 are published rounded to the hundred.",
+      fjcb_title: "Family Justice Center clients by borough, 2019 and 2023",
+      fjcb_finding: function () { var c = H.fjcb_change_pct; function f(b) { return (b === "Bronx" ? "the Bronx" : b) + " (" + (c[b] > 0 ? "+" : "−") + pctAbs(c[b]) + ")"; } var up = BOROS.filter(function (b) { return c[b] > 0; }), down = BOROS.filter(function (b) { return c[b] <= 0; }); var dn = joinList(down.map(f), "and"); var a = up.length ? "Centers in " + joinList(up.map(f), "and") + " served <strong>more unique clients</strong> in " + H.fjcb_last_year + " than in " + H.fjcb_first_year + ". " : ""; var bq = down.length ? (up.length ? dn.charAt(0).toUpperCase() + dn.slice(1) + " served fewer." : "Centers in " + dn + " served fewer unique clients in " + H.fjcb_last_year + " than in " + H.fjcb_first_year + ".") : ""; return a + bq + " These are counts at each borough's center, not rates, and the data does not show why they changed."; },
+      fjcb_a: function () { return String(H.fjcb_first_year); }, fjcb_b: function () { return String(H.fjcb_last_year); },
+      prog_title: "Prevention and support programs, 2021 to 2023",
+      prog_finding: function () { return "School workshops on healthy relationships had <strong>" + nf(H.rapp_latest.value) + "</strong> student participants in " + H.rapp_latest.year + ". Home+, which gives survivors a personal safety alarm that alerts people they choose, grew from " + nf(H.pers_first.value) + " clients in " + H.pers_first.year + " to <strong>" + nf(H.pers_last.value) + "</strong> in " + H.pers_last.year + ". Each panel has its own scale."; },
+      g_rapp: "Early RAPP: middle school student workshop participants", g_pers: "Home+: clients with a personal safety alarm", g_mh: "Family Justice Centers: mental health clients", g_imm: "Immigration legal help: unique clients",
       year: "Year", quarter: "Quarter", citywide: "Citywide", count: "Count"
     },
     es: {
@@ -313,7 +370,7 @@ footer .wrap { padding-block: 0 32px; }
       src_pets: 'Fuente: Informe de Mascotas en Albergues de la Ley Local 97 de 2021 (Departamento de Servicios para Personas sin Hogar de NYC), NYC Open Data <a href="https://data.cityofnewyork.us/d/5nux-zfmw">5nux-zfmw</a>. Las respuestas las dan las personas solicitantes. Vea el <a href="' + REPO + 'docs/findings/FINDING_04_data_integrity.md">Hallazgo 4</a> para comparar este archivo con los informes PDF de la Ciudad.',
       src_311: 'Fuente: solicitudes de servicio al 311 de NYC, quejas de maltrato animal atendidas por la NYPD, 2020 a 2025, según la tabla por precinto de este repositorio. Se deja fuera 2026 porque el extracto termina el 16 de marzo de 2026. Vea el <a href="' + REPO + 'docs/findings/FINDING_07_dv_vs_animal_reports.md">Hallazgo 7</a> para compararlas con los informes de incidentes domésticos.',
       kpi_ipv: "Denuncias policiales de violencia de pareja", kpi_hot: "Llamadas a la línea de ayuda de la Ciudad", kpi_fjc: "Visitas civiles a los Centros de Justicia Familiar", kpi_pet: "Solicitantes de albergue con mascota",
-      kpi_pet_note: function (y, n) { return "en " + y + " · " + n + " habrían entrado con su mascota si se lo permitieran"; },
+      kpi_pet_note: function (y, n) { return "feb. a sept. de " + y + " · " + n + " habrían entrado con su mascota si se lo permitieran"; },
       in_year: function (y) { return "en " + y; },
       hot_title: "Llamadas a la línea de ayuda de la Ciudad, 2002 a 2023",
       hot_finding: function () { return "Las llamadas bajaron cerca de un <strong>" + pctAbs(H.hotline_change_first_2019_pct) + "</strong> de " + H.hotline_first.year + " a 2019 y luego subieron un <strong>" + pctAbs(H.hotline_change_2019_2020_pct) + "</strong> en 2020, el primer año de la pandemia. Falta 2014 en la hoja informativa, por eso la línea se corta ahí."; },
@@ -327,8 +384,8 @@ footer .wrap { padding-block: 0 32px; }
       fjc_title: "Visitas civiles a los Centros de Justicia Familiar",
       fjc_finding: function () { return "Las visitas bajaron un <strong>" + pctAbs(H.fjc_change_2019_2020_pct) + "</strong> en 2020, de " + nf(H.fjc_2019) + " a " + nf(H.fjc_2020) + ", y llegaron a su nivel más alto, " + nf(H.fjc_peak.value) + ", en " + H.fjc_peak.year + "."; },
       fjc_series: "Visitas civiles",
-      pets_title: "Personas que llegaron a un albergue de la Ciudad con mascota, 2022",
-      pets_finding: function () { var p = H.pets_annual; return "De " + nf(p.applicants) + " solicitantes de albergue en 2022, <strong>" + nf(p.had_pet) + "</strong> tenían mascota. El <strong>" + H.pets_would_enter_share_pct + "%</strong> de ellas (" + p.would_enter_with_pet + ") dijo que habría entrado al albergue con su mascota si se lo permitieran, y " + p.forgo_shelter + " decidieron quedarse sin albergue."; },
+      pets_title: "Personas que llegaron a un albergue de la Ciudad con mascota, febrero a septiembre de 2022",
+      pets_finding: function () { var p = H.pets_annual; return "Del 1 de febrero al 30 de septiembre de 2022, los primeros ocho meses del cuestionario, <strong>" + nf(p.had_pet) + "</strong> de " + nf(p.applicants) + " solicitantes de albergue tenían mascota. El <strong>" + H.pets_would_enter_share_pct + "%</strong> de ellas (" + p.would_enter_with_pet + ") dijo que habría entrado al albergue con su mascota si se lo permitieran, y " + p.forgo_shelter + " decidieron quedarse sin albergue. Esta fila suma ocho meses, así que no se suma a los trimestres de abajo, y todavía se está revisando a mano contra el informe PDF de la Ciudad."; },
       p_had: "Tenían mascota", p_would: "Habrían entrado con la mascota si se lo permitieran", p_regain: "Pensaban recuperar la mascota al salir", p_forgo: "Decidieron quedarse sin albergue",
       petsq_title: "Solicitantes de albergue con mascota, por trimestre",
       petsq_finding: function () { return "La mayoría de los trimestres están ocultos. Cuando un conteo es menor de 5, o se podría deducir de otras celdas, queda en blanco; un trimestre oculto no es un cero."; },
@@ -350,10 +407,24 @@ footer .wrap { padding-block: 0 32px; }
           "<p><strong>Solo años.</strong> El tiempo se reduce al año, o al trimestre cuando la Ciudad informa por trimestre. La hoja informativa se publica cada año.</p>",
           "<p><strong>Revisión de datos.</strong> El programa compara cada total de la ciudad con la suma de sus condados: " + dq + ".</p>",
           "<p><strong>Conteos, no tasas.</strong> Las denuncias y las llamadas dependen de quién informa y de cómo cuentan las agencias. Un cambio en un conteo no muestra, por sí solo, un cambio en cuánto daño ocurre.</p>",
-          "<p><strong>Accesibilidad.</strong> Cada gráfico tiene una vista en tabla, un resumen en texto y etiquetas que no dependen solo del color. La página sigue su modo claro u oscuro.</p>"
+          "<p><strong>Accesibilidad.</strong> Cada gráfico tiene una vista en tabla, un resumen en texto y etiquetas que no dependen solo del color. La página sigue su modo claro u oscuro.</p>",
+          "<p><strong>Esta página no guarda nada.</strong> La página no carga nada de otros sitios, no usa cookies y no guarda nada, ni siquiera el idioma elegido. El navegador sí guarda su propio historial, así que una ventana privada o un dispositivo al que la otra persona no tenga acceso deja menos rastro. El botón de salida rápida (o la tecla Esc) abre una página del tiempo para que el botón Atrás no regrese aquí.</p>",
+          "<p><strong>Lo que se dejó fuera.</strong> La hoja informativa da el mismo número de eventos de divulgación (111) para 2022 y 2023, así que esa serie no se grafica. Los conteos de programas son participantes de talleres o clientes, como los nombra la hoja informativa; una persona puede contarse en más de un año.</p>"
         ].join("");
       },
       footer: 'Parte de la <a href="' + REPO + 'README.md">auditoría de datos públicos sobre la infraestructura de crisis de violencia doméstica de NYC</a>, de Denise Cabral. No es asesoría legal. Para avisar de algo que pueda identificar a una persona o un lugar confidencial, siga <a href="' + REPO + 'SECURITY.md">SECURITY.md</a>, en privado.',
+      exit: "Salir rápido de esta página",
+      pets_period: "feb. a sept. de 2022",
+      reach_title: "Cómo buscaron ayuda las personas, 2019 a 2023",
+      reach_finding: function () { return "En 2020, los Centros de Justicia Familiar tuvieron un <strong>" + pctAbs(H.fju_change_2019_2020_pct) + "</strong> menos de clientes únicos. Ese mismo año, las llamadas a la línea de ayuda subieron un <strong>" + pctAbs(H.hotline_change_2019_2020_pct) + "</strong> y el sitio web de NYC HOPE, la guía de ayuda en línea de la Ciudad, tuvo <strong>más del triple</strong> de visitantes (de " + nf(H.hope_2019) + " a " + nf(H.hope_2020) + "; " + nf(H.hope_2021) + " en 2021). Los datos no muestran si las mismas personas pasaron de un servicio a otro. En " + H.fju_latest.year + ", los centros atendieron a " + nf(H.fju_latest.value) + " clientes únicos, un <strong>" + pctAbs(H.fju_change_2019_latest_pct) + " más</strong> que en 2019. Cada panel tiene su propia escala."; },
+      r_hot: "Llamadas a la línea de ayuda de la Ciudad", r_hope: "Sitio web de NYC HOPE, visitantes únicos", r_fju: "Centros de Justicia Familiar, clientes civiles únicos",
+      src_reach: "Fuente: hoja informativa anual de la ENDGBV, totales de la ciudad tal como se publicaron. Las visitas a NYC HOPE de 2019 a 2022 se publican redondeadas a la centena.",
+      fjcb_title: "Clientes de los Centros de Justicia Familiar por condado, 2019 y 2023",
+      fjcb_finding: function () { var c = H.fjcb_change_pct; function f(b, de) { return (b === "Bronx" ? (de ? "del Bronx" : "el Bronx") : (de ? "de " + b : b)) + " (" + (c[b] > 0 ? "+" : "−") + pctAbs(c[b]) + ")"; } var up = BOROS.filter(function (b) { return c[b] > 0; }), down = BOROS.filter(function (b) { return c[b] <= 0; }); var dn = joinList(down.map(function (b) { return f(b, true); }), "y"); var a = up.length ? "Los centros " + joinList(up.map(function (b) { return f(b, true); }), "y") + " atendieron a <strong>más clientes únicos</strong> en " + H.fjcb_last_year + " que en " + H.fjcb_first_year + ". " : ""; var bq = down.length ? (up.length ? "Los " + dn + " atendieron a menos." : "Los centros " + dn + " atendieron a menos clientes únicos en " + H.fjcb_last_year + " que en " + H.fjcb_first_year + ".") : ""; return a + bq + " Son conteos del centro de cada condado, no tasas, y los datos no muestran por qué cambiaron."; },
+      fjcb_a: function () { return String(H.fjcb_first_year); }, fjcb_b: function () { return String(H.fjcb_last_year); },
+      prog_title: "Programas de prevención y apoyo, 2021 a 2023",
+      prog_finding: function () { return "Los talleres escolares sobre relaciones sanas tuvieron <strong>" + nf(H.rapp_latest.value) + "</strong> estudiantes participantes en " + H.rapp_latest.year + ". Home+, que da a las personas sobrevivientes una alarma personal que avisa a quienes ellas eligen, pasó de " + nf(H.pers_first.value) + " clientes en " + H.pers_first.year + " a <strong>" + nf(H.pers_last.value) + "</strong> en " + H.pers_last.year + ". Cada panel tiene su propia escala."; },
+      g_rapp: "Early RAPP: estudiantes de escuela intermedia en talleres", g_pers: "Home+: clientes con alarma personal", g_mh: "Centros de Justicia Familiar: clientes de salud mental", g_imm: "Ayuda legal de inmigración: clientes únicos",
       year: "Año", quarter: "Trimestre", citywide: "Toda la ciudad", count: "Conteo"
     }
   };
@@ -468,11 +539,47 @@ footer .wrap { padding-block: 0 32px; }
     });
   }
 
+  /* Dumbbell: two years per row; hollow dot = first year, filled dot = last year. items = [{label, a, b}] */
+  function dumbbell(host, cfg) {
+    host.innerHTML = "";
+    var W = Math.max(300, host.clientWidth), rowH = 34, labelW = Math.min(W * 0.28, 104), x0 = labelW + 12, Wb = W - x0 - 150;
+    var Hh = cfg.items.length * rowH + 4;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": cfg.aria }, host);
+    var xMax = niceMax(Math.max.apply(null, cfg.items.map(function (i) { return Math.max(i.a, i.b); })));
+    var X = function (v) { return x0 + v / xMax * Wb; };
+    var ca = cssVar("--s3"), cb = cssVar("--s1"), tip = tipFor(host);
+    cfg.items.forEach(function (it, i) {
+      var y = i * rowH + rowH / 2;
+      txt(svg, x0 - 10, y + 4, it.label, "lbl", "end");
+      el("line", { x1: x0, x2: x0 + Wb, y1: y, y2: y, "class": "gridline" }, svg);
+      el("line", { x1: X(it.a), x2: X(it.b), y1: y, y2: y, stroke: cb, "stroke-width": 2 }, svg);
+      el("circle", { cx: X(it.a), cy: y, r: 5, fill: cssVar("--surface"), stroke: ca, "stroke-width": 2 }, svg);
+      el("circle", { cx: X(it.b), cy: y, r: 5, fill: cb }, svg);
+      var ch = (it.b - it.a) / it.a * 100;
+      txt(svg, x0 + Wb + 10, y + 4, nf(it.a) + " → " + nf(it.b) + "  " + (ch > 0 ? "+" : "−") + nf(Math.abs(ch), { maximumFractionDigits: 1 }) + "%", "val");
+      var hitR = el("rect", { x: 0, y: i * rowH, width: W, height: rowH, fill: "transparent" }, svg);
+      var showTip = function () { var r = svg.getBoundingClientRect(); tip.innerHTML = "<strong>" + esc(it.label) + '</strong><div class="row"><span>' + esc(cfg.aLabel) + '</span><span class="num">' + nf(it.a) + '</span></div><div class="row"><span>' + esc(cfg.bLabel) + '</span><span class="num">' + nf(it.b) + "</span></div>"; tip.hidden = false; tip.style.left = Math.min(Math.max(X(it.b) / W * r.width, 90), r.width - 90) + "px"; tip.style.top = (y / Hh * r.height) + "px"; };
+      hitR.addEventListener("pointermove", showTip); hitR.addEventListener("pointerdown", showTip);
+      hitR.addEventListener("pointerleave", function () { tip.hidden = true; });
+    });
+  }
+
+  /* Small multiples: one small chart per series, each on its own scale. */
+  function minis(host, list, draw) {
+    host.innerHTML = "";
+    list.forEach(function (m) {
+      var box = document.createElement("div"); box.className = "mini";
+      var h = document.createElement("h3"); h.textContent = m.title; box.appendChild(h);
+      var c = document.createElement("div"); c.className = "chart"; box.appendChild(c);
+      host.appendChild(box); draw(c, m);
+    });
+  }
+
   function table(host, head, rows) {
     host.innerHTML = "<table><thead><tr>" + head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { return "<tr>" + r.map(function (c, i) { var hidden = c === null; var tag = i ? "td" : "th"; return "<" + tag + (i ? "" : ' scope="row"') + (hidden ? ' class="hid"' : "") + ">" + (hidden ? esc(t("hidden_short")) : esc(typeof c === "number" ? nf(c) : c)) + "</" + tag + ">"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
   }
-  function legend(host, items) { host.innerHTML = items.map(function (i) { return '<li><span class="key' + (i.hatch ? " hatch" : "") + '"' + (i.hatch ? "" : ' style="background:' + cssVar(i.color) + '"') + "></span>" + esc(i.label) + "</li>"; }).join(""); }
+  function legend(host, items) { host.innerHTML = items.map(function (i) { var cls = i.hatch ? " hatch" : i.shape ? " " + i.shape : ""; var st = (i.hatch || i.shape) ? "" : ' style="background:' + cssVar(i.color) + '"'; return '<li><span class="key' + cls + '"' + st + "></span>" + esc(i.label) + "</li>"; }).join(""); }
 
   /* ---------- Sections ---------- */
   var E = D.endgbv;
@@ -514,6 +621,24 @@ footer .wrap { padding-block: 0 32px; }
     var narrowQ = document.getElementById("c_petsq").clientWidth < 460;
     columns(document.getElementById("c_petsq"), { aria: t("petsq_title"), items: q, labelValues: true, twoLineX: true, showEvery: narrowQ ? 2 : 0 });
 
+    var reach = [{ title: t("r_hot"), pts: pts(E.hotline.filter(function (p) { return p.year >= 2019; })) },
+      { title: t("r_hope"), pts: pts(E.hope_unique_visitors) }, { title: t("r_fju"), pts: pts(E.fjc_unique_clients) }];
+    minis(document.getElementById("c_reach"), reach, function (c, m) {
+      lineChart(c, { aria: m.title, xMin: 2019, xMax: 2023, height: 170, labelLast: true, yMax: Math.max.apply(null, m.pts.map(function (p) { return p.y; })), series: [{ label: m.title, color: "--s1", points: m.pts }] });
+    });
+
+    legend(document.getElementById("l_fjcb"), [{ label: t("fjcb_a"), shape: "ring" }, { label: t("fjcb_b"), shape: "dot" }]);
+    var fb = {}; E.fjc_unique_clients_by_borough.forEach(function (r) { fb[r.year] = r; });
+    var fa = fb[H.fjcb_first_year], fz = fb[H.fjcb_last_year];
+    dumbbell(document.getElementById("c_fjcb"), { aria: t("fjcb_title"), aLabel: t("fjcb_a"), bLabel: t("fjcb_b"),
+      items: BOROS.map(function (b) { return { label: b, a: fa[b], b: fz[b] }; }).sort(function (x, y) { return y.b - x.b; }) });
+
+    var P = E.programs;
+    var prog = [{ title: t("g_rapp"), d: P.rapp_students }, { title: t("g_pers"), d: P.home_pers }, { title: t("g_mh"), d: P.fjc_mental_health }, { title: t("g_imm"), d: P.immigration_legal }];
+    minis(document.getElementById("c_prog"), prog, function (c, m) {
+      columns(c, { aria: m.title, height: 150, labelValues: true, items: m.d.map(function (p) { return { label: String(p.year), value: p.value }; }) });
+    });
+
     columns(document.getElementById("c_aa"), { aria: t("aa_title"), height: 230, labelValues: true, items: D.animal_abuse_311.map(function (r) { return { label: String(r.year), value: r.citywide }; }) });
   }
 
@@ -525,8 +650,13 @@ footer .wrap { padding-block: 0 32px; }
     table(document.getElementById("t_dirs"), [t("year"), t("s_all"), t("s_ipv"), t("s_fam")], Object.keys(yrs).sort().map(function (y) { return [y, cell(yrs[y].all), cell(yrs[y].ipv), cell(yrs[y].fam)]; }));
     table(document.getElementById("t_boro"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(E.ipv_by_borough));
     table(document.getElementById("t_fjc"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(E.fjc_civil_visits_by_borough));
+    var rv = {}; [["h", E.hotline], ["o", E.hope_unique_visitors], ["f", E.fjc_unique_clients]].forEach(function (s) { s[1].forEach(function (p) { if (p.year >= 2019) (rv[p.year] = rv[p.year] || {})[s[0]] = p.value; }); });
+    table(document.getElementById("t_reach"), [t("year"), t("r_hot"), t("r_hope"), t("r_fju")], Object.keys(rv).sort().map(function (y) { return [y, cell(rv[y].h), cell(rv[y].o), cell(rv[y].f)]; }));
+    table(document.getElementById("t_fjcb"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(E.fjc_unique_clients_by_borough));
+    var pv = {}; ["rapp_students", "home_pers", "fjc_mental_health", "immigration_legal"].forEach(function (k) { E.programs[k].forEach(function (p) { (pv[p.year] = pv[p.year] || {})[k] = p.value; }); });
+    table(document.getElementById("t_prog"), [t("year"), t("g_rapp"), t("g_pers"), t("g_mh"), t("g_imm")], Object.keys(pv).sort().map(function (y) { return [y, cell(pv[y].rapp_students), cell(pv[y].home_pers), cell(pv[y].fjc_mental_health), cell(pv[y].immigration_legal)]; }));
     var pa = D.pets.annual;
-    table(document.getElementById("t_pets"), ["2022", t("count")], [[t("p_had"), pa.had_pet], [t("p_would"), pa.would_enter_with_pet], [t("p_regain"), pa.intend_regain], [t("p_forgo"), pa.forgo_shelter]]);
+    table(document.getElementById("t_pets"), [t("pets_period"), t("count")], [[t("p_had"), pa.had_pet], [t("p_would"), pa.would_enter_with_pet], [t("p_regain"), pa.intend_regain], [t("p_forgo"), pa.forgo_shelter]]);
     table(document.getElementById("t_petsq"), [t("quarter"), t("petsq_series")], D.pets.quarterly.map(function (r) { return [r.year + " " + r.quarter.replace("Qtr ", "Q"), r.had_pet]; }));
     table(document.getElementById("t_aa"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(D.animal_abuse_311));
   }
@@ -553,7 +683,7 @@ footer .wrap { padding-block: 0 32px; }
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-html]").forEach(function (n) { n.innerHTML = t(n.getAttribute("data-i18n-html")); });
-    ["hot", "dir", "boro", "fjc", "pets", "petsq", "aa", "priv"].forEach(function (k) { document.getElementById(k + "_finding").innerHTML = t(k + "_finding"); });
+    ["hot", "dir", "boro", "fjc", "reach", "fjcb", "prog", "pets", "petsq", "aa", "priv"].forEach(function (k) { document.getElementById(k + "_finding").innerHTML = t(k + "_finding"); });
     document.getElementById("methods").innerHTML = t("methods");
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
   }
@@ -561,9 +691,14 @@ footer .wrap { padding-block: 0 32px; }
 
   document.querySelector(".lang").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-lang]"); if (!b) return;
-    lang = b.getAttribute("data-lang"); try { localStorage.setItem("dvdash-lang", lang); } catch (err) {}
+    lang = b.getAttribute("data-lang");
     renderAll();
   });
+  /* Quick exit: replace this page in history so the Back button does not return to it. */
+  var exitLink = document.getElementById("quick-exit");
+  exitLink.addEventListener("click", function (e) { e.preventDefault(); window.location.replace(exitLink.href); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") window.location.replace(exitLink.href); });
+
   var rt, lastW = 0;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; renderCharts(); } }, 120); });
   function recolor() { renderCharts(); renderTables(); }

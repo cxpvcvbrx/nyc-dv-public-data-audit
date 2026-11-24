@@ -3,7 +3,7 @@
 Code computes, the page only draws: every number on the dashboard comes from this script.
 
 Inputs (all committed, all already sanitized; no raw data is read):
-  processed/endgbv_fact_sheet_clean_base.csv
+  processed/endgbv_fact_sheet_clean_base.csv  (hotline, police reports, Family Justice Centers, NYC HOPE, programs)
   processed/pets_in_shelter_clean_base.csv
   processed/public/animal_abuse_311_by_precinct_year.csv
   processed/public/*.csv (row and hidden-cell counts only, for the privacy panel)
@@ -91,8 +91,31 @@ def endgbv():
         "ipv_by_borough": by_borough("DIRS_IPV"),
         "fjc_civil_visits": citywide("FJC_Total_Civil_Client_Visits"),
         "fjc_civil_visits_by_borough": by_borough("FJC_Total_Civil_Client_Visits"),
+        # Ways people reached help, 2019 onward (strength-based view: help-seeking and services in use).
+        "hope_unique_visitors": citywide("NYCHOPE_Unique_Visitors"),
+        "fjc_unique_clients": citywide("FJC_Civil_Unique"),
+        "fjc_unique_clients_by_borough": by_borough("FJC_Civil_Unique"),
+        # Programs the fact sheet reports for 2021 to 2023.
+        "programs": {
+            "rapp_students": citywide("Early_RAPP_Student_Workshops_Participants"),
+            "home_pers": citywide("Home+__Clients_PERS"),
+            "fjc_mental_health": citywide("FJC_Mental_Health_Services_Clients"),
+            "immigration_legal": citywide("Comm_immigration_legal_unique_clients"),
+        },
         "quality_mismatches": mismatches,
     }
+
+
+def assert_no_small_counts(e):
+    """Every people count drawn on the page must be 0 or at least K_MIN (no visible count of 1 to 4)."""
+    series = [e["hope_unique_visitors"], e["fjc_unique_clients"], *e["programs"].values()]
+    for s in series:
+        for p in s:
+            assert p["value"] == 0 or p["value"] >= K_MIN, f"visible small count: {p}"
+    for r in e["fjc_unique_clients_by_borough"]:
+        for b in BOROUGHS:
+            v = r[b]
+            assert v is None or v == 0 or v >= K_MIN, f"visible small borough count: {r}"
 
 
 def pets():
@@ -182,11 +205,33 @@ def headline_numbers(e, p, a):
         "aa_first": {"year": first_aa, "value": aa[first_aa]},
         "aa_last": {"year": last_aa, "value": aa[last_aa]},
         "aa_change_pct": pct(aa[last_aa], aa[first_aa]),
+        **reach_numbers(e),
+    }
+
+
+def reach_numbers(e):
+    hope = {d["year"]: d["value"] for d in e["hope_unique_visitors"]}
+    fju = {d["year"]: d["value"] for d in e["fjc_unique_clients"]}
+    last = max(fju)
+    boro = {r["year"]: r for r in e["fjc_unique_clients_by_borough"]}
+    first_b, last_b = min(boro), max(boro)
+    boro_change = {b: pct(boro[last_b][b], boro[first_b][b]) for b in BOROUGHS}
+    prog = {k: {d["year"]: d["value"] for d in v} for k, v in e["programs"].items()}
+    return {
+        "hope_2019": hope[2019], "hope_2020": hope[2020], "hope_ratio_2020_2019": round(hope[2020] / hope[2019], 1),
+        "hope_2021": hope[2021], "hope_latest": {"year": max(hope), "value": hope[max(hope)]},
+        "fju_2019": fju[2019], "fju_2020": fju[2020], "fju_change_2019_2020_pct": pct(fju[2020], fju[2019]),
+        "fju_latest": {"year": last, "value": fju[last]}, "fju_change_2019_latest_pct": pct(fju[last], fju[2019]),
+        "fjcb_first_year": first_b, "fjcb_last_year": last_b, "fjcb_change_pct": boro_change,
+        "rapp_latest": {"year": max(prog["rapp_students"]), "value": prog["rapp_students"][max(prog["rapp_students"])]},
+        "pers_first": {"year": min(prog["home_pers"]), "value": prog["home_pers"][min(prog["home_pers"])]},
+        "pers_last": {"year": max(prog["home_pers"]), "value": prog["home_pers"][max(prog["home_pers"])]},
     }
 
 
 def main():
     e, p, a = endgbv(), pets(), animal_abuse_311()
+    assert_no_small_counts(e)
     data = {
         "endgbv": e, "pets": p, "animal_abuse_311": a, "privacy": privacy_panel(),
         "headline": headline_numbers(e, p, a), "k_min": K_MIN,
