@@ -9,6 +9,19 @@ The public repository holds merged and suppressed aggregate tables. The owner ma
 
 **Where it lives:** on the owner's computer, or in a separate private repository with named access only, two-step login, and no public forks. A private repository is still held on a company's servers. The finest detail is safest kept local.
 
+## How the private layer is built
+Run on the owner's computer only, where `raw/` is, from the public repository's folder:
+
+```
+python scripts/process_data.py --private-out ../nyc-dv-private-analysis
+```
+
+- **What changes:** rule F (small-cell suppression) is off, so counts of 1 to 4 stay visible. Nothing else changes.
+- **What still applies:** rules A, B, C, E and G and the forbidden-column guardrail. Shelter data and demographics stay at borough level. No record keys, names, addresses, coordinates or exact times.
+- **Where it goes:** `<folder>/tables/`, each file named `*__private.csv`, with `PRIVATE_LOG.md` and a `PRIVATE_LAYER.md` marker. The script refuses a folder inside this repository and refuses a table with as many rows as its raw input.
+- **What it skips:** the approved files in `processed/`. They are already suppressed in place, so their small counts cannot be recovered here.
+- **What keeps it out of this repository:** `.gitignore` ignores those names, and check 1 fails if any of them is committed.
+
 ## Who may ask
 
 | Requester | What they may receive | How they are verified | Conditions |
