@@ -473,7 +473,30 @@ def process_contracts():
 APPROVED = ROOT / "processed"
 BOROUGH_COLS = ["bronx", "brooklyn", "manhattan", "queens ", "staten island "]
 NOT_A_COUNT = re.compile(r"percent|_per(?:_|$)|avg|rate", re.IGNORECASE)
-EQUITY_COUNT_UNITS = {"individual", "household", "family", "Number of Households", "complaint"}
+# Equity table, rule F: a row is treated as a count unless it is clearly a rate, percent, amount or time.
+# Units are compared without case, so "Individual" and "individual" match. A blank or unknown unit is
+# treated as a count, unless the indicator's name says rate, index, percent, median, average, ratio or
+# score, or the same indicator and unit has a value with a fraction (a count is a whole number).
+# When in doubt, the cell is hidden.
+EQUITY_COUNT_UNITS = {"individual", "individuals", "household", "households", "number of households",
+                      "family", "families", "complaint", "complaints", "contract", "contracts",
+                      "business", "businesses", "training", "trainings", "crash", "crashes"}
+EQUITY_NOT_COUNT_UNIT = re.compile(r"^(?:pct|percent|%|dollars?|\$|minutes?|hours?|days?|years?|pm2\.5)$|^per\b",
+                                   re.IGNORECASE)
+EQUITY_NOT_COUNT_NAME = re.compile(r"\b(?:rate|index|percent(?:age)?|median|average|avg|ratio|score)\b",
+                                   re.IGNORECASE)
+
+
+def equity_count_rows(df):
+    """Rows of the equity table whose value is a count (rule F applies to these)."""
+    unit = df["unit"].fillna("").astype(str).str.strip()
+    known_count = unit.str.lower().isin(EQUITY_COUNT_UNITS)
+    not_count_unit = unit.str.contains(EQUITY_NOT_COUNT_UNIT)
+    name_says_rate = df["indicator_name"].fillna("").astype(str).str.contains(EQUITY_NOT_COUNT_NAME)
+    v = pd.to_numeric(df["value"], errors="coerce")
+    # judged per indicator and unit, so a count stored next to percent rows of the same indicator stays a count
+    fractional = (v.notna() & v.ne(v.round())).groupby([df["indicator_id"], unit], dropna=False).transform("any")
+    return known_count | (~not_count_unit & ~name_says_rate & ~fractional)
 
 
 def _hide_small_in_groups(df, groups, marker="suppressed_cells"):
@@ -542,13 +565,13 @@ def process_approved():
     path = APPROVED / name
     if path.exists():
         df = pd.read_csv(path, low_memory=False)
-        is_count = df["unit"].isin(EQUITY_COUNT_UNITS)
+        is_count = equity_count_rows(df)
         v = pd.to_numeric(df["value"], errors="coerce")
         already = df["suppressed"].astype(str).str.lower().eq("true") if "suppressed" in df.columns else pd.Series(False, index=df.index)
         small = is_count & (v >= 1) & (v < K_MIN)
         df["suppressed"] = already | small
-        if "suppressed_reason" not in df.columns:
-            df["suppressed_reason"] = ""
+        # read as text even when every reason is blank (pandas would read an empty column as numbers)
+        df["suppressed_reason"] = df["suppressed_reason"].fillna("").astype(str) if "suppressed_reason" in df.columns else ""
         df.loc[small & ~already, "suppressed_reason"] = "under 5"
         df["value"] = v.mask(df["suppressed"])
         counts = df[is_count]

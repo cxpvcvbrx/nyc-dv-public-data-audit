@@ -175,6 +175,47 @@ class ApprovedFilesTest(unittest.TestCase):
                 p.PENDING.clear()
 
 
+class EquityCountRowsTest(unittest.TestCase):
+    """Rule F in the equity table: unit case, blank units and unknown units must not let a 1-4 count through."""
+
+    def test_classifier(self):
+        df = pd.DataFrame({
+            "indicator_id": [1, 2, 3, 4, 5, 6, 7, 8, 8, 9],
+            "indicator_name": ["Adult Families in Shelters", "Residential Evictions", "Contracts", "Share",
+                               "Heat Vulnerability Index", "Unemployment Rate", "Infant deaths", "Admissions",
+                               "Admissions", "Wait"],
+            "unit": ["Individual", None, "contract", "pct", None, None, "per 1,000 live births", None, None,
+                     "minutes"],
+            "value": [3, 2, 4, 2, 3, 2, 3, 1.6, 2, 3]})
+        got = list(p.equity_count_rows(df))
+        self.assertEqual(got, [True, True, True, False, False, False, False, False, False, False])
+
+    def test_count_next_to_percent_rows_stays_a_count(self):
+        df = pd.DataFrame({"indicator_id": [15, 15, 15], "indicator_name": ["Daily Population"] * 3,
+                           "unit": ["pct", "pct", None], "value": [2.5, 40.1, 3]})
+        self.assertEqual(list(p.equity_count_rows(df)), [False, False, True])
+
+    def test_small_counts_hidden(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = p.APPROVED
+            df = pd.DataFrame({"indicator_id": [1, 1, 1], "indicator_name": ["Evictions"] * 3,
+                               "domain": ["x"] * 3, "agency_name": ["x"] * 3, "dimension_category": ["Borough"] * 3,
+                               "dimension": ["Bronx", "Brooklyn", "Queens"], "industry": [None] * 3,
+                               "interval": ["Year"] * 3, "period": [2021] * 3, "unit": [None] * 3,
+                               "value": [3, 40, 50], "suppressed": [False] * 3, "suppressed_reason": [""] * 3})
+            df.to_csv(Path(d) / "equity_nyc_clean_base.csv", index=False)
+            try:
+                p.APPROVED = Path(d)
+                p.PENDING.clear()
+                p.process_approved()
+                out = dict((path.name, t) for path, t in p.PENDING)["equity_nyc_clean_base.csv"]
+                self.assertTrue(out["value"].isna().sum() >= 2)  # the 3, plus one more so it can't be subtracted back
+                self.assertFalse(((out["value"] >= 1) & (out["value"] < p.K_MIN)).any())
+            finally:
+                p.APPROVED = old
+                p.PENDING.clear()
+
+
 class AllOrNothingTest(unittest.TestCase):
     def test_block_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
