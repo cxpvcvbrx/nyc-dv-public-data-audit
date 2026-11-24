@@ -1,0 +1,355 @@
+# Finding 4 — Three consecutive quarters of the City's machine-readable file do not match the City's own published reports
+
+> This work is offered in memory and in respect of people harmed by domestic violence. See the [acknowledgment and disclaimer](../../README.md).
+
+**Evidence tier:** Record (two official City publications, compared directly)
+**Sources:** Ten DHS quarterly PDF reports issued under Local Law 97 of 2021, and the NYC Open Data
+extract `5nux-zfmw` retrieved 2026-09-29
+**Date:** 2026-09-29 · **Revised:** 2026-09-30, coverage extended from 5 to 9 verified quarters; 2026-11-03, coverage extended from 9 to 11 after hand verification of the combined first report
+
+> **On method.** This finding compares two documents the City published. It does not assert a cause,
+> and it does not assert which of the two is correct — only that they disagree, and by how much.
+> Every figure below is transcribed from the source named beside it and is reproducible by anyone
+> holding the same two sources. §7 states what DHS would need to say to resolve it. This is a reading of
+> public documents, not legal advice.
+
+---
+
+## 1. The finding
+
+> New York City publishes its Local Law 97 pet-in-shelter data twice: as quarterly PDF reports on
+> `nyc.gov`, and as a machine-readable file on NYC Open Data.
+>
+> **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Eight match
+> exactly on the three fields compared. Three do not — and they are consecutive.** The entire **fiscal year 2024 block**
+> (October 2023 through June 2024) disagrees with the City's own reports.
+>
+> **Two quarters are missing from the machine-readable file altogether.** October–December 2023 and
+> January–March 2024 both have published PDFs; neither quarter's figures appear anywhere in the data
+> file.
+>
+> The variable this affects most is the one the entire policy question rests on. The published file
+> reports **29** households that chose to forego shelter. Reconciled against the City's own PDFs, the
+> figure is **43**.
+>
+> **About a third of the households recorded as choosing to forego shelter are missing from the file
+> a researcher, a journalist, or a Council staffer would actually download.** The data does not record
+> why a household chose to forego shelter, or where it went.
+>
+> The defect is **localized, not general.** That is what makes it correctable, and it is why this
+> finding is stated as a data-quality problem rather than as a reason to distrust the series.
+
+---
+
+## 2. The comparison, row by row
+
+Each PDF was compared with the Open Data file on three fields (the reproduction script matches on the first two).
+Counts from 1 to 4 are shown as "<5" (rule F).
+
+| Open Data row | Period covered | PDF report | Applicants (CSV vs PDF) | Had pet | Chose to forego | |
+|---|---|---|---|---|---|---|
+| `2023 Qtr 4` | Apr–Jun 2023 | FY23 Q4 | 17,256 = 17,256 | 34 = 34 | 17 = 17 | ✓ |
+| `2024 Qtr 1` | Jul–Sep 2023 | FY24 Q1 | 11,651 = 11,651 | <5 = <5 | <5 = <5 | ✓ |
+| **`2024 Qtr 2`** | **Oct–Dec 2023** | **FY24 Q2** | **12,274 ≠ 13,526** | **<5 ≠ <5** | 0 = 0 | **✗** |
+| **`2024 Qtr 3`** | **Jan–Mar 2024** | **FY24 Q3** | **11,901 ≠ 10,824** | **<5 ≠ 17** | **0 ≠ 14** | **✗** |
+| **`2024 Qtr 4`** | **Apr–Jun 2024** | **FY24 Q4** | **11,874 ≠ 12,274** | <5 = <5 | 0 / blank† | **✗** |
+| `2025 Qtr 1` | Jul–Sep 2024 | FY25 Q1 | 11,901 = 11,901 | <5 = <5 | 0 / blank† | ✓ |
+| `2025 Qtr 2` | Oct–Dec 2024 | FY25 Q2 | 11,847 = 11,847 | <5 = <5 | 0 / blank† | ✓ |
+| `2025 Qtr 3` | Jan–Mar 2025 | FY25 Q3 | 11,704 = 11,704 | 10 = 10 | <5 = <5 | ✓ |
+| `2025 Qtr 4` | Apr–Jun 2025 | FY25 Q4 | 12,727 = 12,727 | 10 = 10 | <5 = <5 | ✓ |
+| `2023 Qtr 2` | Oct–Dec 2022 | combined first report | 15,371 = 15,371 | <5 = <5 | <5 = <5 | ✓ |
+| `2023 Qtr 3` | Jan–Mar 2023 | combined first report | 15,974 = 15,974 | 6 = 6 | <5 = <5 | ✓ |
+| `2026 Qtr 1` | Jul–Sep 2025 | **no PDF located** | 12,062 | 16 | <5 | — |
+| `2026 Qtr 2` | Oct–Dec 2025 | **no PDF located** | 12,118 | 17 | <5 | — |
+
+† The PDF cell is blank, not zero. A blank is not counted as a mismatch.
+
+**Eight exact matches across eleven checked rows**, on the three fields in this table; the two
+combined-report rows carry the borough-column exception in §5.3. The file is not generally unreliable.
+On these three fields, the failure is confined to three consecutive rows covering one fiscal year.
+
+### 2.1 What is in the three bad rows
+
+The data file's FY2024 block appears to carry the **FY24 Q4 record, duplicated**, while the true
+FY24 Q2 and FY24 Q3 records are absent:
+
+| Open Data row | What the PDF for that period says | What the row actually contains |
+|---|---|---|
+| `2024 Qtr 2` | 13,526 applicants, fewer than 5 pet households | the FY24 Q4 record (12,274 applicants, fewer than 5 pet households, and the same species and placement fields) |
+| `2024 Qtr 3` | 10,824 applicants, **17** pet households, **14 foregoing shelter**, 8.57 avg days | the FY25 Q1 record (11,901 applicants, fewer than 5 pet households) |
+| `2024 Qtr 4` | 12,274 applicants, fewer than 5 pet households | the same pet figures, but applicants **11,874**, which matches no published report |
+
+`2024 Qtr 2` and `2024 Qtr 4` are identical on **every** data field — species, boroughs, placements,
+forego counts — and differ only in applicant count. `2024 Qtr 3` and `2025 Qtr 1` are identical
+including applicant count. Two quarters of independent human experience cannot coincide in every
+respect. One row in each pair is a copy.
+
+### 2.2 The consequential one
+
+The City's FY24 Q3 report is a signed DHS publication on Department of Social Services letterhead.
+For January through March 2024 it reports:
+
+| | |
+|---|---|
+| Total applicants | **10,824** |
+| Had pet | **17** |
+| **Chose to forego shelter** | **14** |
+| Average days foregone | **8.57** |
+| Would have entered shelter with pet if allowed | **15** |
+| Borough of entry (intake-center location) | Bronx 15; other boroughs fewer than 5 each |
+| Placement | family 12; friend and other fewer than 5 each |
+
+Searching the Open Data file for `Total Applicants = 10,824` returns **zero rows**. Searching for a
+2024-labelled row with `Had Pet = 17` returns **zero rows**. This quarter is not filed under a
+different label. It is not in the file.
+
+---
+
+## 3. What this does to the headline numbers
+
+Reconciled means: where a published PDF exists for a row, the PDF's figures replace the file's.
+
+| Measure | As published | Reconciled | Change |
+|---|---|---|---|
+| Households reporting a pet | 114 | **126** | +12 |
+| **Chose to forego shelter** | **29** | **43** | **+48%** |
+| Would have entered shelter with pet if allowed | 96 | **106** | +10 |
+| Total applicants | 168,660 | **169,235** | +575 |
+
+**The errors run in both directions**, which is consistent with a copied row rather than a systematic
+bias: `2024 Qtr 2` shows more pet households than its PDF (both are under 5), while `2024 Qtr 3`
+shows fewer than 5 against the PDF's 17, and none of the PDF's 14 foregoing households.
+
+The +12 and +10 rest partly on the FY24 Q2 PDF's counts under 5, which rule F keeps out of this document;
+those cells can be traced in the City's PDF (§9) and in the transcription in `scripts/reconcile_ll97.py`.
+
+**These figures remain a floor.** Two quarterly rows cannot yet be checked: `2026 Qtr 1` and `2026 Qtr 2`,
+the two most recent, have no published PDF located (§4). *Corrected 2026-10-15 (audit defect D15) to count
+four rows, matching Finding 6 §4. Updated 2026-11-03 to two, in both findings, after the hand verification
+recorded in §5. The reconciled figures above do not change, because the combined-report rows match the file
+on these fields.*
+
+---
+
+## 4. Two quarters in the file have no published report
+
+`2026 Qtr 1` (July–September 2025) and `2026 Qtr 2` (October–December 2025) are present in the Open
+Data file. No corresponding PDF was found at the URL pattern every other report in the series uses:
+
+```
+https://www.nyc.gov/assets/hra/downloads/pdf/news/FY{YY}Q{N}-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf
+```
+
+Both `FY26Q1` and `FY26Q2` return **HTTP 404**.
+
+§ 21-327(c) requires that each quarterly report be **posted** on the department's website *and*
+submitted to the Speaker and the Mayor. These two quarters carry among the largest pet counts in the recent
+series — **16 and 17 households**. They are the only rows in the file that cannot be verified against
+anything, and they are the rows a current analysis would lean on hardest.
+
+This is stated as an observation about what this project could locate, not as a finding of
+non-compliance. A report may be posted at a URL outside the established pattern. §7 lists it as an
+open question.
+
+### 4.1 The next report was not located
+
+The latest quarter in the file covers **October–December 2025**. On the timing shown by the first
+report (data through September 30 reported on January 15, about three and a half months later), the
+report for **January–March 2026** would be expected by about mid-July 2026. As of 2026-09-30 it was not
+located in the file or at the URL pattern. The report for **April–June 2026** would not yet be expected on
+that timing. This is an observation about what this project could locate, not a finding of
+non-compliance, and it is not legal advice.
+
+---
+
+## 5. The first report, and a number that appears nowhere in the data
+
+The earliest publication in the series is a **combined report** covering three periods at once. Its
+own footnote explains why:
+
+> *"The first report submission for LL 97 of 2021 will contain the three reports that were due on
+> January 15, 2023, April 15, 2023, and July 15, 2023."*
+
+> *"The first report required by this local law due on January 15, 2023 includes all data obtained
+> since the inception of the Pets in Shelter Questionnaire on February 1, 2022 through September 30,
+> 2022."*
+
+This resolves a long-standing question about the file's single annual row: it covers **1 February –
+30 September 2022**, an eight-month inception period, and must never be summed with the quarterly
+rows.
+
+### 5.1 The 730 days
+
+The same report carries this footnote, verbatim:
+
+> *"Of the 26 households who reported delayed shelter entry, their responses in terms of how long
+> they delayed entry ranged from 1 to 730 days."*
+
+The reported range reaches up to two years.
+
+The Open Data file's annual row records those 26 households. Its `Chose to Forego Shelter for How
+Many Days (avg)` field for that row is **blank**. The range exists only in a footnote on a PDF, so it is
+invisible to anyone who downloads the dataset without opening the PDFs. The footnote does not record
+why entry was delayed.
+
+*Hand-verified 2026-10-08 against the page itself (SHA-256 `dfbdd499…f95a96`). The body figures are
+confirmed on every field except the borough split described in §5.3. The two footnotes quoted above are
+verbatim. The file used for this comparison was the 2026-03-16 Open Data snapshot, not the 2026-09-29
+extract cited at the top of this finding; repeating the comparison against the cited extract is an open
+task (§7).*
+
+### 5.2 A column that has never been used, and why
+
+Across every quarterly row in the file, `Pet(s) placed with non-profit` is **0** — in all thirteen
+rows and the annual row. The combined first report, however, reports a small non-profit count (fewer
+than 5) for the inception period.
+
+In the Open Data file the same small count appears in a different column, `Pet(s) placed with foster care
+provider`, while the file's own *non-profit* column holds zero.
+
+§ 21-327 asks the report to name any affiliated not-for-profit organization for these placements (see the statute's exact text). A column
+that never receives a value cannot surface a naming failure. Verified 2026-10-08. The report prints this count under Non-Profit and has no foster-care category at
+all. The Open Data file carries the value in its foster-care column and shows zero under non-profit. The
+other four placement values match the report exactly in all three periods.
+
+### 5.3 Manhattan and Brooklyn are exchanged in both quarterly columns
+
+For both `2023 Qtr 2` (Oct–Dec 2022) and `2023 Qtr 3` (Jan–Mar 2023), the report places a suppressed,
+under-5 count of households in Manhattan and shows Brooklyn as 0. The Open Data file reverses this:
+Manhattan 0, and the count in Brooklyn.
+
+Three things are worth stating precisely:
+
+- The borough totals agree in both quarters. Only the split between the two boroughs differs.
+- The annual row is correct. Its Bronx, Manhattan and Brooklyn values match the report exactly. The
+  exchange affects the two quarterly columns only.
+- The report's row order is Bronx, Brooklyn, Manhattan. The file's column order is Bronx, Manhattan,
+  Brooklyn. That is a factual difference in ordering between the two documents. No claim is made here
+  about how the values came to be placed as they are.
+
+Per §6.2 and the report's own footnote 5, borough is the intake-center location, not where the household
+lives. The discrepancy is therefore about which center recorded the household, not about where anyone is.
+It is still a disagreement between the City's two publications of the same quarter.
+
+### 5.4 A total the report prints and the file does not carry
+
+The report carries a `Pet Placement` total row — 67, `<5` and 5 for the three periods. The Open Data file
+has no corresponding column. The value equals the sum of the five placement rows in every period, so
+nothing is lost arithmetically, but the published total itself is not in the file.
+
+---
+
+## 6. Three interpretation rules established from the PDFs
+
+### 6.1 The quarter labels are fiscal, not calendar
+
+The FY25 Q1 report states **"July–September 2024," "Fiscal Year 2025," "Qtr 1."** The FY25 Q2 report
+states **"October–December 2024," "Fiscal Year 2025," "Qtr 2."** New York City's fiscal year runs
+**July 1 – June 30**.
+
+| File label | Actual period |
+|---|---|
+| `Qtr 1` | July – September of the **previous** calendar year |
+| `Qtr 2` | October – December of the **previous** calendar year |
+| `Qtr 3` | January – March |
+| `Qtr 4` | April – June |
+
+The file carries no field stating this. **A chart built without the conversion is mislabeled by up to
+six months.** `2026 Qtr 1` is July–September 2025.
+
+### 6.2 The borough field is where the building is, not where the person is
+
+Every PDF carries this footnote:
+
+> *"Borough of shelter entry is the based on the intake center location."*
+
+The file records **107 of 114** pet-reporting households in the Bronx and **zero** in Manhattan
+across the quarterly rows. That does not describe where applicants with animals live. It describes
+**which intake centers they were routed to.**
+
+**Any map built from this field maps City facilities, not people.** This project does not publish a
+borough map of this dataset. This also explains anomaly `S04`: Queens and Staten Island have no
+columns because the relevant intake centers are not there, and the omission originates in the City's
+own PDFs rather than in the Open Data conversion.
+
+### 6.3 The City's stated error model places every discrepancy on the applicant
+
+Every report in the series carries this footnote, verbatim:
+
+> *"All responses received on the Pets in Shelter Questionnaire are applicant provided. Any
+> discrepancies in the data are attributable to applicant reporting."*
+
+Stated as a matter of record: the report's only declared source of error is the person answering the
+question. **The discrepancies documented in §2 are between two City publications and cannot be
+attributed to applicant reporting.** The applicants answered once.
+
+---
+
+## 7. What would resolve this
+
+Only DHS can say which publication is authoritative. The questions are narrow and answerable:
+
+| Question | Who answers it |
+|---|---|
+| Which publication governs where they disagree — the PDF or the Open Data extract? | DHS / DSS |
+| Where are the October–December 2023 and January–March 2024 figures in the Open Data file? | DHS / DSS or the Open Data publisher |
+| Why does `2024 Qtr 4` report 11,874 applicants when its PDF reports 12,274? | DHS / DSS |
+| Are the FY26 Q1 and FY26 Q2 reports posted anywhere? | DHS / DSS |
+| When will the January–March and April–June 2026 reports be posted? | DHS / DSS |
+| Will the file be corrected and re-published? | NYC Open Data, per the Open Data Law's data-quality provisions |
+| Which borough split is correct for `2023 Qtr 2` and `2023 Qtr 3`, where the City's two publications of the same quarter disagree (§5.3)? | DHS / DSS |
+| Does the combined-report comparison in §5 hold against the 2026-09-29 extract cited here, not only the 2026-03-16 snapshot? | **Re-run the comparison — open task** |
+
+**This is a correctable clerical problem, and naming it is not an accusation.** Publication pipelines
+drop and duplicate rows; that eight of eleven checked rows match exactly suggests the pipeline works and
+one fiscal year's load did not.
+
+The reason it matters is that the dropped rows are not random. The missing quarter carries the
+**second-largest forego count in the entire series**, and the variable it moves by 48% is the one any
+policy argument would cite.
+
+---
+
+## 8. Why this finding matters most
+
+Findings 1, 3 and 6 establish that the instrument does not reach HRA DV shelters, that the contract
+record has no category for this work, and that the statute contains no field for a refusal. Finding 2
+establishes that federal money for exactly this purpose exists and that cities may apply for it.
+
+This finding establishes something narrower and more immediate: **the number the City publishes in
+machine-readable form is about a third lower than the count of households recorded as choosing to
+forego shelter in the City's own PDF reports.**
+
+Every other finding argues that the measurement is aimed at the wrong place. This one shows that
+where it is aimed, it is not arriving intact.
+
+It is also the cheapest thing in this project to fix, and the only finding whose remedy requires no
+legislation at all.
+
+---
+
+## 9. Sources
+
+**City quarterly reports (PDF)** — Department of Social Services / HRA / DHS, at
+`nyc.gov/assets/hra/downloads/pdf/news/`:
+
+- [Combined first report](https://www.nyc.gov/assets/hra/downloads/pdf/news/LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) — 2/1/22–9/30/22, 10/1/22–12/31/22, 1/1/23–3/31/23
+- [FY23 Q4](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY23Q4-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · [FY24 Q1](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY24Q1-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · [FY24 Q2](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY24Q2-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · FY24 Q3 · FY24 Q4
+- FY25 Q1 · FY25 Q2 · [FY25 Q3](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY25Q3-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · [FY25 Q4](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY25Q4-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf)
+- `FY26Q1` and `FY26Q2` at the same pattern: **HTTP 404** when checked (on or before 2026-09-30; exact date to confirm)
+
+**Machine-readable extract**
+- [Local Law 97 of 2021 — Pets in Shelter Report, NYC Open Data `5nux-zfmw`](https://data.cityofnewyork.us/d/5nux-zfmw), retrieved 2026-09-29
+
+**Statute** — NYC Administrative Code § 21-327 (Local Law 97 of 2021)
+
+**Reproduction** — `scripts/reconcile_ll97.py` reads the Open Data extract (download it first; see the
+script's USAGE) and the PDF figures transcribed in the script. It re-derives the PDF matching (§2), the
+duplicate rows (§2.1), the fiscal labels (§6.1) and the reconciled floors for pet households, forego and
+would-have-entered (§3). The total-applicants line and §5 are not computed by the script. Counts under 5
+are printed as "<5".
+
+**Cross-references**
+- `docs/findings/FINDING_06_textual_reading.md` — §4 figures superseded by §3 here
+- `docs/findings/STATUTORY_ANOMALIES_LOG.md` — `S04` resolved by §6.2; `S05` addressed by §5.2 (naming question still open)
+- The author's private mismatch log (not published) — this finding adds items `M13`–`M18`

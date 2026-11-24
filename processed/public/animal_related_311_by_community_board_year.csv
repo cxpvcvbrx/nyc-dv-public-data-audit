@@ -1,0 +1,2331 @@
+year,borough,community_board,agency,complaint_type,count,suppressed,suppressed_reason
+2020,Bronx,01 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,01 BRONX,DOHMH,Food Establishment,,True,under 5
+2020,Bronx,01 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,01 BRONX,DSNY,Sanitation Condition,34,False,
+2020,Bronx,01 QUEENS,DSNY,Sanitation Condition,18,False,
+2020,Bronx,02 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,02 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Bronx,02 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Bronx,02 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,02 BRONX,DSNY,Sanitation Condition,17,False,
+2020,Bronx,03 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,03 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Bronx,03 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,03 BRONX,DSNY,Sanitation Condition,37,False,
+2020,Bronx,04 BRONX,DOHMH,Food Establishment,,True,under 5
+2020,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2020,Bronx,04 BRONX,DPR,Animal in a Park,5,False,
+2020,Bronx,04 BRONX,DSNY,Sanitation Condition,34,False,
+2020,Bronx,05 BRONX,DOHMH,Food Establishment,,True,under 5
+2020,Bronx,05 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Bronx,05 BRONX,DSNY,Sanitation Condition,33,False,
+2020,Bronx,06 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,06 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2020,Bronx,06 BRONX,DPR,Animal in a Park,6,False,
+2020,Bronx,06 BRONX,DSNY,Sanitation Condition,49,False,
+2020,Bronx,07 BRONX,DEP,Noise,10,False,
+2020,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Bronx,07 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,07 BRONX,DSNY,Sanitation Condition,33,False,
+2020,Bronx,08 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,08 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Bronx,08 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Bronx,08 BRONX,DPR,Animal in a Park,5,False,
+2020,Bronx,08 BRONX,DSNY,Sanitation Condition,64,False,
+2020,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,09 BRONX,DOHMH,Illegal Animal Kept as Pet,6,False,
+2020,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Bronx,09 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,09 BRONX,DSNY,Sanitation Condition,101,False,
+2020,Bronx,10 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2020,Bronx,10 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2020,Bronx,10 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,10 BRONX,DSNY,Sanitation Condition,115,False,
+2020,Bronx,11 BRONX,DEP,Noise,,True,under 5
+2020,Bronx,11 BRONX,DOHMH,Food Establishment,,True,under 5
+2020,Bronx,11 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Bronx,11 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,11 BRONX,DSNY,Sanitation Condition,112,False,
+2020,Bronx,12 BRONX,DEP,Noise,13,False,
+2020,Bronx,12 BRONX,DOHMH,Food Establishment,,True,under 5
+2020,Bronx,12 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Bronx,12 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2020,Bronx,12 BRONX,DPR,Animal in a Park,8,False,
+2020,Bronx,12 BRONX,DSNY,Sanitation Condition,217,False,
+2020,Bronx,26 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,26 BRONX,DSNY,Sanitation Condition,,True,under 5
+2020,Bronx,27 BRONX,DPR,Animal in a Park,,True,under 5
+2020,Bronx,28 BRONX,DPR,Animal in a Park,,True,secondary
+2020,Bronx,28 BRONX,DSNY,Sanitation Condition,,True,under 5
+2020,Bronx,Unspecified BRONX,DSNY,Sanitation Condition,51,False,
+2020,Brooklyn,01 BROOKLYN,DEP,Noise,7,False,
+2020,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,01 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,21,False,
+2020,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,5,False,
+2020,Brooklyn,01 BROOKLYN,DSNY,Sanitation Condition,140,False,
+2020,Brooklyn,02 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,11,False,
+2020,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,9,False,
+2020,Brooklyn,02 BROOKLYN,DSNY,Sanitation Condition,79,False,
+2020,Brooklyn,03 BROOKLYN,DEP,Noise,6,False,
+2020,Brooklyn,03 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,03 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Facility,5,False,
+2020,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,12,False,
+2020,Brooklyn,03 BROOKLYN,DSNY,Sanitation Condition,112,False,
+2020,Brooklyn,04 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2020,Brooklyn,04 BROOKLYN,DSNY,Sanitation Condition,88,False,
+2020,Brooklyn,05 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,05 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,05 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2020,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,5,False,
+2020,Brooklyn,05 BROOKLYN,DSNY,Sanitation Condition,169,False,
+2020,Brooklyn,06 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,16,False,
+2020,Brooklyn,06 BROOKLYN,DSNY,Sanitation Condition,85,False,
+2020,Brooklyn,07 BROOKLYN,DEP,Noise,7,False,
+2020,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,8,False,
+2020,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,5,False,
+2020,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,5,False,
+2020,Brooklyn,07 BROOKLYN,DSNY,Sanitation Condition,87,False,
+2020,Brooklyn,08 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,12,False,
+2020,Brooklyn,08 BROOKLYN,DSNY,Sanitation Condition,56,False,
+2020,Brooklyn,09 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,09 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,7,False,
+2020,Brooklyn,09 BROOKLYN,DSNY,Sanitation Condition,84,False,
+2020,Brooklyn,10 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,10 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,6,False,
+2020,Brooklyn,10 BROOKLYN,DSNY,Sanitation Condition,170,False,
+2020,Brooklyn,11 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2020,Brooklyn,11 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2020,Brooklyn,11 BROOKLYN,DSNY,Sanitation Condition,201,False,
+2020,Brooklyn,12 BROOKLYN,DEP,Noise,7,False,
+2020,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,12 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2020,Brooklyn,12 BROOKLYN,DSNY,Sanitation Condition,330,False,
+2020,Brooklyn,13 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2020,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,12,False,
+2020,Brooklyn,13 BROOKLYN,DSNY,Sanitation Condition,68,False,
+2020,Brooklyn,14 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,14 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2020,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2020,Brooklyn,14 BROOKLYN,DSNY,Sanitation Condition,188,False,
+2020,Brooklyn,15 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,15 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,11,False,
+2020,Brooklyn,15 BROOKLYN,DSNY,Sanitation Condition,260,False,
+2020,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,16 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,7,False,
+2020,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,16 BROOKLYN,DSNY,Sanitation Condition,53,False,
+2020,Brooklyn,17 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Brooklyn,17 BROOKLYN,DSNY,Sanitation Condition,191,False,
+2020,Brooklyn,18 BROOKLYN,DEP,Noise,,True,under 5
+2020,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2020,Brooklyn,18 BROOKLYN,DSNY,Sanitation Condition,366,False,
+2020,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,,True,secondary
+2020,Brooklyn,55 BROOKLYN,DSNY,Sanitation Condition,,True,under 5
+2020,Brooklyn,56 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2020,Brooklyn,56 BROOKLYN,DSNY,Sanitation Condition,,True,under 5
+2020,Brooklyn,Unspecified BROOKLYN,DSNY,Sanitation Condition,157,False,
+2020,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,,True,secondary
+2020,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Manhattan,01 MANHATTAN,DPR,Animal in a Park,12,False,
+2020,Manhattan,01 MANHATTAN,DSNY,Sanitation Condition,27,False,
+2020,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,,True,secondary
+2020,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,02 MANHATTAN,DPR,Animal in a Park,10,False,
+2020,Manhattan,02 MANHATTAN,DSNY,Sanitation Condition,34,False,
+2020,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,9,False,
+2020,Manhattan,03 MANHATTAN,DPR,Animal in a Park,7,False,
+2020,Manhattan,03 MANHATTAN,DSNY,Sanitation Condition,32,False,
+2020,Manhattan,04 MANHATTAN,DEP,Noise,11,False,
+2020,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,10,False,
+2020,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,04 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2020,Manhattan,04 MANHATTAN,DSNY,Sanitation Condition,37,False,
+2020,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Manhattan,05 MANHATTAN,DPR,Animal in a Park,5,False,
+2020,Manhattan,05 MANHATTAN,DSNY,Sanitation Condition,11,False,
+2020,Manhattan,06 MANHATTAN,DEP,Noise,,True,under 5
+2020,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,6,False,
+2020,Manhattan,06 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,06 MANHATTAN,DPR,Animal in a Park,6,False,
+2020,Manhattan,06 MANHATTAN,DSNY,Sanitation Condition,23,False,
+2020,Manhattan,07 MANHATTAN,DEP,Noise,,True,under 5
+2020,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,07 MANHATTAN,DPR,Animal in a Park,17,False,
+2020,Manhattan,07 MANHATTAN,DSNY,Sanitation Condition,65,False,
+2020,Manhattan,08 BRONX,DSNY,Sanitation Condition,,True,under 5
+2020,Manhattan,08 MANHATTAN,DEP,Noise,,True,under 5
+2020,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,11,False,
+2020,Manhattan,08 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,08 MANHATTAN,DPR,Animal in a Park,11,False,
+2020,Manhattan,08 MANHATTAN,DSNY,Sanitation Condition,49,False,
+2020,Manhattan,09 MANHATTAN,DEP,Noise,,True,under 5
+2020,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,09 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,09 MANHATTAN,DPR,Animal in a Park,21,False,
+2020,Manhattan,09 MANHATTAN,DSNY,Sanitation Condition,32,False,
+2020,Manhattan,10 MANHATTAN,DEP,Noise,,True,under 5
+2020,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Manhattan,10 MANHATTAN,DPR,Animal in a Park,14,False,
+2020,Manhattan,10 MANHATTAN,DSNY,Sanitation Condition,35,False,
+2020,Manhattan,11 MANHATTAN,DEP,Noise,6,False,
+2020,Manhattan,11 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,11 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Manhattan,11 MANHATTAN,DPR,Animal in a Park,10,False,
+2020,Manhattan,11 MANHATTAN,DSNY,Sanitation Condition,33,False,
+2020,Manhattan,12 MANHATTAN,DEP,Noise,,True,under 5
+2020,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,12 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Facility,5,False,
+2020,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2020,Manhattan,12 MANHATTAN,DPR,Animal in a Park,17,False,
+2020,Manhattan,12 MANHATTAN,DSNY,Sanitation Condition,47,False,
+2020,Manhattan,64 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,64 MANHATTAN,DPR,Animal in a Park,,True,secondary
+2020,Manhattan,Unspecified MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2020,Manhattan,Unspecified MANHATTAN,DSNY,Sanitation Condition,,True,secondary
+2020,Queens,01 QUEENS,DEP,Noise,33,False,
+2020,Queens,01 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,01 QUEENS,DOHMH,Unsanitary Animal Facility,5,False,
+2020,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2020,Queens,01 QUEENS,DPR,Animal in a Park,18,False,
+2020,Queens,01 QUEENS,DSNY,Sanitation Condition,139,False,
+2020,Queens,02 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,02 QUEENS,DOHMH,Food Establishment,17,False,
+2020,Queens,02 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2020,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Queens,02 QUEENS,DPR,Animal in a Park,23,False,
+2020,Queens,02 QUEENS,DSNY,Sanitation Condition,63,False,
+2020,Queens,03 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,03 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Queens,03 QUEENS,DPR,Animal in a Park,8,False,
+2020,Queens,03 QUEENS,DSNY,Sanitation Condition,106,False,
+2020,Queens,04 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,04 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,04 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Queens,04 QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,04 QUEENS,DSNY,Sanitation Condition,75,False,
+2020,Queens,05 QUEENS,DEP,Noise,8,False,
+2020,Queens,05 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,05 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2020,Queens,05 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,16,False,
+2020,Queens,05 QUEENS,DPR,Animal in a Park,6,False,
+2020,Queens,05 QUEENS,DSNY,Sanitation Condition,185,False,
+2020,Queens,06 QUEENS,DEP,Noise,5,False,
+2020,Queens,06 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,06 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,06 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2020,Queens,06 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2020,Queens,06 QUEENS,DSNY,Sanitation Condition,62,False,
+2020,Queens,07 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,07 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,07 QUEENS,DOHMH,Illegal Animal Sold,6,False,
+2020,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Queens,07 QUEENS,DPR,Animal in a Park,11,False,
+2020,Queens,07 QUEENS,DSNY,Sanitation Condition,221,False,
+2020,Queens,08 QUEENS,DEP,Noise,8,False,
+2020,Queens,08 QUEENS,DOHMH,Illegal Animal Kept as Pet,11,False,
+2020,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,11,False,
+2020,Queens,08 QUEENS,DPR,Animal in a Park,5,False,
+2020,Queens,08 QUEENS,DSNY,Sanitation Condition,207,False,
+2020,Queens,09 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2020,Queens,09 QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,09 QUEENS,DSNY,Sanitation Condition,168,False,
+2020,Queens,10 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,10 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,10 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,10 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2020,Queens,10 QUEENS,DOT,Highway Condition,,True,under 5
+2020,Queens,10 QUEENS,DSNY,Sanitation Condition,153,False,
+2020,Queens,11 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,11 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,11 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2020,Queens,11 QUEENS,DPR,Animal in a Park,9,False,
+2020,Queens,11 QUEENS,DSNY,Sanitation Condition,174,False,
+2020,Queens,12 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,12 QUEENS,DOHMH,Food Establishment,,True,under 5
+2020,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,12 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2020,Queens,12 QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,12 QUEENS,DSNY,Sanitation Condition,434,False,
+2020,Queens,13 QUEENS,DEP,Noise,,True,under 5
+2020,Queens,13 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2020,Queens,13 QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,13 QUEENS,DSNY,Sanitation Condition,325,False,
+2020,Queens,14 QUEENS,DEP,Noise,8,False,
+2020,Queens,14 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2020,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2020,Queens,14 QUEENS,DPR,Animal in a Park,,True,secondary
+2020,Queens,14 QUEENS,DSNY,Sanitation Condition,91,False,
+2020,Queens,81 QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,82 QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,82 QUEENS,DSNY,Sanitation Condition,,True,under 5
+2020,Queens,84 QUEENS,DSNY,Sanitation Condition,,True,under 5
+2020,Queens,Unspecified QUEENS,DPR,Animal in a Park,,True,under 5
+2020,Queens,Unspecified QUEENS,DSNY,Sanitation Condition,,True,secondary
+2020,Staten Island,01 STATEN ISLAND,DEP,Noise,7,False,
+2020,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2020,Staten Island,01 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,10,False,
+2020,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2020,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2020,Staten Island,01 STATEN ISLAND,DOT,Highway Condition,,True,under 5
+2020,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,19,False,
+2020,Staten Island,01 STATEN ISLAND,DSNY,Sanitation Condition,375,False,
+2020,Staten Island,02 STATEN ISLAND,DEP,Noise,,True,under 5
+2020,Staten Island,02 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2020,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,secondary
+2020,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2020,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,15,False,
+2020,Staten Island,02 STATEN ISLAND,DSNY,Sanitation Condition,329,False,
+2020,Staten Island,03 STATEN ISLAND,DEP,Noise,,True,under 5
+2020,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,secondary
+2020,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2020,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2020,Staten Island,03 STATEN ISLAND,DSNY,Sanitation Condition,332,False,
+2020,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2020,Staten Island,Unspecified STATEN ISLAND,DSNY,Sanitation Condition,86,False,
+2020,Unspecified,0 Unspecified,DOHMH,Food Establishment,,True,secondary
+2020,Unspecified,0 Unspecified,DOT,Highway Condition,160,False,
+2020,Unspecified,0 Unspecified,DPR,Animal in a Park,,True,under 5
+2020,Unspecified,0 Unspecified,DSNY,Sanitation Condition,30,False,
+2020,,,DSNY,Sanitation Condition,117,False,
+2021,Bronx,01 BRONX,DEP,Noise,5,False,
+2021,Bronx,01 BRONX,DOHMH,Food Establishment,,True,under 5
+2021,Bronx,01 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,01 BRONX,DPR,Animal in a Park,6,False,
+2021,Bronx,01 BRONX,DSNY,Sanitation Condition,30,False,
+2021,Bronx,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,01 QUEENS,DSNY,Sanitation Condition,,True,secondary
+2021,Bronx,02 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Bronx,02 BRONX,DPR,Animal in a Park,,True,secondary
+2021,Bronx,02 BRONX,DSNY,Sanitation Condition,28,False,
+2021,Bronx,03 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,03 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2021,Bronx,03 BRONX,DPR,Animal in a Park,,True,under 5
+2021,Bronx,03 BRONX,DSNY,Sanitation Condition,28,False,
+2021,Bronx,04 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2021,Bronx,04 BRONX,DPR,Animal in a Park,,True,secondary
+2021,Bronx,04 BRONX,DSNY,Sanitation Condition,25,False,
+2021,Bronx,05 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,05 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,05 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,05 BRONX,DPR,Animal in a Park,,True,under 5
+2021,Bronx,05 BRONX,DSNY,Sanitation Condition,27,False,
+2021,Bronx,06 BRONX,DEP,Noise,12,False,
+2021,Bronx,06 BRONX,DOHMH,Food Establishment,,True,under 5
+2021,Bronx,06 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,06 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,06 BRONX,DPR,Animal in a Park,,True,under 5
+2021,Bronx,06 BRONX,DSNY,Sanitation Condition,44,False,
+2021,Bronx,07 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,07 BRONX,DOHMH,Food Establishment,,True,under 5
+2021,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,07 BRONX,DPR,Animal in a Park,,True,under 5
+2021,Bronx,07 BRONX,DSNY,Sanitation Condition,48,False,
+2021,Bronx,08 BRONX,DEP,Noise,6,False,
+2021,Bronx,08 BRONX,DOHMH,Food Establishment,,True,under 5
+2021,Bronx,08 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,08 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,08 BRONX,DPR,Animal in a Park,10,False,
+2021,Bronx,08 BRONX,DSNY,Sanitation Condition,69,False,
+2021,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,09 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2021,Bronx,09 BRONX,DPR,Animal in a Park,9,False,
+2021,Bronx,09 BRONX,DSNY,Sanitation Condition,72,False,
+2021,Bronx,10 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2021,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,10 BRONX,DPR,Animal in a Park,,True,under 5
+2021,Bronx,10 BRONX,DSNY,Sanitation Condition,102,False,
+2021,Bronx,11 BRONX,DEP,Noise,,True,under 5
+2021,Bronx,11 BRONX,DOHMH,Food Establishment,,True,under 5
+2021,Bronx,11 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Bronx,11 BRONX,DPR,Animal in a Park,,True,under 5
+2021,Bronx,11 BRONX,DSNY,Sanitation Condition,90,False,
+2021,Bronx,12 BRONX,DEP,Noise,13,False,
+2021,Bronx,12 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2021,Bronx,12 BRONX,DSNY,Sanitation Condition,150,False,
+2021,Bronx,26 BRONX,DPR,Animal in a Park,5,False,
+2021,Bronx,27 BRONX,DSNY,Sanitation Condition,,True,under 5
+2021,Bronx,28 BRONX,DSNY,Sanitation Condition,,True,under 5
+2021,Bronx,Unspecified BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Bronx,Unspecified BRONX,DOT,Highway Condition,35,False,
+2021,Bronx,Unspecified BRONX,DSNY,Sanitation Condition,,True,under 5
+2021,Brooklyn,01 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,8,False,
+2021,Brooklyn,01 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,11,False,
+2021,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,34,False,
+2021,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,11,False,
+2021,Brooklyn,01 BROOKLYN,DSNY,Sanitation Condition,121,False,
+2021,Brooklyn,02 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,11,False,
+2021,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,16,False,
+2021,Brooklyn,02 BROOKLYN,DSNY,Sanitation Condition,70,False,
+2021,Brooklyn,03 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,03 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2021,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,20,False,
+2021,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,19,False,
+2021,Brooklyn,03 BROOKLYN,DSNY,Sanitation Condition,136,False,
+2021,Brooklyn,04 BROOKLYN,DEP,Noise,8,False,
+2021,Brooklyn,04 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,6,False,
+2021,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,secondary
+2021,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,22,False,
+2021,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,6,False,
+2021,Brooklyn,04 BROOKLYN,DSNY,Sanitation Condition,69,False,
+2021,Brooklyn,05 BROOKLYN,DEP,Noise,5,False,
+2021,Brooklyn,05 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2021,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,05 BROOKLYN,DSNY,Sanitation Condition,155,False,
+2021,Brooklyn,06 BROOKLYN,DEP,Noise,10,False,
+2021,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,11,False,
+2021,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,12,False,
+2021,Brooklyn,06 BROOKLYN,DSNY,Sanitation Condition,82,False,
+2021,Brooklyn,07 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,5,False,
+2021,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2021,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,5,False,
+2021,Brooklyn,07 BROOKLYN,DSNY,Sanitation Condition,66,False,
+2021,Brooklyn,08 BROOKLYN,DEP,Noise,7,False,
+2021,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,08 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Brooklyn,08 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2021,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,08 BROOKLYN,DSNY,Sanitation Condition,62,False,
+2021,Brooklyn,09 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,09 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,32,False,
+2021,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,09 BROOKLYN,DSNY,Sanitation Condition,67,False,
+2021,Brooklyn,10 BROOKLYN,DEP,Noise,12,False,
+2021,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,10 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2021,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,5,False,
+2021,Brooklyn,10 BROOKLYN,DSNY,Sanitation Condition,110,False,
+2021,Brooklyn,11 BROOKLYN,DEP,Noise,6,False,
+2021,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,11 BROOKLYN,DSNY,Sanitation Condition,130,False,
+2021,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2021,Brooklyn,12 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,12 BROOKLYN,DSNY,Sanitation Condition,211,False,
+2021,Brooklyn,13 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,10,False,
+2021,Brooklyn,13 BROOKLYN,DSNY,Sanitation Condition,55,False,
+2021,Brooklyn,14 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,14 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,14 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,9,False,
+2021,Brooklyn,14 BROOKLYN,DSNY,Sanitation Condition,199,False,
+2021,Brooklyn,15 BROOKLYN,DEP,Noise,7,False,
+2021,Brooklyn,15 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2021,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,6,False,
+2021,Brooklyn,15 BROOKLYN,DSNY,Sanitation Condition,195,False,
+2021,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,16 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,16 BROOKLYN,DSNY,Sanitation Condition,46,False,
+2021,Brooklyn,17 BROOKLYN,DEP,Noise,,True,under 5
+2021,Brooklyn,17 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2021,Brooklyn,17 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,7,False,
+2021,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2021,Brooklyn,17 BROOKLYN,DSNY,Sanitation Condition,146,False,
+2021,Brooklyn,18 BROOKLYN,DEP,Noise,7,False,
+2021,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,7,False,
+2021,Brooklyn,18 BROOKLYN,DSNY,Sanitation Condition,302,False,
+2021,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,,True,secondary
+2021,Brooklyn,55 BROOKLYN,DSNY,Sanitation Condition,,True,under 5
+2021,Brooklyn,56 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2021,Brooklyn,56 BROOKLYN,DSNY,Sanitation Condition,,True,under 5
+2021,Brooklyn,Unspecified BROOKLYN,DOT,Highway Condition,,True,secondary
+2021,Brooklyn,Unspecified BROOKLYN,DSNY,Sanitation Condition,,True,under 5
+2021,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,18,False,
+2021,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,01 MANHATTAN,DPR,Animal in a Park,9,False,
+2021,Manhattan,01 MANHATTAN,DSNY,Sanitation Condition,22,False,
+2021,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,9,False,
+2021,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,02 MANHATTAN,DPR,Animal in a Park,11,False,
+2021,Manhattan,02 MANHATTAN,DSNY,Sanitation Condition,35,False,
+2021,Manhattan,03 MANHATTAN,DEP,Noise,,True,under 5
+2021,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,14,False,
+2021,Manhattan,03 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,03 MANHATTAN,DPR,Animal in a Park,13,False,
+2021,Manhattan,03 MANHATTAN,DSNY,Sanitation Condition,48,False,
+2021,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,22,False,
+2021,Manhattan,04 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,04 MANHATTAN,DPR,Animal in a Park,12,False,
+2021,Manhattan,04 MANHATTAN,DSNY,Sanitation Condition,20,False,
+2021,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,12,False,
+2021,Manhattan,05 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Manhattan,05 MANHATTAN,DOHMH,Illegal Animal Sold,,True,under 5
+2021,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,05 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2021,Manhattan,05 MANHATTAN,DSNY,Sanitation Condition,22,False,
+2021,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,7,False,
+2021,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,06 MANHATTAN,DPR,Animal in a Park,8,False,
+2021,Manhattan,06 MANHATTAN,DSNY,Sanitation Condition,22,False,
+2021,Manhattan,07 MANHATTAN,DEP,Noise,,True,under 5
+2021,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,13,False,
+2021,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,07 MANHATTAN,DPR,Animal in a Park,38,False,
+2021,Manhattan,07 MANHATTAN,DSNY,Sanitation Condition,54,False,
+2021,Manhattan,08 BRONX,DSNY,Sanitation Condition,,True,under 5
+2021,Manhattan,08 MANHATTAN,DEP,Noise,,True,under 5
+2021,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,16,False,
+2021,Manhattan,08 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,08 MANHATTAN,DPR,Animal in a Park,12,False,
+2021,Manhattan,08 MANHATTAN,DSNY,Sanitation Condition,55,False,
+2021,Manhattan,09 MANHATTAN,DEP,Noise,,True,under 5
+2021,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2021,Manhattan,09 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,09 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2021,Manhattan,09 MANHATTAN,DPR,Animal in a Park,14,False,
+2021,Manhattan,09 MANHATTAN,DSNY,Sanitation Condition,,True,secondary
+2021,Manhattan,10 MANHATTAN,DEP,Noise,,True,under 5
+2021,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2021,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,21,False,
+2021,Manhattan,10 MANHATTAN,DPR,Animal in a Park,8,False,
+2021,Manhattan,10 MANHATTAN,DSNY,Sanitation Condition,45,False,
+2021,Manhattan,11 MANHATTAN,DEP,Noise,,True,under 5
+2021,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Manhattan,11 MANHATTAN,DPR,Animal in a Park,10,False,
+2021,Manhattan,11 MANHATTAN,DSNY,Sanitation Condition,42,False,
+2021,Manhattan,12 MANHATTAN,DEP,Noise,,True,secondary
+2021,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2021,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Facility,13,False,
+2021,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,20,False,
+2021,Manhattan,12 MANHATTAN,DPR,Animal in a Park,26,False,
+2021,Manhattan,12 MANHATTAN,DSNY,Sanitation Condition,39,False,
+2021,Manhattan,64 MANHATTAN,DPR,Animal in a Park,32,False,
+2021,Manhattan,Unspecified MANHATTAN,DOT,Highway Condition,,True,secondary
+2021,Manhattan,Unspecified MANHATTAN,DPR,Animal in a Park,,True,under 5
+2021,Queens,01 QUEENS,DEP,Noise,11,False,
+2021,Queens,01 QUEENS,DOHMH,Food Establishment,8,False,
+2021,Queens,01 QUEENS,DOHMH,Unsanitary Animal Facility,6,False,
+2021,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2021,Queens,01 QUEENS,DPR,Animal in a Park,13,False,
+2021,Queens,01 QUEENS,DSNY,Sanitation Condition,122,False,
+2021,Queens,02 QUEENS,DEP,Noise,,True,secondary
+2021,Queens,02 QUEENS,DOHMH,Food Establishment,14,False,
+2021,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,02 QUEENS,DPR,Animal in a Park,11,False,
+2021,Queens,02 QUEENS,DSNY,Sanitation Condition,52,False,
+2021,Queens,03 QUEENS,DEP,Noise,11,False,
+2021,Queens,03 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,03 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2021,Queens,03 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,03 QUEENS,DSNY,Sanitation Condition,64,False,
+2021,Queens,04 QUEENS,DEP,Noise,10,False,
+2021,Queens,04 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,04 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,04 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,04 QUEENS,DSNY,Sanitation Condition,50,False,
+2021,Queens,05 QUEENS,DEP,Noise,,True,under 5
+2021,Queens,05 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,05 QUEENS,DOHMH,Illegal Animal Kept as Pet,8,False,
+2021,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,14,False,
+2021,Queens,05 QUEENS,DPR,Animal in a Park,10,False,
+2021,Queens,05 QUEENS,DSNY,Sanitation Condition,176,False,
+2021,Queens,06 QUEENS,DEP,Noise,,True,under 5
+2021,Queens,06 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,06 QUEENS,DOHMH,Illegal Animal Kept as Pet,5,False,
+2021,Queens,06 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,06 QUEENS,DPR,Animal in a Park,12,False,
+2021,Queens,06 QUEENS,DSNY,Sanitation Condition,71,False,
+2021,Queens,07 QUEENS,DEP,Noise,11,False,
+2021,Queens,07 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,7,False,
+2021,Queens,07 QUEENS,DOHMH,Unsanitary Animal Facility,,True,secondary
+2021,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2021,Queens,07 QUEENS,DPR,Animal in a Park,10,False,
+2021,Queens,07 QUEENS,DSNY,Sanitation Condition,164,False,
+2021,Queens,08 QUEENS,DEP,Noise,5,False,
+2021,Queens,08 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2021,Queens,08 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,08 QUEENS,DSNY,Sanitation Condition,179,False,
+2021,Queens,09 QUEENS,DEP,Noise,,True,under 5
+2021,Queens,09 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,09 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,09 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,09 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,09 QUEENS,DSNY,Sanitation Condition,158,False,
+2021,Queens,10 QUEENS,DEP,Noise,,True,under 5
+2021,Queens,10 QUEENS,DOHMH,Illegal Animal Kept as Pet,9,False,
+2021,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2021,Queens,10 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,10 QUEENS,DSNY,Sanitation Condition,123,False,
+2021,Queens,11 QUEENS,DEP,Noise,7,False,
+2021,Queens,11 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,11 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2021,Queens,11 QUEENS,DPR,Animal in a Park,8,False,
+2021,Queens,11 QUEENS,DSNY,Sanitation Condition,118,False,
+2021,Queens,12 QUEENS,DEP,Noise,6,False,
+2021,Queens,12 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,12 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,12 QUEENS,DSNY,Sanitation Condition,278,False,
+2021,Queens,13 QUEENS,DEP,Noise,7,False,
+2021,Queens,13 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2021,Queens,13 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,13 QUEENS,DSNY,Sanitation Condition,248,False,
+2021,Queens,14 QUEENS,DEP,Noise,6,False,
+2021,Queens,14 QUEENS,DOHMH,Food Establishment,,True,under 5
+2021,Queens,14 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2021,Queens,14 QUEENS,DPR,Animal in a Park,13,False,
+2021,Queens,14 QUEENS,DSNY,Sanitation Condition,74,False,
+2021,Queens,81 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,81 QUEENS,DPR,Animal in a Park,10,False,
+2021,Queens,81 QUEENS,DSNY,Sanitation Condition,,True,under 5
+2021,Queens,82 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,84 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2021,Queens,84 QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,Unspecified QUEENS,DOT,Highway Condition,38,False,
+2021,Queens,Unspecified QUEENS,DPR,Animal in a Park,,True,under 5
+2021,Queens,Unspecified QUEENS,DSNY,Sanitation Condition,,True,secondary
+2021,Staten Island,01 STATEN ISLAND,DEP,Noise,,True,secondary
+2021,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2021,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2021,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2021,Staten Island,01 STATEN ISLAND,DSNY,Sanitation Condition,230,False,
+2021,Staten Island,02 STATEN ISLAND,DEP,Noise,12,False,
+2021,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,secondary
+2021,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2021,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,14,False,
+2021,Staten Island,02 STATEN ISLAND,DSNY,Sanitation Condition,211,False,
+2021,Staten Island,03 STATEN ISLAND,DEP,Noise,,True,under 5
+2021,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2021,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Sold,,True,under 5
+2021,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2021,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2021,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,24,False,
+2021,Staten Island,03 STATEN ISLAND,DSNY,Sanitation Condition,213,False,
+2021,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2021,Staten Island,95 STATEN ISLAND,DSNY,Sanitation Condition,,True,under 5
+2021,Staten Island,Unspecified STATEN ISLAND,DOT,Highway Condition,,True,secondary
+2021,Staten Island,Unspecified STATEN ISLAND,DSNY,Sanitation Condition,,True,under 5
+2021,Unspecified,0 Unspecified,DOT,Highway Condition,77,False,
+2021,Unspecified,0 Unspecified,DSNY,Sanitation Condition,54,False,
+2021,,,DSNY,Sanitation Condition,37,False,
+2022,Bronx,01 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,01 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,01 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Bronx,01 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2022,Bronx,01 BRONX,DPR,Animal in a Park,6,False,
+2022,Bronx,02 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,02 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,02 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Bronx,02 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,02 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,03 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,03 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,03 BRONX,DPR,Animal in a Park,6,False,
+2022,Bronx,04 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,04 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,04 BRONX,DPR,Animal in a Park,8,False,
+2022,Bronx,05 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,05 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Bronx,05 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,06 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,06 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,06 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,06 BRONX,DPR,Animal in a Park,9,False,
+2022,Bronx,07 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,07 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,07 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,07 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,08 BRONX,DEP,Noise,7,False,
+2022,Bronx,08 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Bronx,08 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,08 BRONX,DPR,Animal in a Park,6,False,
+2022,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,09 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,09 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,09 BRONX,DPR,Animal in a Park,5,False,
+2022,Bronx,10 BRONX,DEP,Noise,6,False,
+2022,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,10 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,10 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,11 BRONX,DEP,Noise,5,False,
+2022,Bronx,11 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,11 BRONX,DOHMH,Illegal Animal Kept as Pet,5,False,
+2022,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,11 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,12 BRONX,DEP,Noise,,True,under 5
+2022,Bronx,12 BRONX,DOHMH,Food Establishment,,True,under 5
+2022,Bronx,12 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Bronx,12 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Bronx,12 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,26 BRONX,DPR,Animal in a Park,,True,under 5
+2022,Bronx,28 BRONX,DPR,Animal in a Park,5,False,
+2022,Bronx,Unspecified BRONX,DOT,Highway Condition,20,False,
+2022,Brooklyn,01 BROOKLYN,DEP,Noise,,True,secondary
+2022,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,19,False,
+2022,Brooklyn,01 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,11,False,
+2022,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,39,False,
+2022,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,26,False,
+2022,Brooklyn,02 BROOKLYN,DEP,Noise,11,False,
+2022,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,28,False,
+2022,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,13,False,
+2022,Brooklyn,03 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,03 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,03 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Facility,8,False,
+2022,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2022,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,25,False,
+2022,Brooklyn,04 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,04 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2022,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,5,False,
+2022,Brooklyn,05 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2022,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,06 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,29,False,
+2022,Brooklyn,06 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,7,False,
+2022,Brooklyn,07 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,7,False,
+2022,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,9,False,
+2022,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2022,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,08 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,08 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,09 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,09 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,13,False,
+2022,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,6,False,
+2022,Brooklyn,10 BROOKLYN,DEP,Noise,9,False,
+2022,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,17,False,
+2022,Brooklyn,11 BROOKLYN,DEP,Noise,11,False,
+2022,Brooklyn,11 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,11 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2022,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,12 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,12 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2022,Brooklyn,12 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,13 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,13 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2022,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,12,False,
+2022,Brooklyn,14 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,14 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2022,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,15 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,15 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,15 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2022,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,12,False,
+2022,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,17 BROOKLYN,DEP,Noise,7,False,
+2022,Brooklyn,17 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,17 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2022,Brooklyn,18 BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,18 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,7,False,
+2022,Brooklyn,55 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2022,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,,True,secondary
+2022,Brooklyn,56 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Brooklyn,Unspecified BROOKLYN,DEP,Noise,,True,under 5
+2022,Brooklyn,Unspecified BROOKLYN,DOT,Highway Condition,,True,secondary
+2022,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,11,False,
+2022,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,01 MANHATTAN,DPR,Animal in a Park,17,False,
+2022,Manhattan,02 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,8,False,
+2022,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,02 MANHATTAN,DPR,Animal in a Park,9,False,
+2022,Manhattan,03 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,11,False,
+2022,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,03 MANHATTAN,DPR,Animal in a Park,37,False,
+2022,Manhattan,04 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,60,False,
+2022,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,04 MANHATTAN,DPR,Animal in a Park,5,False,
+2022,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,24,False,
+2022,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,05 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2022,Manhattan,06 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,10,False,
+2022,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,06 MANHATTAN,DPR,Animal in a Park,11,False,
+2022,Manhattan,07 MANHATTAN,DEP,Noise,7,False,
+2022,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,52,False,
+2022,Manhattan,07 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2022,Manhattan,07 MANHATTAN,DPR,Animal in a Park,19,False,
+2022,Manhattan,08 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,27,False,
+2022,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,5,False,
+2022,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2022,Manhattan,08 MANHATTAN,DPR,Animal in a Park,18,False,
+2022,Manhattan,09 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2022,Manhattan,09 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Manhattan,09 MANHATTAN,DPR,Animal in a Park,14,False,
+2022,Manhattan,10 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2022,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,10 MANHATTAN,DPR,Animal in a Park,19,False,
+2022,Manhattan,11 MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,11 MANHATTAN,DOHMH,Food Establishment,5,False,
+2022,Manhattan,11 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Manhattan,11 MANHATTAN,DPR,Animal in a Park,7,False,
+2022,Manhattan,12 MANHATTAN,DEP,Noise,25,False,
+2022,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2022,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2022,Manhattan,12 MANHATTAN,DPR,Animal in a Park,23,False,
+2022,Manhattan,64 MANHATTAN,DPR,Animal in a Park,40,False,
+2022,Manhattan,Unspecified MANHATTAN,DEP,Noise,,True,under 5
+2022,Manhattan,Unspecified MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2022,Manhattan,Unspecified MANHATTAN,DOT,Highway Condition,9,False,
+2022,Manhattan,Unspecified MANHATTAN,DPR,Animal in a Park,,True,under 5
+2022,Queens,01 QUEENS,DEP,Noise,,True,under 5
+2022,Queens,01 QUEENS,DOHMH,Food Establishment,6,False,
+2022,Queens,01 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,01 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Queens,01 QUEENS,DPR,Animal in a Park,12,False,
+2022,Queens,02 QUEENS,DEP,Noise,,True,under 5
+2022,Queens,02 QUEENS,DOHMH,Food Establishment,16,False,
+2022,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Queens,02 QUEENS,DPR,Animal in a Park,8,False,
+2022,Queens,03 QUEENS,DEP,Noise,6,False,
+2022,Queens,03 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,03 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,7,False,
+2022,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2022,Queens,03 QUEENS,DPR,Animal in a Park,7,False,
+2022,Queens,04 QUEENS,DEP,Noise,13,False,
+2022,Queens,04 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,04 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,04 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,05 QUEENS,DEP,Noise,,True,under 5
+2022,Queens,05 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,05 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2022,Queens,05 QUEENS,DPR,Animal in a Park,5,False,
+2022,Queens,06 QUEENS,DEP,Noise,8,False,
+2022,Queens,06 QUEENS,DOHMH,Food Establishment,7,False,
+2022,Queens,06 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,06 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2022,Queens,06 QUEENS,DPR,Animal in a Park,,True,under 5
+2022,Queens,07 QUEENS,DEP,Noise,33,False,
+2022,Queens,07 QUEENS,DOHMH,Food Establishment,,True,secondary
+2022,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,7,False,
+2022,Queens,07 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Queens,07 QUEENS,DOHMH,Unsanitary Animal Facility,6,False,
+2022,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2022,Queens,07 QUEENS,DPR,Animal in a Park,14,False,
+2022,Queens,08 QUEENS,DEP,Noise,12,False,
+2022,Queens,08 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,08 QUEENS,DOHMH,Illegal Animal Kept as Pet,19,False,
+2022,Queens,08 QUEENS,DOHMH,Illegal Animal Sold,13,False,
+2022,Queens,08 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,40,False,
+2022,Queens,08 QUEENS,DPR,Animal in a Park,,True,under 5
+2022,Queens,09 QUEENS,DEP,Noise,12,False,
+2022,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2022,Queens,09 QUEENS,DPR,Animal in a Park,,True,under 5
+2022,Queens,10 QUEENS,DEP,Noise,,True,under 5
+2022,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Queens,11 QUEENS,DEP,Noise,,True,under 5
+2022,Queens,11 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,11 QUEENS,DOHMH,Illegal Animal Kept as Pet,6,False,
+2022,Queens,11 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Queens,11 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2022,Queens,11 QUEENS,DPR,Animal in a Park,15,False,
+2022,Queens,12 QUEENS,DEP,Noise,6,False,
+2022,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,12 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Queens,12 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2022,Queens,12 QUEENS,DPR,Animal in a Park,8,False,
+2022,Queens,13 QUEENS,DEP,Noise,9,False,
+2022,Queens,13 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,13 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,13 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Queens,13 QUEENS,DPR,Animal in a Park,,True,under 5
+2022,Queens,14 QUEENS,DEP,Noise,,True,under 5
+2022,Queens,14 QUEENS,DOHMH,Food Establishment,,True,under 5
+2022,Queens,14 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Queens,14 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Queens,14 QUEENS,DPR,Animal in a Park,12,False,
+2022,Queens,81 QUEENS,DPR,Animal in a Park,6,False,
+2022,Queens,82 QUEENS,DPR,Animal in a Park,5,False,
+2022,Queens,Unspecified QUEENS,DEP,Noise,,True,under 5
+2022,Queens,Unspecified QUEENS,DOT,Highway Condition,,True,secondary
+2022,Staten Island,01 STATEN ISLAND,DEP,Noise,5,False,
+2022,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,secondary
+2022,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2022,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,17,False,
+2022,Staten Island,02 STATEN ISLAND,DEP,Noise,12,False,
+2022,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,secondary
+2022,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Sold,,True,under 5
+2022,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2022,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2022,Staten Island,03 STATEN ISLAND,DEP,Noise,7,False,
+2022,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2022,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2022,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2022,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,17,False,
+2022,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2022,Staten Island,Unspecified STATEN ISLAND,DOT,Highway Condition,72,False,
+2022,Unspecified,0 Unspecified,DOHMH,Food Establishment,,True,under 5
+2022,Unspecified,0 Unspecified,DPR,Animal in a Park,,True,under 5
+2023,Bronx,01 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,01 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Bronx,01 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,02 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,02 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,02 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Bronx,02 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,03 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,03 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,03 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Bronx,03 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,04 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,04 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Bronx,04 BRONX,DPR,Animal in a Park,8,False,
+2023,Bronx,05 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,05 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Bronx,05 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Bronx,05 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,06 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,06 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Bronx,06 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Bronx,06 BRONX,DPR,Animal in a Park,12,False,
+2023,Bronx,07 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,07 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,07 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2023,Bronx,07 BRONX,DPR,Animal in a Park,6,False,
+2023,Bronx,08 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,08 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,08 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Bronx,08 BRONX,DPR,Animal in a Park,13,False,
+2023,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2023,Bronx,09 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Bronx,09 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,10 BRONX,DEP,Noise,6,False,
+2023,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2023,Bronx,10 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Bronx,10 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,11 BRONX,DEP,Noise,9,False,
+2023,Bronx,11 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Bronx,11 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Bronx,11 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,12 BRONX,DEP,Noise,6,False,
+2023,Bronx,12 BRONX,DOHMH,Unsanitary Animal Facility,10,False,
+2023,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Bronx,12 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,26 BRONX,DPR,Animal in a Park,,True,under 5
+2023,Bronx,28 BRONX,DPR,Animal in a Park,5,False,
+2023,Bronx,Unspecified BRONX,DOT,Highway Condition,,True,secondary
+2023,Bronx,Unspecified BRONX,DPR,Animal in a Park,,True,under 5
+2023,Brooklyn,01 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,30,False,
+2023,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,25,False,
+2023,Brooklyn,02 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,56,False,
+2023,Brooklyn,02 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Facility,6,False,
+2023,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,12,False,
+2023,Brooklyn,03 BROOKLYN,DEP,Noise,5,False,
+2023,Brooklyn,03 BROOKLYN,DOHMH,Food Establishment,9,False,
+2023,Brooklyn,03 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,5,False,
+2023,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,23,False,
+2023,Brooklyn,04 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,04 BROOKLYN,DOHMH,Food Establishment,7,False,
+2023,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,11,False,
+2023,Brooklyn,05 BROOKLYN,DEP,Noise,7,False,
+2023,Brooklyn,05 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,7,False,
+2023,Brooklyn,06 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,24,False,
+2023,Brooklyn,06 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2023,Brooklyn,07 BROOKLYN,DEP,Noise,8,False,
+2023,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2023,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2023,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,5,False,
+2023,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,8,False,
+2023,Brooklyn,08 BROOKLYN,DEP,Noise,8,False,
+2023,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,,True,secondary
+2023,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2023,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,12,False,
+2023,Brooklyn,09 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,09 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2023,Brooklyn,09 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,7,False,
+2023,Brooklyn,10 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,7,False,
+2023,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2023,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,15,False,
+2023,Brooklyn,11 BROOKLYN,DEP,Noise,7,False,
+2023,Brooklyn,11 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2023,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2023,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2023,Brooklyn,12 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,12 BROOKLYN,DOHMH,Food Establishment,5,False,
+2023,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,12 BROOKLYN,DPR,Animal in a Park,7,False,
+2023,Brooklyn,13 BROOKLYN,DEP,Noise,5,False,
+2023,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,17,False,
+2023,Brooklyn,14 BROOKLYN,DEP,Noise,11,False,
+2023,Brooklyn,14 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2023,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2023,Brooklyn,15 BROOKLYN,DEP,Noise,12,False,
+2023,Brooklyn,15 BROOKLYN,DOHMH,Food Establishment,8,False,
+2023,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2023,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,8,False,
+2023,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Brooklyn,16 BROOKLYN,DPR,Animal in a Park,5,False,
+2023,Brooklyn,17 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,17 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Brooklyn,18 BROOKLYN,DEP,Noise,,True,under 5
+2023,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2023,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,19,False,
+2023,Brooklyn,55 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2023,Brooklyn,55 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,21,False,
+2023,Brooklyn,Unspecified BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2023,Brooklyn,Unspecified BROOKLYN,DOT,Highway Condition,,True,secondary
+2023,Manhattan,01 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,32,False,
+2023,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,01 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2023,Manhattan,02 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,32,False,
+2023,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Manhattan,02 MANHATTAN,DPR,Animal in a Park,10,False,
+2023,Manhattan,03 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,20,False,
+2023,Manhattan,03 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Manhattan,03 MANHATTAN,DPR,Animal in a Park,11,False,
+2023,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,144,False,
+2023,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Manhattan,04 MANHATTAN,DPR,Animal in a Park,5,False,
+2023,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,53,False,
+2023,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2023,Manhattan,05 MANHATTAN,DPR,Animal in a Park,6,False,
+2023,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,18,False,
+2023,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,secondary
+2023,Manhattan,06 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2023,Manhattan,07 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,60,False,
+2023,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Manhattan,07 MANHATTAN,DPR,Animal in a Park,30,False,
+2023,Manhattan,08 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,57,False,
+2023,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,9,False,
+2023,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Manhattan,08 MANHATTAN,DPR,Animal in a Park,8,False,
+2023,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2023,Manhattan,09 MANHATTAN,DPR,Animal in a Park,,True,secondary
+2023,Manhattan,10 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2023,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Manhattan,10 MANHATTAN,DPR,Animal in a Park,8,False,
+2023,Manhattan,11 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,11 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Manhattan,11 MANHATTAN,DPR,Animal in a Park,11,False,
+2023,Manhattan,12 MANHATTAN,DEP,Noise,,True,under 5
+2023,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2023,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2023,Manhattan,12 MANHATTAN,DPR,Animal in a Park,28,False,
+2023,Manhattan,64 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2023,Manhattan,64 MANHATTAN,DPR,Animal in a Park,,True,secondary
+2023,Manhattan,Unspecified MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2023,Manhattan,Unspecified MANHATTAN,DOT,Highway Condition,7,False,
+2023,Manhattan,Unspecified MANHATTAN,DPR,Animal in a Park,,True,under 5
+2023,Queens,01 QUEENS,DEP,Noise,,True,under 5
+2023,Queens,01 QUEENS,DOHMH,Food Establishment,8,False,
+2023,Queens,01 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2023,Queens,01 QUEENS,DPR,Animal in a Park,18,False,
+2023,Queens,02 QUEENS,DEP,Noise,,True,under 5
+2023,Queens,02 QUEENS,DOHMH,Food Establishment,14,False,
+2023,Queens,02 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,02 QUEENS,DPR,Animal in a Park,12,False,
+2023,Queens,03 QUEENS,DEP,Noise,,True,under 5
+2023,Queens,03 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,32,False,
+2023,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Queens,03 QUEENS,DPR,Animal in a Park,,True,under 5
+2023,Queens,04 QUEENS,DEP,Noise,,True,under 5
+2023,Queens,04 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,04 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2023,Queens,04 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,05 QUEENS,DEP,Noise,9,False,
+2023,Queens,05 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,05 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,05 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,05 QUEENS,DPR,Animal in a Park,,True,under 5
+2023,Queens,06 QUEENS,DEP,Noise,14,False,
+2023,Queens,06 QUEENS,DOHMH,Food Establishment,13,False,
+2023,Queens,06 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,06 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,06 QUEENS,DPR,Animal in a Park,,True,under 5
+2023,Queens,07 QUEENS,DEP,Noise,16,False,
+2023,Queens,07 QUEENS,DOHMH,Food Establishment,7,False,
+2023,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,07 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2023,Queens,07 QUEENS,DPR,Animal in a Park,20,False,
+2023,Queens,08 QUEENS,DEP,Noise,6,False,
+2023,Queens,08 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,08 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,08 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2023,Queens,08 QUEENS,DPR,Animal in a Park,6,False,
+2023,Queens,09 QUEENS,DEP,Noise,,True,under 5
+2023,Queens,09 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,09 QUEENS,DPR,Animal in a Park,,True,under 5
+2023,Queens,10 QUEENS,DEP,Noise,,True,under 5
+2023,Queens,10 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2023,Queens,11 QUEENS,DEP,Noise,,True,secondary
+2023,Queens,11 QUEENS,DOHMH,Food Establishment,8,False,
+2023,Queens,11 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2023,Queens,11 QUEENS,DPR,Animal in a Park,12,False,
+2023,Queens,12 QUEENS,DEP,Noise,8,False,
+2023,Queens,12 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,12 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2023,Queens,12 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Queens,12 QUEENS,DPR,Animal in a Park,10,False,
+2023,Queens,13 QUEENS,DEP,Noise,8,False,
+2023,Queens,13 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,13 QUEENS,DPR,Animal in a Park,10,False,
+2023,Queens,14 QUEENS,DEP,Noise,5,False,
+2023,Queens,14 QUEENS,DOHMH,Food Establishment,,True,under 5
+2023,Queens,14 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Queens,14 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2023,Queens,14 QUEENS,DPR,Animal in a Park,16,False,
+2023,Queens,81 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Queens,82 QUEENS,DPR,Animal in a Park,,True,under 5
+2023,Queens,Unspecified QUEENS,DOT,Highway Condition,103,False,
+2023,Staten Island,01 STATEN ISLAND,DEP,Noise,,True,secondary
+2023,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2023,Staten Island,01 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2023,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,17,False,
+2023,Staten Island,02 STATEN ISLAND,DEP,Noise,26,False,
+2023,Staten Island,02 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2023,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,5,False,
+2023,Staten Island,03 STATEN ISLAND,DEP,Noise,,True,under 5
+2023,Staten Island,03 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2023,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2023,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2023,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2023,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,11,False,
+2023,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2023,Staten Island,Unspecified STATEN ISLAND,DOT,Highway Condition,,True,secondary
+2023,Staten Island,Unspecified STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2023,Unspecified,0 Unspecified,DOHMH,Food Establishment,,True,secondary
+2023,Unspecified,0 Unspecified,DPR,Animal in a Park,,True,under 5
+2024,Bronx,01 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,01 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,01 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2024,Bronx,01 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,02 BRONX,DEP,Noise,5,False,
+2024,Bronx,02 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,02 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Bronx,02 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,03 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Bronx,03 BRONX,DPR,Animal in a Park,7,False,
+2024,Bronx,04 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,04 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,04 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2024,Bronx,04 BRONX,DPR,Animal in a Park,15,False,
+2024,Bronx,05 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,05 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,05 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Bronx,05 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Bronx,06 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,06 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,06 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2024,Bronx,06 BRONX,DPR,Animal in a Park,5,False,
+2024,Bronx,07 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,07 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2024,Bronx,07 BRONX,DPR,Animal in a Park,7,False,
+2024,Bronx,08 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,08 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,08 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Bronx,08 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Bronx,08 BRONX,DPR,Animal in a Park,5,False,
+2024,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2024,Bronx,09 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,09 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2024,Bronx,09 BRONX,DPR,Animal in a Park,7,False,
+2024,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,10 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Bronx,10 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,11 BRONX,DEP,Noise,9,False,
+2024,Bronx,11 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,11 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Bronx,11 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Bronx,11 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,12 BRONX,DEP,Noise,8,False,
+2024,Bronx,12 BRONX,DOHMH,Food Establishment,,True,under 5
+2024,Bronx,12 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Bronx,12 BRONX,DOHMH,Unsanitary Animal Facility,7,False,
+2024,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2024,Bronx,12 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,26 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,28 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Bronx,28 BRONX,DPR,Animal in a Park,,True,under 5
+2024,Bronx,Unspecified BRONX,DOT,Highway Condition,90,False,
+2024,Brooklyn,01 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,73,False,
+2024,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2024,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,28,False,
+2024,Brooklyn,02 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,135,False,
+2024,Brooklyn,02 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,02 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2024,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Facility,10,False,
+2024,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2024,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,21,False,
+2024,Brooklyn,03 BROOKLYN,DEP,Noise,17,False,
+2024,Brooklyn,03 BROOKLYN,DOHMH,Food Establishment,16,False,
+2024,Brooklyn,03 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2024,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,16,False,
+2024,Brooklyn,04 BROOKLYN,DEP,Noise,5,False,
+2024,Brooklyn,04 BROOKLYN,DOHMH,Food Establishment,5,False,
+2024,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,7,False,
+2024,Brooklyn,05 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2024,Brooklyn,06 BROOKLYN,DEP,Noise,,True,secondary
+2024,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,15,False,
+2024,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,19,False,
+2024,Brooklyn,07 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,7,False,
+2024,Brooklyn,07 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,7,False,
+2024,Brooklyn,08 BROOKLYN,DEP,Noise,10,False,
+2024,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,9,False,
+2024,Brooklyn,08 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2024,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,9,False,
+2024,Brooklyn,09 BROOKLYN,DEP,Noise,8,False,
+2024,Brooklyn,09 BROOKLYN,DOHMH,Food Establishment,,True,secondary
+2024,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,7,False,
+2024,Brooklyn,10 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,8,False,
+2024,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,33,False,
+2024,Brooklyn,11 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,11 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2024,Brooklyn,11 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,6,False,
+2024,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2024,Brooklyn,12 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,12 BROOKLYN,DPR,Animal in a Park,6,False,
+2024,Brooklyn,13 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2024,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,12,False,
+2024,Brooklyn,14 BROOKLYN,DEP,Noise,13,False,
+2024,Brooklyn,14 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2024,Brooklyn,14 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2024,Brooklyn,15 BROOKLYN,DEP,Noise,5,False,
+2024,Brooklyn,15 BROOKLYN,DOHMH,Food Establishment,10,False,
+2024,Brooklyn,15 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2024,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,9,False,
+2024,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2024,Brooklyn,16 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,16 BROOKLYN,DPR,Animal in a Park,6,False,
+2024,Brooklyn,17 BROOKLYN,DEP,Noise,5,False,
+2024,Brooklyn,17 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2024,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Brooklyn,17 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2024,Brooklyn,18 BROOKLYN,DEP,Noise,9,False,
+2024,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,19,False,
+2024,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,17,False,
+2024,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,28,False,
+2024,Brooklyn,56 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2024,Brooklyn,Unspecified BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2024,Brooklyn,Unspecified BROOKLYN,DOT,Highway Condition,36,False,
+2024,Brooklyn,Unspecified BROOKLYN,DPR,Animal in a Park,,True,under 5
+2024,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,34,False,
+2024,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Manhattan,01 MANHATTAN,DPR,Animal in a Park,11,False,
+2024,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,55,False,
+2024,Manhattan,02 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Manhattan,02 MANHATTAN,DPR,Animal in a Park,15,False,
+2024,Manhattan,03 MANHATTAN,DEP,Noise,,True,under 5
+2024,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,21,False,
+2024,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2024,Manhattan,03 MANHATTAN,DPR,Animal in a Park,9,False,
+2024,Manhattan,04 MANHATTAN,DEP,Noise,,True,under 5
+2024,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,138,False,
+2024,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2024,Manhattan,04 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2024,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,47,False,
+2024,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Manhattan,05 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2024,Manhattan,06 MANHATTAN,DEP,Noise,,True,under 5
+2024,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,17,False,
+2024,Manhattan,06 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,06 MANHATTAN,DPR,Animal in a Park,8,False,
+2024,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,82,False,
+2024,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2024,Manhattan,07 MANHATTAN,DPR,Animal in a Park,23,False,
+2024,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,265,False,
+2024,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2024,Manhattan,08 MANHATTAN,DPR,Animal in a Park,10,False,
+2024,Manhattan,09 MANHATTAN,DEP,Noise,,True,under 5
+2024,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,12,False,
+2024,Manhattan,09 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2024,Manhattan,09 MANHATTAN,DPR,Animal in a Park,8,False,
+2024,Manhattan,10 MANHATTAN,DEP,Noise,,True,secondary
+2024,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2024,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2024,Manhattan,10 MANHATTAN,DPR,Animal in a Park,7,False,
+2024,Manhattan,11 MANHATTAN,DEP,Noise,,True,under 5
+2024,Manhattan,11 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2024,Manhattan,11 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2024,Manhattan,11 MANHATTAN,DPR,Animal in a Park,5,False,
+2024,Manhattan,12 MANHATTAN,DEP,Noise,9,False,
+2024,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,7,False,
+2024,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,14,False,
+2024,Manhattan,12 MANHATTAN,DPR,Animal in a Park,26,False,
+2024,Manhattan,64 MANHATTAN,DOHMH,Illegal Animal Sold,,True,under 5
+2024,Manhattan,64 MANHATTAN,DPR,Animal in a Park,,True,secondary
+2024,Manhattan,Unspecified MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2024,Manhattan,Unspecified MANHATTAN,DOT,Highway Condition,,True,secondary
+2024,Queens,01 QUEENS,DEP,Noise,11,False,
+2024,Queens,01 QUEENS,DOHMH,Food Establishment,32,False,
+2024,Queens,01 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,01 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,01 QUEENS,DPR,Animal in a Park,27,False,
+2024,Queens,02 QUEENS,DEP,Noise,,True,under 5
+2024,Queens,02 QUEENS,DOHMH,Food Establishment,18,False,
+2024,Queens,02 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,02 QUEENS,DPR,Animal in a Park,7,False,
+2024,Queens,03 QUEENS,DEP,Noise,,True,under 5
+2024,Queens,03 QUEENS,DOHMH,Food Establishment,6,False,
+2024,Queens,03 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2024,Queens,03 QUEENS,DPR,Animal in a Park,,True,under 5
+2024,Queens,04 QUEENS,DEP,Noise,,True,under 5
+2024,Queens,04 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,04 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,04 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2024,Queens,04 QUEENS,DPR,Animal in a Park,5,False,
+2024,Queens,05 QUEENS,DEP,Noise,8,False,
+2024,Queens,05 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,05 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,05 QUEENS,DOHMH,Unsanitary Animal Facility,10,False,
+2024,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2024,Queens,05 QUEENS,DPR,Animal in a Park,9,False,
+2024,Queens,06 QUEENS,DEP,Noise,8,False,
+2024,Queens,06 QUEENS,DOHMH,Food Establishment,12,False,
+2024,Queens,06 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,secondary
+2024,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,06 QUEENS,DPR,Animal in a Park,9,False,
+2024,Queens,07 QUEENS,DEP,Noise,9,False,
+2024,Queens,07 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,07 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2024,Queens,07 QUEENS,DPR,Animal in a Park,8,False,
+2024,Queens,08 QUEENS,DEP,Noise,15,False,
+2024,Queens,08 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,08 QUEENS,DPR,Animal in a Park,8,False,
+2024,Queens,09 QUEENS,DEP,Noise,5,False,
+2024,Queens,09 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,09 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,09 QUEENS,DPR,Animal in a Park,,True,under 5
+2024,Queens,10 QUEENS,DEP,Noise,7,False,
+2024,Queens,10 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,10 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,10 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,11 QUEENS,DEP,Noise,5,False,
+2024,Queens,11 QUEENS,DOHMH,Food Establishment,9,False,
+2024,Queens,11 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2024,Queens,11 QUEENS,DPR,Animal in a Park,6,False,
+2024,Queens,12 QUEENS,DEP,Noise,8,False,
+2024,Queens,12 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2024,Queens,12 QUEENS,DPR,Animal in a Park,,True,under 5
+2024,Queens,13 QUEENS,DEP,Noise,9,False,
+2024,Queens,13 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,13 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Queens,13 QUEENS,DPR,Animal in a Park,,True,under 5
+2024,Queens,14 QUEENS,DEP,Noise,,True,under 5
+2024,Queens,14 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2024,Queens,14 QUEENS,DPR,Animal in a Park,11,False,
+2024,Queens,81 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,81 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,81 QUEENS,DPR,Animal in a Park,9,False,
+2024,Queens,82 QUEENS,DPR,Animal in a Park,,True,under 5
+2024,Queens,83 QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,84 QUEENS,DPR,Animal in a Park,,True,under 5
+2024,Queens,Unspecified QUEENS,DOHMH,Food Establishment,,True,under 5
+2024,Queens,Unspecified QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2024,Queens,Unspecified QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Queens,Unspecified QUEENS,DOT,Highway Condition,65,False,
+2024,Staten Island,01 STATEN ISLAND,DEP,Noise,21,False,
+2024,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2024,Staten Island,01 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2024,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,14,False,
+2024,Staten Island,02 STATEN ISLAND,DEP,Noise,9,False,
+2024,Staten Island,02 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2024,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,5,False,
+2024,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2024,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2024,Staten Island,03 STATEN ISLAND,DEP,Noise,7,False,
+2024,Staten Island,03 STATEN ISLAND,DOHMH,Food Establishment,5,False,
+2024,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2024,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2024,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,17,False,
+2024,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,13,False,
+2024,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2024,Staten Island,Unspecified STATEN ISLAND,DOT,Highway Condition,65,False,
+2024,Unspecified,0 Unspecified,DOHMH,Food Establishment,20,False,
+2025,Bronx,01 BRONX,DEP,Noise,6,False,
+2025,Bronx,01 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,01 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,01 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,01 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,01 BRONX,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2025,Bronx,01 BRONX,DPR,Animal in a Park,,True,under 5
+2025,Bronx,02 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,02 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,02 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,02 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,02 BRONX,DPR,Animal in a Park,,True,under 5
+2025,Bronx,03 BRONX,DEP,Noise,6,False,
+2025,Bronx,03 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2025,Bronx,03 BRONX,DPR,Animal in a Park,,True,secondary
+2025,Bronx,04 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,04 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,04 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,04 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,04 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2025,Bronx,04 BRONX,DPR,Animal in a Park,15,False,
+2025,Bronx,05 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,05 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,05 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,05 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2025,Bronx,05 BRONX,DPR,Animal in a Park,6,False,
+2025,Bronx,06 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,06 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,06 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,06 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,06 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,06 BRONX,DPR,Animal in a Park,6,False,
+2025,Bronx,07 BRONX,DEP,Noise,8,False,
+2025,Bronx,07 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,07 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,07 BRONX,DPR,Animal in a Park,8,False,
+2025,Bronx,08 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,08 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,08 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,08 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,08 BRONX,DPR,Animal in a Park,8,False,
+2025,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,09 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,09 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,09 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,09 BRONX,DPR,Animal in a Park,7,False,
+2025,Bronx,10 BRONX,DEP,Noise,5,False,
+2025,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,10 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,10 BRONX,DPR,Animal in a Park,,True,under 5
+2025,Bronx,11 BRONX,DEP,Noise,,True,under 5
+2025,Bronx,11 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,11 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Bronx,11 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2025,Bronx,11 BRONX,DPR,Animal in a Park,5,False,
+2025,Bronx,12 BRONX,DEP,Noise,13,False,
+2025,Bronx,12 BRONX,DOHMH,Food Establishment,,True,under 5
+2025,Bronx,12 BRONX,DOHMH,Pet Sale,,True,under 5
+2025,Bronx,12 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2025,Bronx,12 BRONX,DPR,Animal in a Park,,True,under 5
+2025,Bronx,26 BRONX,DPR,Animal in a Park,,True,under 5
+2025,Bronx,27 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Bronx,28 BRONX,DPR,Animal in a Park,5,False,
+2025,Bronx,Unspecified BRONX,DOT,Highway Condition,32,False,
+2025,Brooklyn,01 BROOKLYN,DEP,Noise,7,False,
+2025,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,105,False,
+2025,Brooklyn,01 BROOKLYN,DOHMH,Pet Sale,,True,secondary
+2025,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,32,False,
+2025,Brooklyn,02 BROOKLYN,DEP,Noise,9,False,
+2025,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,208,False,
+2025,Brooklyn,02 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Facility,6,False,
+2025,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2025,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,14,False,
+2025,Brooklyn,03 BROOKLYN,DEP,Noise,5,False,
+2025,Brooklyn,03 BROOKLYN,DOHMH,Food Establishment,12,False,
+2025,Brooklyn,03 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2025,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,14,False,
+2025,Brooklyn,04 BROOKLYN,DEP,Noise,6,False,
+2025,Brooklyn,04 BROOKLYN,DOHMH,Food Establishment,9,False,
+2025,Brooklyn,04 BROOKLYN,DOHMH,Pet Sale,7,False,
+2025,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2025,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,8,False,
+2025,Brooklyn,05 BROOKLYN,DEP,Noise,8,False,
+2025,Brooklyn,05 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2025,Brooklyn,05 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,05 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,22,False,
+2025,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2025,Brooklyn,06 BROOKLYN,DEP,Noise,,True,under 5
+2025,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,62,False,
+2025,Brooklyn,06 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,11,False,
+2025,Brooklyn,07 BROOKLYN,DEP,Noise,8,False,
+2025,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,9,False,
+2025,Brooklyn,07 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,5,False,
+2025,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,18,False,
+2025,Brooklyn,08 BROOKLYN,DEP,Noise,,True,under 5
+2025,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,10,False,
+2025,Brooklyn,08 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,08 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,9,False,
+2025,Brooklyn,09 BROOKLYN,DEP,Noise,8,False,
+2025,Brooklyn,09 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,09 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,7,False,
+2025,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,11,False,
+2025,Brooklyn,10 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2025,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,20,False,
+2025,Brooklyn,11 BROOKLYN,DEP,Noise,9,False,
+2025,Brooklyn,11 BROOKLYN,DOHMH,Food Establishment,6,False,
+2025,Brooklyn,11 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,11 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2025,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,5,False,
+2025,Brooklyn,12 BROOKLYN,DEP,Noise,5,False,
+2025,Brooklyn,12 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2025,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,12 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2025,Brooklyn,12 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2025,Brooklyn,12 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2025,Brooklyn,13 BROOKLYN,DEP,Noise,,True,under 5
+2025,Brooklyn,13 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2025,Brooklyn,13 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2025,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,14,False,
+2025,Brooklyn,14 BROOKLYN,DEP,Noise,,True,under 5
+2025,Brooklyn,14 BROOKLYN,DOHMH,Food Establishment,6,False,
+2025,Brooklyn,14 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,14 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2025,Brooklyn,15 BROOKLYN,DEP,Noise,8,False,
+2025,Brooklyn,15 BROOKLYN,DOHMH,Food Establishment,8,False,
+2025,Brooklyn,15 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2025,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,8,False,
+2025,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2025,Brooklyn,16 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2025,Brooklyn,16 BROOKLYN,DPR,Animal in a Park,8,False,
+2025,Brooklyn,17 BROOKLYN,DEP,Noise,9,False,
+2025,Brooklyn,17 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Brooklyn,17 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2025,Brooklyn,18 BROOKLYN,DEP,Noise,11,False,
+2025,Brooklyn,18 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2025,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,6,False,
+2025,Brooklyn,18 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2025,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,14,False,
+2025,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,9,False,
+2025,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,40,False,
+2025,Brooklyn,56 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2025,Brooklyn,Unspecified BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2025,Brooklyn,Unspecified BROOKLYN,DOT,Highway Condition,22,False,
+2025,Brooklyn,Unspecified BROOKLYN,DPR,Animal in a Park,,True,under 5
+2025,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,44,False,
+2025,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,01 MANHATTAN,DPR,Animal in a Park,9,False,
+2025,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,59,False,
+2025,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,02 MANHATTAN,DPR,Animal in a Park,,True,secondary
+2025,Manhattan,03 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,53,False,
+2025,Manhattan,03 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2025,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,11,False,
+2025,Manhattan,03 MANHATTAN,DPR,Animal in a Park,20,False,
+2025,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,98,False,
+2025,Manhattan,04 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2025,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,04 MANHATTAN,DPR,Animal in a Park,6,False,
+2025,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,56,False,
+2025,Manhattan,05 MANHATTAN,DOHMH,Pet Sale,,True,secondary
+2025,Manhattan,05 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Manhattan,06 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,28,False,
+2025,Manhattan,06 MANHATTAN,DOHMH,Pet Sale,6,False,
+2025,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Manhattan,06 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,06 MANHATTAN,DPR,Animal in a Park,13,False,
+2025,Manhattan,07 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,95,False,
+2025,Manhattan,07 MANHATTAN,DOHMH,Pet Sale,6,False,
+2025,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,07 MANHATTAN,DPR,Animal in a Park,28,False,
+2025,Manhattan,08 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,426,False,
+2025,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,5,False,
+2025,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,08 MANHATTAN,DPR,Animal in a Park,13,False,
+2025,Manhattan,09 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,,True,secondary
+2025,Manhattan,09 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Manhattan,09 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,09 MANHATTAN,DPR,Animal in a Park,25,False,
+2025,Manhattan,10 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,16,False,
+2025,Manhattan,10 MANHATTAN,DOHMH,Illegal Animal Sold,,True,under 5
+2025,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2025,Manhattan,10 MANHATTAN,DPR,Animal in a Park,13,False,
+2025,Manhattan,11 MANHATTAN,DEP,Noise,,True,under 5
+2025,Manhattan,11 MANHATTAN,DOHMH,Food Establishment,7,False,
+2025,Manhattan,11 MANHATTAN,DOHMH,Pet Sale,5,False,
+2025,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Manhattan,11 MANHATTAN,DPR,Animal in a Park,6,False,
+2025,Manhattan,12 MANHATTAN,DEP,Noise,20,False,
+2025,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,7,False,
+2025,Manhattan,12 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,secondary
+2025,Manhattan,12 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2025,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2025,Manhattan,12 MANHATTAN,DPR,Animal in a Park,22,False,
+2025,Manhattan,64 MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2025,Manhattan,64 MANHATTAN,DPR,Animal in a Park,,True,secondary
+2025,Manhattan,Unspecified MANHATTAN,DOT,Highway Condition,13,False,
+2025,Queens,01 QUEENS,DEP,Noise,12,False,
+2025,Queens,01 QUEENS,DOHMH,Food Establishment,32,False,
+2025,Queens,01 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2025,Queens,01 QUEENS,DPR,Animal in a Park,22,False,
+2025,Queens,02 QUEENS,DEP,Noise,,True,under 5
+2025,Queens,02 QUEENS,DOHMH,Food Establishment,31,False,
+2025,Queens,02 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,02 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,02 QUEENS,DPR,Animal in a Park,9,False,
+2025,Queens,03 QUEENS,DEP,Noise,8,False,
+2025,Queens,03 QUEENS,DOHMH,Food Establishment,6,False,
+2025,Queens,03 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,03 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,6,False,
+2025,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,03 QUEENS,DPR,Animal in a Park,6,False,
+2025,Queens,04 QUEENS,DEP,Noise,,True,under 5
+2025,Queens,04 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,04 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,04 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,04 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,04 QUEENS,DPR,Animal in a Park,,True,under 5
+2025,Queens,05 QUEENS,DEP,Noise,10,False,
+2025,Queens,05 QUEENS,DOHMH,Food Establishment,11,False,
+2025,Queens,05 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,05 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2025,Queens,05 QUEENS,DPR,Animal in a Park,5,False,
+2025,Queens,06 QUEENS,DEP,Noise,12,False,
+2025,Queens,06 QUEENS,DOHMH,Food Establishment,23,False,
+2025,Queens,06 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,06 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2025,Queens,06 QUEENS,DPR,Animal in a Park,8,False,
+2025,Queens,07 QUEENS,DEP,Noise,12,False,
+2025,Queens,07 QUEENS,DOHMH,Food Establishment,10,False,
+2025,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,07 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2025,Queens,07 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,07 QUEENS,DOHMH,Unsanitary Animal Facility,6,False,
+2025,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,13,False,
+2025,Queens,07 QUEENS,DPR,Animal in a Park,14,False,
+2025,Queens,08 QUEENS,DEP,Noise,,True,under 5
+2025,Queens,08 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,08 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,08 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,08 QUEENS,DPR,Animal in a Park,5,False,
+2025,Queens,09 QUEENS,DEP,Noise,14,False,
+2025,Queens,09 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,09 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,09 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2025,Queens,09 QUEENS,DPR,Animal in a Park,,True,under 5
+2025,Queens,10 QUEENS,DEP,Noise,,True,under 5
+2025,Queens,10 QUEENS,DOHMH,Food Establishment,5,False,
+2025,Queens,10 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,10 QUEENS,DPR,Animal in a Park,,True,under 5
+2025,Queens,11 QUEENS,DEP,Noise,,True,under 5
+2025,Queens,11 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,11 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,11 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,11 QUEENS,DPR,Animal in a Park,15,False,
+2025,Queens,12 QUEENS,DEP,Noise,17,False,
+2025,Queens,12 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,5,False,
+2025,Queens,12 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,12 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2025,Queens,12 QUEENS,DPR,Animal in a Park,7,False,
+2025,Queens,13 QUEENS,DEP,Noise,5,False,
+2025,Queens,13 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,13 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Queens,13 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2025,Queens,13 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2025,Queens,13 QUEENS,DPR,Animal in a Park,7,False,
+2025,Queens,14 QUEENS,DEP,Noise,5,False,
+2025,Queens,14 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,14 QUEENS,DOHMH,Pet Sale,,True,under 5
+2025,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,11,False,
+2025,Queens,14 QUEENS,DPR,Animal in a Park,30,False,
+2025,Queens,81 QUEENS,DPR,Animal in a Park,,True,under 5
+2025,Queens,82 QUEENS,DPR,Animal in a Park,,True,under 5
+2025,Queens,83 QUEENS,DOHMH,Food Establishment,,True,under 5
+2025,Queens,84 QUEENS,DPR,Animal in a Park,,True,under 5
+2025,Queens,Unspecified QUEENS,DOT,Highway Condition,62,False,
+2025,Staten Island,01 STATEN ISLAND,DEP,Noise,10,False,
+2025,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2025,Staten Island,01 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,6,False,
+2025,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,14,False,
+2025,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,9,False,
+2025,Staten Island,02 STATEN ISLAND,DEP,Noise,8,False,
+2025,Staten Island,02 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2025,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Staten Island,02 STATEN ISLAND,DOHMH,Pet Sale,,True,under 5
+2025,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2025,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2025,Staten Island,03 STATEN ISLAND,DEP,Noise,11,False,
+2025,Staten Island,03 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2025,Staten Island,03 STATEN ISLAND,DOHMH,Pet Sale,,True,under 5
+2025,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2025,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,10,False,
+2025,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,9,False,
+2025,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2025,Staten Island,Unspecified STATEN ISLAND,DOT,Highway Condition,54,False,
+2025,Unspecified,0 Unspecified,DOHMH,Food Establishment,,True,secondary
+2025,Unspecified,0 Unspecified,DPR,Animal in a Park,,True,under 5
+2026,Bronx,01 BRONX,DEP,Noise,5,False,
+2026,Bronx,01 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,01 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Bronx,01 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,01 BRONX,DOHMH,Unsanitary Animal Pvt Property,12,False,
+2026,Bronx,01 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,02 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,02 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,02 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Bronx,02 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,03 BRONX,DEP,Noise,9,False,
+2026,Bronx,03 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,03 BRONX,DOHMH,Pet Sale,5,False,
+2026,Bronx,03 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Bronx,03 BRONX,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2026,Bronx,03 BRONX,DPR,Animal in a Park,9,False,
+2026,Bronx,04 BRONX,DEP,Noise,18,False,
+2026,Bronx,04 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,04 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,04 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Bronx,04 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Bronx,04 BRONX,DPR,Animal in a Park,10,False,
+2026,Bronx,05 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2026,Bronx,05 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,06 BRONX,DEP,Noise,6,False,
+2026,Bronx,06 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Bronx,06 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,06 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Bronx,06 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,07 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,07 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,07 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,07 BRONX,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Bronx,07 BRONX,DPR,Animal in a Park,8,False,
+2026,Bronx,08 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,08 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,08 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Bronx,08 BRONX,DPR,Animal in a Park,10,False,
+2026,Bronx,09 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,09 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,09 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,09 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Bronx,09 BRONX,DOHMH,Unsanitary Animal Pvt Property,11,False,
+2026,Bronx,09 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,10 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,10 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,10 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Bronx,10 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,10 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Bronx,10 BRONX,DPR,Animal in a Park,5,False,
+2026,Bronx,11 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,11 BRONX,DOHMH,Food Establishment,,True,under 5
+2026,Bronx,11 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,11 BRONX,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Bronx,11 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,12 BRONX,DEP,Noise,,True,under 5
+2026,Bronx,12 BRONX,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Bronx,12 BRONX,DOHMH,Pet Sale,,True,under 5
+2026,Bronx,12 BRONX,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Bronx,12 BRONX,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2026,Bronx,12 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,26 BRONX,DPR,Animal in a Park,7,False,
+2026,Bronx,28 BRONX,DPR,Animal in a Park,,True,under 5
+2026,Bronx,Unspecified BRONX,DOT,Highway Condition,17,False,
+2026,Brooklyn,01 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,01 BROOKLYN,DOHMH,Food Establishment,89,False,
+2026,Brooklyn,01 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Brooklyn,01 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Brooklyn,01 BROOKLYN,DPR,Animal in a Park,60,False,
+2026,Brooklyn,02 BROOKLYN,DOHMH,Food Establishment,153,False,
+2026,Brooklyn,02 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Brooklyn,02 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Facility,5,False,
+2026,Brooklyn,02 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Brooklyn,02 BROOKLYN,DPR,Animal in a Park,15,False,
+2026,Brooklyn,03 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,03 BROOKLYN,DOHMH,Food Establishment,15,False,
+2026,Brooklyn,03 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,03 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Brooklyn,03 BROOKLYN,DPR,Animal in a Park,30,False,
+2026,Brooklyn,04 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,04 BROOKLYN,DOHMH,Food Establishment,6,False,
+2026,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Brooklyn,04 BROOKLYN,DOHMH,Illegal Animal Sold,,True,under 5
+2026,Brooklyn,04 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Brooklyn,04 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2026,Brooklyn,04 BROOKLYN,DPR,Animal in a Park,5,False,
+2026,Brooklyn,05 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,05 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,05 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,05 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Brooklyn,05 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2026,Brooklyn,06 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,06 BROOKLYN,DOHMH,Food Establishment,48,False,
+2026,Brooklyn,06 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2026,Brooklyn,06 BROOKLYN,DPR,Animal in a Park,17,False,
+2026,Brooklyn,07 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,07 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Brooklyn,07 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Brooklyn,07 BROOKLYN,DPR,Animal in a Park,11,False,
+2026,Brooklyn,08 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,08 BROOKLYN,DOHMH,Food Establishment,14,False,
+2026,Brooklyn,08 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2026,Brooklyn,08 BROOKLYN,DPR,Animal in a Park,6,False,
+2026,Brooklyn,09 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,09 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,09 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,09 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Brooklyn,09 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2026,Brooklyn,10 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,10 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,10 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,10 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2026,Brooklyn,10 BROOKLYN,DPR,Animal in a Park,7,False,
+2026,Brooklyn,11 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,11 BROOKLYN,DOHMH,Food Establishment,5,False,
+2026,Brooklyn,11 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Brooklyn,11 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Brooklyn,11 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Brooklyn,11 BROOKLYN,DPR,Animal in a Park,5,False,
+2026,Brooklyn,12 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,12 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,12 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,12 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2026,Brooklyn,13 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,13 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,13 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,13 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Brooklyn,13 BROOKLYN,DPR,Animal in a Park,30,False,
+2026,Brooklyn,14 BROOKLYN,DEP,Noise,6,False,
+2026,Brooklyn,14 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,14 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Brooklyn,14 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2026,Brooklyn,14 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2026,Brooklyn,15 BROOKLYN,DEP,Noise,7,False,
+2026,Brooklyn,15 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,15 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Brooklyn,15 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Brooklyn,15 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2026,Brooklyn,15 BROOKLYN,DPR,Animal in a Park,7,False,
+2026,Brooklyn,16 BROOKLYN,DEP,Noise,,True,under 5
+2026,Brooklyn,16 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Brooklyn,16 BROOKLYN,DPR,Animal in a Park,,True,secondary
+2026,Brooklyn,17 BROOKLYN,DEP,Noise,6,False,
+2026,Brooklyn,17 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,17 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Brooklyn,17 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Brooklyn,17 BROOKLYN,DPR,Animal in a Park,,True,under 5
+2026,Brooklyn,18 BROOKLYN,DEP,Noise,8,False,
+2026,Brooklyn,18 BROOKLYN,DOHMH,Food Establishment,,True,under 5
+2026,Brooklyn,18 BROOKLYN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Brooklyn,18 BROOKLYN,DOHMH,Pet Sale,,True,under 5
+2026,Brooklyn,18 BROOKLYN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2026,Brooklyn,18 BROOKLYN,DPR,Animal in a Park,9,False,
+2026,Brooklyn,55 BROOKLYN,DPR,Animal in a Park,45,False,
+2026,Brooklyn,Unspecified BROOKLYN,DOT,Highway Condition,,True,secondary
+2026,Brooklyn,Unspecified BROOKLYN,DPR,Animal in a Park,,True,under 5
+2026,Manhattan,01 MANHATTAN,DOHMH,Food Establishment,44,False,
+2026,Manhattan,01 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,01 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,01 MANHATTAN,DPR,Animal in a Park,12,False,
+2026,Manhattan,02 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,02 MANHATTAN,DOHMH,Food Establishment,46,False,
+2026,Manhattan,02 MANHATTAN,DOHMH,Illegal Animal Sold,,True,under 5
+2026,Manhattan,02 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,02 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,02 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2026,Manhattan,03 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,03 MANHATTAN,DOHMH,Food Establishment,38,False,
+2026,Manhattan,03 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,03 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Manhattan,03 MANHATTAN,DPR,Animal in a Park,21,False,
+2026,Manhattan,04 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,04 MANHATTAN,DOHMH,Food Establishment,49,False,
+2026,Manhattan,04 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,04 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Manhattan,04 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2026,Manhattan,05 MANHATTAN,DOHMH,Food Establishment,37,False,
+2026,Manhattan,05 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,05 MANHATTAN,DPR,Animal in a Park,,True,under 5
+2026,Manhattan,06 MANHATTAN,DOHMH,Food Establishment,20,False,
+2026,Manhattan,06 MANHATTAN,DPR,Animal in a Park,12,False,
+2026,Manhattan,07 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,07 MANHATTAN,DOHMH,Food Establishment,50,False,
+2026,Manhattan,07 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Manhattan,07 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,07 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2026,Manhattan,07 MANHATTAN,DPR,Animal in a Park,13,False,
+2026,Manhattan,08 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,08 MANHATTAN,DOHMH,Food Establishment,319,False,
+2026,Manhattan,08 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,08 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Manhattan,08 MANHATTAN,DPR,Animal in a Park,12,False,
+2026,Manhattan,09 MANHATTAN,DEP,Noise,10,False,
+2026,Manhattan,09 MANHATTAN,DOHMH,Food Establishment,11,False,
+2026,Manhattan,09 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,09 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Manhattan,09 MANHATTAN,DPR,Animal in a Park,9,False,
+2026,Manhattan,10 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,10 MANHATTAN,DOHMH,Food Establishment,22,False,
+2026,Manhattan,10 MANHATTAN,DOHMH,Pet Sale,,True,under 5
+2026,Manhattan,10 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,7,False,
+2026,Manhattan,10 MANHATTAN,DPR,Animal in a Park,8,False,
+2026,Manhattan,11 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,11 MANHATTAN,DOHMH,Food Establishment,,True,secondary
+2026,Manhattan,11 MANHATTAN,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,11 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Manhattan,11 MANHATTAN,DPR,Animal in a Park,9,False,
+2026,Manhattan,12 MANHATTAN,DEP,Noise,,True,under 5
+2026,Manhattan,12 MANHATTAN,DOHMH,Food Establishment,6,False,
+2026,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Manhattan,12 MANHATTAN,DOHMH,Unsanitary Animal Pvt Property,6,False,
+2026,Manhattan,12 MANHATTAN,DPR,Animal in a Park,22,False,
+2026,Manhattan,64 MANHATTAN,DPR,Animal in a Park,113,False,
+2026,Manhattan,Unspecified MANHATTAN,DOHMH,Food Establishment,,True,under 5
+2026,Manhattan,Unspecified MANHATTAN,DOT,Highway Condition,,True,secondary
+2026,Queens,01 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,01 QUEENS,DOHMH,Food Establishment,24,False,
+2026,Queens,01 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,01 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,01 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Queens,01 QUEENS,DPR,Animal in a Park,23,False,
+2026,Queens,02 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,02 QUEENS,DOHMH,Food Establishment,21,False,
+2026,Queens,02 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,02 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,02 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,02 QUEENS,DPR,Animal in a Park,18,False,
+2026,Queens,03 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,03 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,03 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,03 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,03 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,03 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,04 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,04 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,04 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,04 QUEENS,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2026,Queens,04 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,05 QUEENS,DEP,Noise,6,False,
+2026,Queens,05 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,05 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,05 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,05 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,05 QUEENS,DPR,Animal in a Park,5,False,
+2026,Queens,06 QUEENS,DEP,Noise,20,False,
+2026,Queens,06 QUEENS,DOHMH,Food Establishment,5,False,
+2026,Queens,06 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,06 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,06 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,06 QUEENS,DPR,Animal in a Park,8,False,
+2026,Queens,07 QUEENS,DEP,Noise,9,False,
+2026,Queens,07 QUEENS,DOHMH,Food Establishment,7,False,
+2026,Queens,07 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,07 QUEENS,DOHMH,Pet Sale,6,False,
+2026,Queens,07 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,07 QUEENS,DOHMH,Unsanitary Animal Pvt Property,8,False,
+2026,Queens,07 QUEENS,DPR,Animal in a Park,11,False,
+2026,Queens,08 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,08 QUEENS,DOHMH,Food Establishment,5,False,
+2026,Queens,08 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,08 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,08 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,08 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,08 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,09 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,09 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,09 QUEENS,DOHMH,Unsanitary Animal Pvt Property,14,False,
+2026,Queens,10 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,10 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,10 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,10 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,10 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,10 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,10 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,11 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,11 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,11 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,11 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,11 QUEENS,DPR,Animal in a Park,19,False,
+2026,Queens,12 QUEENS,DEP,Noise,14,False,
+2026,Queens,12 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,12 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,12 QUEENS,DOHMH,Pet Sale,,True,under 5
+2026,Queens,12 QUEENS,DOHMH,Unsanitary Animal Pvt Property,5,False,
+2026,Queens,12 QUEENS,DPR,Animal in a Park,6,False,
+2026,Queens,13 QUEENS,DEP,Noise,9,False,
+2026,Queens,13 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,13 QUEENS,DOHMH,Illegal Animal Sold,,True,under 5
+2026,Queens,13 QUEENS,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Queens,13 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,13 QUEENS,DPR,Animal in a Park,11,False,
+2026,Queens,14 QUEENS,DEP,Noise,,True,under 5
+2026,Queens,14 QUEENS,DOHMH,Food Establishment,,True,under 5
+2026,Queens,14 QUEENS,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Queens,14 QUEENS,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Queens,14 QUEENS,DPR,Animal in a Park,28,False,
+2026,Queens,81 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,82 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,84 QUEENS,DPR,Animal in a Park,,True,under 5
+2026,Queens,Unspecified QUEENS,DOT,Highway Condition,61,False,
+2026,Staten Island,01 STATEN ISLAND,DEP,Noise,,True,secondary
+2026,Staten Island,01 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2026,Staten Island,01 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Staten Island,01 STATEN ISLAND,DOHMH,Pet Sale,,True,under 5
+2026,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Staten Island,01 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,,True,secondary
+2026,Staten Island,01 STATEN ISLAND,DPR,Animal in a Park,,True,secondary
+2026,Staten Island,02 STATEN ISLAND,DEP,Noise,13,False,
+2026,Staten Island,02 STATEN ISLAND,DOHMH,Food Establishment,,True,under 5
+2026,Staten Island,02 STATEN ISLAND,DOHMH,Illegal Animal Kept as Pet,,True,under 5
+2026,Staten Island,02 STATEN ISLAND,DOHMH,Pet Sale,,True,under 5
+2026,Staten Island,02 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,9,False,
+2026,Staten Island,02 STATEN ISLAND,DPR,Animal in a Park,14,False,
+2026,Staten Island,03 STATEN ISLAND,DEP,Noise,,True,under 5
+2026,Staten Island,03 STATEN ISLAND,DOHMH,Pet Sale,,True,under 5
+2026,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Facility,,True,under 5
+2026,Staten Island,03 STATEN ISLAND,DOHMH,Unsanitary Animal Pvt Property,,True,under 5
+2026,Staten Island,03 STATEN ISLAND,DPR,Animal in a Park,12,False,
+2026,Staten Island,95 STATEN ISLAND,DPR,Animal in a Park,,True,under 5
+2026,Staten Island,Unspecified STATEN ISLAND,DOT,Highway Condition,37,False,
+2026,Unspecified,0 Unspecified,DOHMH,Food Establishment,6,False,

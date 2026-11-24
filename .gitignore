@@ -1,0 +1,81 @@
+# Ignore raw and processed large datasets locally
+data/raw/
+data/processed/
+
+# --- Obsidian summaries: ALLOWLIST ONLY (audit 2026-09-29) ---
+# Only audit notes the owner has named are published.
+obsidian_vault_data/*
+!obsidian_vault_data/dataset_audit_311_pets.md
+!obsidian_vault_data/dataset_audit_nypd_arrests.md
+
+.DS_Store
+Thumbs.db
+
+# --- Raw layer stays local (never public) --- added 2026-09-28
+# Actual raw folder lives at repo root (data/raw/ above does not match it)
+raw/
+# Friction log and checker results (per-site detail, URLs, organization names): local only.
+# Already covered by raw/ above; listed explicitly so it is never un-ignored by accident.
+raw/friction/
+# Responsible-disclosure case records (docs/RESPONSIBLE_DISCLOSURE.md): local only, never committed.
+raw/disclosures/
+*.zip
+**/data.csv
+CL_RAW_*
+DataAnalysisDV.Obsidian/
+# Output folders of scripts/fetch_raw_opendata.py (REFERENCE.md / MANIFEST.csv sit beside raw data)
+raw_opendata_*/
+
+# --- Processed: ALLOWLIST ONLY (privacy review 2026-09-28) ---
+# Everything in processed/ is private unless explicitly approved below.
+processed/*
+!processed/endgbv_fact_sheet_clean_base.csv
+!processed/equity_nyc_clean_base.csv
+!processed/hra_dv_partners_clean_base.csv
+!processed/pets_in_shelter_clean_base.csv
+# ranger_animal_rescues_clean_base.csv: made private 2026-09-29 (audit B1-01: row-level, exact times, record numbers)
+# Output of scripts/process_data.py (aggregated + guardrail-checked).
+# ALLOWLIST ONLY (audit 2026-09-29): a new output is private until the owner names it here.
+!processed/public/
+processed/public/*
+!processed/public/SANITIZATION_LOG.md
+!processed/public/animal_abuse_311_by_precinct_year.csv
+!processed/public/animal_abuse_311_by_zip_year.csv
+!processed/public/animal_related_311_by_community_board_year.csv
+# city_contract_awards.csv: made private 2026-09-29 (audit B6-01); replaced by totals (owner decision XR-12).
+# city_contract_totals_by_agency_vendor_year.csv: private until the owner reviews it; then add
+#   !processed/public/city_contract_totals_by_agency_vendor_year.csv
+!processed/public/facilities_by_district_type.csv
+!processed/public/nypd_animal_crime_arrests_by_borough_year.csv
+!processed/public/nypd_arrests_by_precinct_offense_year.csv
+!processed/public/nypd_arrests_demographics_by_borough_year.csv
+
+# Obsidian summaries embed sample rows (coordinates, exact dates) -> local only
+obsidian_vault_data/*_sanitized_summary.md
+# Row-level dumps of raw input (record keys, coordinates, exact times); never publish (near-miss 2026-10-15)
+obsidian_vault_data/nypd_arrests_sanitized_summary.md
+obsidian_vault_data/311_sanitized_summary.md
+obsidian_vault_data/nyc-dv-crisis-infrastructure/
+
+# Secrets and local environment files (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# Spreadsheet / binary data formats never published from this repo
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.sqlite
+*.db
+*.pkl
+
+# Personal / scratch files
+*.txt
+outputs/
+
+# Python bytecode
+__pycache__/
+*.pyc

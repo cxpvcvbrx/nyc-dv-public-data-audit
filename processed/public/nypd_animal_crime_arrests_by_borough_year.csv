@@ -1,0 +1,13 @@
+year,borough,offense_detail,count,suppressed,suppressed_reason
+2025,Bronx,ABANDON ANIMAL,,True,under 5
+2025,Bronx,CAUSE SPI/KILL ANIMAL,,True,secondary
+2025,Bronx,TORTURE/INJURE ANIMAL CRUELTY,14,False,
+2025,Brooklyn,CAUSE SPI/KILL ANIMAL,,True,under 5
+2025,Brooklyn,TORTURE/INJURE ANIMAL CRUELTY,,True,secondary
+2025,Manhattan,CAUSE SPI/KILL ANIMAL,,True,under 5
+2025,Manhattan,CONFINING ANIMAL IN VEHICLE/SHELTER,,True,under 5
+2025,Manhattan,NEGLECT/POISON ANIMAL,,True,under 5
+2025,Manhattan,TORTURE/INJURE ANIMAL CRUELTY,16,False,
+2025,Queens,CAUSE SPI/KILL ANIMAL,,True,under 5
+2025,Queens,TORTURE/INJURE ANIMAL CRUELTY,,True,secondary
+2025,Staten Island,TORTURE/INJURE ANIMAL CRUELTY,,True,under 5

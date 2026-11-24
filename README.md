@@ -1,0 +1,393 @@
+# NYC Domestic Violence Crisis Infrastructure — Public Data Audit
+
+**Language / Idioma:** English · [Español](#español)
+
+> **In memory, and in respect.**
+> This work exists because people have been hurt and killed by someone close to them, and because families, children and the animals they loved have lost safety, home and each other. We remember them. We will not turn their lives into case studies. This project uses only public counts, grouped so no person or household can be identified.
+>
+> We write for survivors, for those in an active situation, for the advocates who stand beside them, and for those who can change the systems around them. Their grief, their courage and their own words belong to them.
+>
+> **Please read this too.**
+> - This is not legal advice, and it is not a substitute for an advocate, an attorney or emergency help. Laws and services differ by place and change over time.
+> - Public data shows only what was reported and counted. It does not show everyone who was harmed, and it does not explain why numbers differ.
+> - If you are in danger now, call 911. For confidential support, call the [National Domestic Violence Hotline](https://www.thehotline.org/) at 800-799-SAFE (7233) or text START to 88788. In New York City, [NYC HOPE](https://www.nyc.gov/nychope) lists local help. If it isn't safe to be seen looking, use a device and account the other person cannot reach ([tips on safer device use](https://www.techsafety.org/)).
+> - If you see anything here that could reveal a person or a confidential location, please tell us privately, as described in [`SECURITY.md`](SECURITY.md). Do not post it publicly.
+
+## Purpose
+Some people have to leave home to be safe from someone who hurts them. Many of them have pets, and many have children. Leaving is harder when a shelter can't take your dog or cat.
+
+New York City shares a lot of public information about help for domestic violence (DV): shelters, services, money and safety. But it is spread out across many websites and reports. This project puts the pieces together to ask simple questions:
+
+- What help does the City say is available for people with pets?
+- How much space is there really?
+- Who can use it: families, adults on their own, children?
+- Where does the public money go?
+
+We only count things. We never show who anyone is or where they live. We don't guess why things are the way they are; we show what the public records say.
+
+## What I built
+
+A privacy-first civic data pipeline. Public NYC datasets go in at one end; aggregate tables that
+cannot re-identify a survivor come out the other. The sanitizer enforces seven rules in code and
+**refuses to write a file that violates any of them** — the guardrail is a hard failure, not a
+warning. Raw data never enters version control. Published files are an explicit allowlist, named one
+by one, deny-by-default.
+
+The analysis on top of that pipeline compares what the City is statutorily required to publish
+against what it actually publishes, and documents the difference.
+
+| | |
+|---|---|
+| **Core challenge** | Every input is public and individually harmless. The risk is *aggregation* — joining public facts until they point at one person or one confidential shelter. The pipeline is designed against that, not against any single field. |
+| **Stack** | Python 3.10+, pandas, requests · Socrata / NYC Open Data API · Ollama (local LLM, offline) · Tableau (planned) · Git, GitHub Actions |
+| **Engineering** | Rule-based sanitizer with pre-write guardrails · deny-by-default `.gitignore` allowlist · provenance logging (source, filter, timestamp, row count, checksum per pull) · manual review of every published file · 13 CI checks on every pull request, including a whole-history secret scan and a small-count check on every published file ([`guardrails.yml`](.github/workflows/guardrails.yml)) · reproduction scripts for Findings 4 and 7 |
+| **Governance** | Documented sanitization rules with stated reasons · claims standard with evidence tiers · threat model (who might misuse the data, and how) · logged errors and corrections · bilingual (EN/ES) review of published text |
+| **AI posture** | Python computes every number; models never produce figures. Local Ollama only for analysis; cloud models blocked at the analysis layer. All AI output reviewed by me. Errors are logged in place, not quietly fixed. |
+| **What I owned** | All of it — sourcing, privacy design, sanitization rules, pipeline code, statutory research, findings, documentation, Spanish. |
+
+```mermaid
+flowchart LR
+    subgraph LOCAL["Local machine only — never committed"]
+        A[NYC Open Data<br/>City Record] --> B[raw/<br/>gitignored]
+        B --> C{{"process_data.py<br/>rules A–G"}}
+        P[DHS PDFs<br/>figures typed in by hand] --> R{{"reconcile_ll97.py"}}
+    end
+    C -->|"refuses to write<br/>on any violation"| D[processed/public/]
+    D --> E{{"manual review<br/>of each file"}}
+    E --> F[committed only if<br/>allowlisted by name]
+    F --> G[local Ollama · Tableau planned]
+    F --> H[docs/findings/]
+    R --> H
+    C -.->|"rows in · rows out<br/>cells suppressed"| L[SANITIZATION_LOG.md]
+
+    style LOCAL fill:#fff4f4,stroke:#c44
+    style C fill:#f4f8ff,stroke:#46c
+    style E fill:#f4f8ff,stroke:#46c
+    style F fill:#f4fff4,stroke:#4a4
+```
+
+A worked before-and-after showing each rule firing on a single record:
+[`docs/SANITIZATION_EXAMPLE.md`](docs/SANITIZATION_EXAMPLE.md).
+
+### What this project shows I can do
+
+| Skill | Where to see it |
+|---|---|
+| **Privacy engineering** — turning legal and ethical limits into rules that code enforces | [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md), `scripts/process_data.py` |
+| **Compliance mapping** — matching each control to NIST Privacy Framework, SP 800-122, SP 800-188 and CSF 2.0, and saying where a gap remains | [`docs/STANDARDS_AND_ETHICS.md`](docs/STANDARDS_AND_ETHICS.md), [`docs/audit/AUDIT_REPORT.md`](docs/audit/AUDIT_REPORT.md) |
+| **Threat modeling** — misuse paths mapped to MITRE ATT&CK, LINDDUN and CWE, each with its risk to survivors | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) |
+| **Data work in Python** — cleaning, joining and aggregating public datasets with pandas, with small-count suppression | `scripts/process_data.py`, `scripts/compare_dv_pet.py` |
+| **Data integrity checks** — reconciling a City open-data file against the City's own PDF reports | [Finding 4](docs/findings/FINDING_04_data_integrity.md), `scripts/reconcile_ll97.py` |
+| **Audit and incident response** — a line-by-line audit, a logged privacy incident, a history rewrite and its verification | [`docs/audit/AUDIT_REPORT.md`](docs/audit/AUDIT_REPORT.md), [`DEV_LOG.md`](DEV_LOG.md) |
+| **Security automation** — CI guardrails, secret scanning, tests | `.github/workflows/guardrails.yml`, `scripts/checks/`, `tests/` |
+| **Legal and policy research** — reading statutes and grant records, and saying what they do not establish | [`docs/findings/`](docs/findings/) |
+| **Bilingual technical writing (English and Spanish)** — plain-language text for families, technical text for reviewers | This README, finding summaries in Spanish |
+
+### Impact
+
+> **[PLACEHOLDER: the author adds these figures before publishing]**
+> Hours or weeks of manual work this pipeline replaces: **[number]**, measured as **[how it was measured]**.
+
+## Findings
+
+Each finding is a standalone document with its own sources, its own stated limits, and an explicit
+account of what it does **not** establish. Figures are computed in Python from primary sources.
+Finding 4 has a reproduction script; the others list their sources and method.
+
+| # | Finding | What it rests on |
+|---|---|---|
+| [1](docs/findings/FINDING_01_statutory_scope.md) | The City's pet-in-shelter reporting law reaches homeless shelters only. It does not reach domestic violence shelters. | Statutory text, NYC Admin. Code §§ 21-301, 21-327 |
+| [2](docs/findings/FINDING_02_federal_funding.md) | A dedicated federal grant program for pet-inclusive DV shelter has existed since 2018. Cities are eligible to apply. A NYC nonprofit has won one. | 34 U.S.C. § 20127; OVC solicitations and award records |
+| [3](docs/findings/FINDING_03_contract_record.md) | The City itemizes animal work in 81 contract awards across 10 agencies (**could not be independently reproduced:** best reconstruction 83 awards, $1,834,712,484.48; see [Finding 3 §5](docs/findings/FINDING_03_contract_record.md)). Never once in a social services contract. | City Record contract awards, 53,447 rows |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports. Two quarters are missing from it.** | Ten DHS quarterly PDFs vs. NYC Open Data `5nux-zfmw`; eleven of thirteen rows checked |
+| [6](docs/findings/FINDING_06_textual_reading.md) | The statute records no City action, has no value for a pet staying with its household, and never asks why separation occurred. | Local Law 97 of 2021, enacted text |
+| [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | By borough, 2020 to 2023, domestic incident reports and 311 animal-abuse reports rise and fall together, mostly because of borough size. The Bronx has the lowest ratio of animal-abuse reports to domestic incident reports. The data shows the difference, not its cause. | ENDGBV fact sheet data, 311 and NYPD tables published here; `scripts/compare_dv_pet.py` |
+
+Supporting analysis: [policy analysis](docs/findings/POLICY_ANALYSIS.md) ·
+[statutory anomalies log](docs/findings/STATUTORY_ANOMALIES_LOG.md) ·
+[data architecture](docs/DATA_ARCHITECTURE.md) ·
+[claims standard and security](docs/CLAIMS_STANDARD_and_SECURITY.md) ·
+[cost of friction](docs/COST_OF_FRICTION.md) ·
+[threat model](docs/THREAT_MODEL.md) ·
+[case study: security friction](docs/CASE_STUDY_SECURITY_FRICTION.md) ·
+[responsible disclosure](docs/RESPONSIBLE_DISCLOSURE.md)
+
+*Finding 5 is in preparation. Numbering follows the order the questions were opened, not the
+order they were answered.*
+
+### If you read only one thing
+
+New York City publishes its Local Law 97 pet data twice — as quarterly PDFs and as a machine-readable
+Open Data file. **They disagree.** The quarter of January–March 2024 appears in the City's own PDF,
+reporting 17 households with a pet and **14 that chose to forgo shelter** (as recorded on the pet
+questionnaire). That quarter is **not in the Open Data file at all**, and the file additionally
+contains duplicated rows.
+
+The published file reports 29 households forgoing shelter across the series. Reconciled against the
+two quarters verified missing, the floor is **43**. See [Finding 4](docs/findings/FINDING_04_data_integrity.md),
+reproducible with `python scripts/reconcile_ll97.py` after downloading the Open Data extract (see the
+script's usage notes).
+
+### Three cautions for anyone reusing this data
+
+1. **The quarter labels are fiscal, not calendar.** `2026 Qtr 1` is **July–September 2025**. The file
+   carries no field saying so. A chart built without the conversion is mislabeled by up to six months.
+2. **The borough field is not where survivors live.** The City's PDFs state that borough of entry is
+   *"based on the intake center location."* Do not map it as client geography. This project does not
+   publish a borough map of this dataset.
+3. **Every total here is a floor.** Two of thirteen quarterly rows cannot yet be checked against
+   source PDFs (no PDF has been located for either).
+
+## Privacy & Safety First
+Survivor safety comes before analytical convenience. Every design decision follows from that.
+
+- **Public sources only.** We use no case records and no data about individual survivors. We did not get personal information through public-records requests (FOIL, New York's Freedom of Information Law).
+- **Raw data never leaves the local computer.** The `raw/` folder is excluded from version control. The download scripts save only to `raw/` and refuse to run if that folder is inside a cloud-synced folder such as OneDrive.
+- **Allowlist publishing.** A file is published only after a privacy review. It must also be named, one by one, in `.gitignore`. This applies to `processed/` and to `processed/public/`.
+- **Sanitization rules** (enforced in code for `processed/public/` and for the count columns of the approved files in `processed/`):
+  - **A — Direct identifiers:** removed (names, phone numbers, emails, record numbers that let someone look up the original record). Exception: public organization hotlines in `processed/`.
+  - **B — Location:** no street addresses, coordinates, or building/lot numbers. Geography is limited to ZIP code, community district, police precinct, or borough. ZIP codes that cover a single building or institution are grouped as "Other".
+  - **C — Time:** no exact times; dates are reduced to the year.
+  - **D — Funding:** contract amounts are published as totals by agency, vendor, category, and year — they are public accountability data.
+  - **E — Shelter details:** nothing that could help locate a confidential shelter or narrow down which shelters accept pets. Shelter-related facilities are shown by borough only; contract titles are never published. (The current facilities file was made before the filter was widened; it will be regenerated, see audit R2-B5-01.)
+  - **F — Small counts:** any count below 5 is hidden ("suppressed"). A hidden cell means the true count is between 1 and 4. A few more cells are hidden on purpose ("secondary suppression") so the small ones cannot be worked out by subtraction. The approved files in `processed/` follow the same rule.
+  - **G — Demographics:** age, sex, and race are published by borough only.
+  - Full rules, reasons, and per-dataset decisions: [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md).
+- **Main risk:** every input is already public. The danger is *aggregation*: joining harmless public records until they point to one survivor. Risk types and what we do about each: [`docs/AGGREGATION_RISK.md`](docs/AGGREGATION_RISK.md).
+- **Standards and ethics:** which laws and standards apply directly and which are adopted voluntarily, and our ethical commitments: [`docs/STANDARDS_AND_ETHICS.md`](docs/STANDARDS_AND_ETHICS.md). This is not legal advice.
+- **Responsible disclosure:** if a public record could expose a survivor or a confidential shelter, it is reported privately to the publisher and never published, not even after it is fixed ([`docs/RESPONSIBLE_DISCLOSURE.md`](docs/RESPONSIBLE_DISCLOSURE.md), with blank templates).
+- **Threat model and cost of friction:** how public data could be misused, with each risk labeled by a standard security ID and by its risk to survivors ([`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)); and how obstacles on public help websites add up to harm, measured with passive, one-visit-per-page checks whose per-site results are never published ([`docs/COST_OF_FRICTION.md`](docs/COST_OF_FRICTION.md)).
+- **A cost this project states openly:** suppressing counts under 5 protects individuals and, in a dataset this small, also hides much of it. The method that makes publication safe is the same method that makes the population statistically invisible. See [`docs/DATA_ARCHITECTURE.md`](docs/DATA_ARCHITECTURE.md) §2.1.
+- **Audit:** a line-by-line privacy and security audit is in [`docs/audit/AUDIT_REPORT.md`](docs/audit/AUDIT_REPORT.md), with open items the owner still has to resolve.
+
+## What's in This Repository
+| Path | Contents |
+|---|---|
+| `docs/findings/` | The findings above, each standalone and sourced |
+| `processed/public/` | Aggregate tables written by `scripts/process_data.py` after all rules and checks pass |
+| `processed/` | Four other datasets approved by name in `.gitignore` (see the audit report for their review status) |
+| `scripts/process_data.py` | The sanitizer: applies rules A–G and refuses to write a file that breaks them |
+| `scripts/reconcile_ll97.py` | Reproduces Finding 4: compares the Open Data extract against the City's own PDF reports |
+| `scripts/CL_finding_arithmetic.py` | Produces every derived number in the queued findings from quoted published figures; flags bounds and unverified inputs (e.g. the "17 of 54" figure, D11) at the point of use |
+| `scripts/fetch_raw_opendata.py` | Downloads NYC Open Data sources into `raw/` (local only); logs source, filters, time, row count, and checksum for every pull |
+| `scripts/fetch_web_sources.py` | Downloads three official web sources (Checkbook NYC, federal award data, NY State law text; `docs/SOURCES.md` W24–W26) into `raw/web_intake/` (local only), with the same logging. Manual steps: `docs/MANUAL_DOWNLOAD_STEPS.md` |
+| `scripts/query_engine.py` | Asks a local AI model neutral questions about the public tables; all numbers are computed by Python first |
+| `scripts/check_resource_friction.py` | Passive check of public help pages (one visit per page): loads, HTTPS, quick-exit control, safety text, third-party scripts, languages offered. Per-site results stay in `raw/friction/`; only aggregated counts can be published |
+| `docs/STANDARDS_AND_ETHICS.md` | Which laws and standards apply, and the project's ethical commitments |
+| `docs/AGGREGATION_RISK.md` | Types of aggregation risk found and how each is handled (no specific records) |
+| `docs/THREAT_MODEL.md` | Threat model: adversary, reconnaissance mapped to ATT&CK and LINDDUN, weakness register with CWE IDs |
+| `docs/COST_OF_FRICTION.md` | How friction on public help resources compounds harm, and how it is measured |
+| `docs/PET_CRISIS_WORKFLOW.md` | De-identified, illustrative DV and pet crisis workflow (role-based steps and the first 48 hours); not legal advice |
+| `docs/RESPONSIBLE_DISCLOSURE.md` | How problems in other organizations' public records are reported privately; blank templates in `docs/disclosure_templates/` |
+| `scripts/new_disclosure_case.py` | Opens a case in the private tracker `raw/disclosures/tracker.csv` (never committed) |
+| `data_schema/friction_log_schema.md` | Columns for the private friction log (guide: `docs/FRICTION_LOG_GUIDE.md`) |
+| `docs/SANITIZATION_RULES.md` | The privacy rules and the reasons for them |
+| `docs/SOURCES.md` | Every source, dataset ID, filter, and known overlap between datasets |
+| `docs/SOURCE_REGISTER.md` | Register of each website used: terms of use, robots.txt result, reuse terms, and a dated visit log |
+| `docs/raw_references/` | Descriptions (no data) of the raw files that were downloaded by hand |
+| `SECURITY.md` | How to report a safety or security problem privately |
+| `docs/audit/` | Audit report, checkpoints, and review overflow |
+| `obsidian_vault_data/dataset_audit_*.md` | Written audits of each dataset: history, columns, gaps, and biases |
+| `CLAUDE.md` | Rules for AI coding sessions in this repository |
+
+**Published datasets:**
+- `processed/` — ENDGBV annual fact sheet, NYC equity indicators, HRA DV partner hotlines, Local Law 97 of 2021 pets-in-shelter report.
+- `processed/public/` — 311 animal-abuse reports (by ZIP and by precinct, per year); animal-related 311 complaints (by community board, per year); NYPD arrests (by precinct and offense; demographics by borough only); NYPD animal-cruelty arrests (by borough); and city facilities (by district and type; shelter-related ones by borough only). City contract totals (by agency, vendor, category and year; no titles) stay private until the owner reviews the regenerated file. Each run writes `SANITIZATION_LOG.md` with rows in, rows out, and hidden cells.
+
+## Pipeline
+1. **Collect (local only):** public datasets are downloaded into `raw/`. `fetch_raw_opendata.py` does this for the NYC Open Data sources and `fetch_web_sources.py` for the web sources W24–W26 in `docs/SOURCES.md`. Some raw files used by the sanitizer were downloaded by hand; their sources are being added to `docs/SOURCES.md`.
+2. **Sanitize:** `process_data.py` applies rules A–G, groups data into non-identifying areas, and hides counts under 5. Before writing any file it stops if it finds a forbidden column (such as an address, coordinate, record number, or contact field), a date with a time of day, demographics below borough level, or a visible count under 5. This is done in code, not by an AI model, so it can be repeated and checked.
+3. **Review:** a person reads the outputs before they are committed, including a bilingual (English/Spanish) review of text fields.
+4. **Analyze:** Tableau dashboards (planned; not in this repository) and a local, offline AI model (Ollama). Raw data is never sent to cloud AI services; cloud AI (Claude) only reads files already published here.
+
+**Run it** (Python 3.10 or newer, with `pandas` 2.0 or newer and `requests`; last tested with `pip install "pandas==3.0.6" "requests==2.33.1"`):
+```
+python scripts/fetch_web_sources.py --dry-run     # list the web-source requests (W24-W26); add --source all to download
+python scripts/fetch_raw_opendata.py              # download into raw/ (needs internet)
+python scripts/process_data.py                    # rebuild processed/public/ (needs raw/)
+python scripts/reconcile_ll97.py                  # reproduce Finding 4 (needs the Open Data extract in raw/)
+python scripts/CL_finding_arithmetic.py           # print every derived number in the findings (no data needed)
+python scripts/query_engine.py --show-context     # see the numbers the AI model would get
+python scripts/check_resource_friction.py --dry-run  # list the pages in raw/friction/targets.csv; no requests
+python -m unittest discover -s tests               # offline tests
+```
+
+## AI Assistance & Transparency
+This project was built with AI help. In full:
+- Earlier versions of the scripts and this README were drafted with Google Gemini, including helper `.py` files used to update documentation.
+- Claude (Anthropic) helped with source research, privacy reviews and audits of the repository, the findings documents, and this README. These sessions can read the files published here.
+- A local model through Ollama runs offline. It summarizes documentation and explains the public tables through `scripts/query_engine.py`. Python computes every number first; the model only explains them, and its output is a draft. The default local model is Meta's `llama3.2`, run through Ollama; any other local model can be chosen with `OLLAMA_MODEL`, and cloud models are blocked.
+
+The author reviews all AI output. Privacy decisions and sanitization rules are made and checked by the author, not handed to a model.
+
+**Errors are logged, not quietly fixed.** Where an analysis in this repository produced a wrong number, the error and its cause are recorded in the finding that carried it — see Finding 3 §5 and Finding 6 §4. A repository that never records a mistake is not a repository that never made one.
+
+## Limitations
+- Public data shows only what agencies collect and release. Missing data does not mean missing need.
+- Datasets use different areas, time periods, and definitions. Overlaps are documented, not silently merged.
+- Some sources are PDFs or press releases. Their figures are typed in by hand and still need to be checked against the original.
+- Hiding small counts lowers the risk of identifying someone but does not remove it (see `docs/SANITIZATION_RULES.md`, section 6).
+- **Grouped by year for privacy, not because the sources are yearly.** Some sources update continually or every quarter; this project reduces time to the year so exact timing can't help confirm one household's move. Each source's own schedule is listed in [`docs/SOURCES.md`](docs/SOURCES.md#how-often-each-source-publishes-and-how-it-is-shown-here).
+- **This project controls only what it publishes.** The original public sources remain available, and anyone can filter them directly.
+- **This project measures records, not need.** Everything here begins after a person has already applied for shelter. Anyone deterred earlier — by a pet policy, a waitlist, or anything else — is outside every dataset used here, by construction. See [Finding 6](docs/findings/FINDING_06_textual_reading.md) §3.1.
+
+## Open work
+- Locate the two missing Local Law 97 quarterly reports (Finding 4 §7 — the highest-value open task).
+- New York State layer: OPDV and OCFS reporting requirements, unexamined so far.
+- Private philanthropic funding of pet-inclusive DV sheltering, not yet documented here.
+- Co-occurring conditions: DV rarely presents alone, and no dataset used here disaggregates it.
+- Comparison jurisdictions, including states with stronger pet-protection statutes than New York's.
+- Full Spanish translation of the findings documents.
+
+## Words Used Here
+- **Aggregate / aggregation:** adding records up into totals (for example, reports per borough per year). The *aggregation risk* is the opposite: joining separate public facts until they point to one person or place.
+- **Suppressed:** a count under 5 that is hidden. The file shows a blank and `suppressed = True`.
+- **Borough / community district / precinct / ZIP code:** areas of New York City, from largest to smallest. There are 5 boroughs, 59 community districts, and 78 police precincts (including the newer 116th Precinct in Queens).
+- **Fiscal year:** New York City's budget year, running July 1 to June 30. A quarter labeled `Qtr 1` of fiscal year 2026 is July–September **2025**.
+- **PD code:** the NYPD's code for a type of offense.
+- **Raw data:** files exactly as downloaded. They stay on the local computer and are never published.
+
+## Author
+**Denise Cabral** — Secure Data Infrastructure & Cybersecurity.
+
+I came to security and data work from administration and operations in disaster relief and higher education, where I learned compliance by doing it. I build data systems for high-stakes, regulated settings that serve people at risk, and I write about them in English and Spanish.
+
+Certifications: CompTIA CySA+ · Splunk Core · GIAC GFACT.
+
+---
+
+## Español
+
+> **En memoria y con respeto.**
+> Este trabajo existe porque hay personas que han sido lastimadas o asesinadas por alguien cercano, y porque familias, niñas, niños y los animales que amaban han perdido su seguridad, su hogar y su compañía. Las recordamos. No vamos a convertir sus vidas en casos de estudio. Este proyecto usa solamente conteos públicos, agrupados de modo que no se pueda identificar a ninguna persona ni hogar.
+>
+> Escribimos para las personas sobrevivientes, para las defensoras y los defensores que las acompañan, y para quienes pueden cambiar los sistemas que las rodean. Su dolor, su valentía y sus propias palabras les pertenecen.
+>
+> **Por favor lean también esto.**
+> - Esto no es asesoría legal ni reemplaza a una persona defensora, un abogado o una abogada, ni la ayuda de emergencia. Las leyes y los servicios cambian según el lugar y con el tiempo.
+> - Los datos públicos muestran solo lo que se denunció y se contó. No muestran a todas las personas que sufrieron daño ni explican por qué los números son distintos.
+> - Si están en peligro ahora, llamen al 911. Para apoyo confidencial, llamen a la [Línea Nacional contra la Violencia Doméstica](https://espanol.thehotline.org/) al 800-799-SAFE (7233) o envíen START por mensaje de texto al 88788. En la Ciudad de Nueva York, [NYC HOPE](https://www.nyc.gov/nychope) reúne ayuda local. Si no es seguro que las vean buscando ayuda, usen un celular y una cuenta que la otra persona no pueda ver ([consejos para usar los dispositivos con más seguridad](https://www.techsafety.org/), en inglés).
+> - Si ven aquí algo que pueda revelar a una persona o un lugar confidencial, avísennos en privado, como se explica en [`SECURITY.md`](SECURITY.md). No lo publiquen.
+
+**Versión en español.** Los documentos de hallazgos (`docs/findings/`) están en inglés; su traducción
+completa está en curso y aparece en la lista de trabajo pendiente.
+
+Algunas personas tienen que irse de su casa para estar a salvo de alguien que les hace daño. Muchas tienen mascotas, y muchas tienen niñas y niños. Irse es más difícil cuando un albergue no acepta a su perro o a su gato.
+
+La Ciudad de Nueva York comparte mucha información pública sobre la ayuda para la violencia doméstica: albergues, servicios, dinero y seguridad. Pero está repartida en muchos sitios web e informes. Este proyecto junta las piezas para hacer preguntas sencillas:
+
+- ¿Qué ayuda dice la Ciudad que existe para personas con mascotas?
+- ¿Cuánto espacio hay de verdad?
+- ¿Quién puede usarla: familias, personas adultas solas, niñas y niños?
+- ¿A dónde va el dinero público?
+
+Solo contamos. Nunca mostramos quién es nadie ni dónde vive. No adivinamos por qué las cosas son como son; mostramos lo que dicen los registros públicos.
+
+### Hallazgos
+
+| # | Hallazgo | En qué se basa |
+|---|---|---|
+| [1](docs/findings/FINDING_01_statutory_scope.md) | La ley municipal que exige informar sobre mascotas en albergues abarca únicamente los albergues para personas sin hogar. No abarca los albergues para sobrevivientes de violencia doméstica. | Texto legal, Código Administrativo de NYC §§ 21-301, 21-327 |
+| [2](docs/findings/FINDING_02_federal_funding.md) | Desde 2018 existe un programa federal de subvenciones dedicado específicamente a albergues para sobrevivientes con mascotas. Las ciudades pueden solicitar sus subvenciones. Una organización sin fines de lucro de Nueva York ya recibió una de ellas. | 34 U.S.C. § 20127; convocatorias y registros de adjudicación de la OVC |
+| [3](docs/findings/FINDING_03_contract_record.md) | La Ciudad detalla trabajo relacionado con animales en 81 contratos, en 10 dependencias (**no se pudo reproducir de forma independiente:** la mejor reconstrucción da 83 contratos, $1,834,712,484.48; véase [Hallazgo 3 §5](docs/findings/FINDING_03_contract_record.md)). Nunca en un contrato de servicios sociales. | Registro de contratos del City Record, 53,447 filas |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF que la propia Ciudad publica. Faltan dos trimestres.** | Diez informes trimestrales del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron once de trece filas |
+| [6](docs/findings/FINDING_06_textual_reading.md) | La ley no registra ninguna acción de la Ciudad, no tiene ninguna opción para que la mascota permanezca con su familia, y nunca pregunta por qué ocurrió la separación. | Ley Local 97 de 2021, texto promulgado |
+| [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | Por condado, de 2020 a 2023, los informes de incidentes domésticos y las denuncias de maltrato animal al 311 suben y bajan juntos, sobre todo por el tamaño de cada condado. El Bronx tiene la razón más baja entre denuncias de maltrato animal e informes de incidentes domésticos. Los datos muestran la diferencia, no su causa. | Datos de ENDGBV y tablas del 311 y de la policía (NYPD) publicadas aquí; `scripts/compare_dv_pet.py` |
+
+### Lo más importante
+
+La Ciudad de Nueva York publica los datos de la Ley Local 97 sobre mascotas de dos maneras: como
+informes trimestrales en PDF y como un archivo de datos abiertos. **No coinciden.** El trimestre de
+enero a marzo de 2024 aparece en el PDF de la propia Ciudad, con 17 hogares con mascota y **14 que
+decidieron renunciar al albergue** (según lo registrado en el cuestionario sobre mascotas). Ese trimestre **no está en el
+archivo de datos abiertos**, que además contiene filas duplicadas.
+
+El archivo publicado reporta 29 hogares que renunciaron al albergue. Al reconciliarlo con los dos
+trimestres que se verificaron como faltantes, el mínimo es **43**.
+
+### Tres advertencias para quien reutilice estos datos
+
+1. **Las etiquetas de trimestre son del año fiscal, no del calendario.** `2026 Qtr 1` corresponde a
+   **julio–septiembre de 2025**. El archivo no incluye ningún campo que lo indique. Una gráfica hecha
+   sin esta conversión queda mal etiquetada hasta por seis meses.
+2. **El campo de condado (*borough*) no indica dónde viven las personas sobrevivientes.** Los PDF de
+   la Ciudad señalan que el condado de entrada *"se basa en la ubicación del centro de admisión"*. No
+   debe usarse como geografía de las personas atendidas. Este proyecto no publica ningún mapa por
+   condado de este conjunto de datos.
+3. **Todas las cifras aquí son mínimos.** Dos de trece filas trimestrales todavía no se pueden
+   verificar contra sus PDF de origen (no se ha encontrado el PDF de ninguna de las dos).
+
+### Privacidad y seguridad ante todo
+
+La seguridad de las personas sobrevivientes está por encima de la comodidad analítica.
+
+- Solo se usan fuentes públicas. No se usan expedientes de casos ni información sobre personas
+  identificables.
+- Los datos sin procesar nunca salen de la computadora local. Los programas que descargan datos (`fetch_raw_opendata.py` y `fetch_web_sources.py`) guardan todo en la carpeta local `raw/` y no permiten guardar en carpetas que se sincronizan con la nube, como OneDrive.
+- Se eliminan nombres, números de teléfono, correos electrónicos y números de registro. (Las líneas de ayuda públicas de las organizaciones se mantienen a propósito).
+- No se publican direcciones, coordenadas, la hora exacta de los reportes ni ninguna información que
+  pueda ayudar a ubicar un albergue (refugio) confidencial. Las fechas se reducen al año. Los contratos se publican solo como totales (por dependencia, proveedor, categoría y año), sin títulos.
+- Las cifras menores de 5 se ocultan, y se ocultan algunas más a propósito para que no se puedan calcular por resta. Esto también se aplica a los archivos aprobados en `processed/`. Los datos de edad, sexo y raza se publican solo por condado. Los códigos postales que corresponden a un solo edificio se agrupan como "Otro".
+- Las reglas de protección de datos (reglas A–G) se aplican con código a los archivos de `processed/public/`,
+  no con inteligencia artificial. Los archivos aprobados en `processed/` también se revisan con código.
+- Un archivo solo se publica después de una revisión de privacidad y si aparece por nombre en `.gitignore`.
+- **Riesgo principal:** todos los datos ya son públicos. El peligro es combinar datos inofensivos hasta señalar a una persona o un lugar. Más detalles (en inglés): `docs/AGGREGATION_RISK.md`.
+- **Divulgación responsable:** si un registro público puede revelar a una persona sobreviviente o un albergue confidencial, se avisa en privado a quien lo publicó y nunca se publica, ni siquiera después de corregirse. Más detalles: [`docs/RESPONSIBLE_DISCLOSURE.md`](docs/RESPONSIBLE_DISCLOSURE.md) (incluye un resumen en español y plantillas en español).
+- **Modelo de amenazas y costo de la fricción:** cómo podrían usarse mal los datos públicos y cómo los obstáculos en los sitios web de ayuda se suman hasta causar daño. La herramienta de este proyecto visita cada página pública una sola vez y nunca publica resultados por sitio. Más detalles (en inglés): [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) y [`docs/COST_OF_FRICTION.md`](docs/COST_OF_FRICTION.md) (este último incluye un resumen en español).
+- **Flujo de trabajo de crisis con mascotas:** ejemplo desidentificado, por funciones, de cómo una persona defensora y una persona sobreviviente pueden actuar en las primeras 48 horas; no es asesoría legal. Más detalles: [`docs/PET_CRISIS_WORKFLOW.md`](docs/PET_CRISIS_WORKFLOW.md) (incluye un resumen en español).
+- **Un costo que este proyecto reconoce abiertamente:** ocultar las cifras menores de 5 protege a las
+  personas y, en un conjunto de datos tan pequeño, también oculta buena parte de él. El mismo método que hace segura la publicación es el que
+  vuelve estadísticamente invisible a esta población.
+
+### Límites de este trabajo
+
+- Los datos públicos muestran solo lo que las dependencias recopilan y divulgan. Que falten datos
+  no significa que falte necesidad.
+- Los conjuntos de datos usan áreas, periodos y definiciones distintos. Las superposiciones se
+  documentan; no se combinan en silencio.
+- **Este proyecto mide registros, no necesidad.** Todo lo que aparece aquí comienza después de que
+  una persona ya solicitó albergue. Quien haya desistido antes — por una política sobre mascotas, por
+  una lista de espera o por cualquier otra razón — queda fuera de todos estos datos por construcción.
+- Ocultar cifras pequeñas reduce el riesgo de identificar a alguien, pero no lo elimina.
+- **Los datos se agrupan por año para proteger la privacidad, no porque las fuentes sean anuales.** Algunas fuentes se actualizan de forma continua o cada trimestre; este proyecto reduce el tiempo al año para que la fecha exacta no ayude a confirmar la mudanza de un hogar. El calendario de cada fuente está en `docs/SOURCES.md` (en inglés).
+- **Este proyecto solo controla lo que publica.** Las fuentes públicas originales siguen disponibles y cualquier persona puede filtrarlas directamente.
+- Algunas leyes y normas aplican directamente; otras (como el Marco de Privacidad del NIST) se adoptan de forma voluntaria; esto no es asesoría legal. Más detalles (en inglés): `docs/STANDARDS_AND_ETHICS.md`.
+
+### Uso de inteligencia artificial
+
+El proyecto se hizo con ayuda de herramientas de inteligencia artificial (Google Gemini, Claude de
+Anthropic y un modelo local con Ollama). Python calcula todas las cifras; el modelo solo las explica,
+y una persona revisa todo el resultado antes de usarlo. **Los errores se documentan, no se corrigen
+en silencio:** cuando un análisis produjo una cifra equivocada, el error y su causa quedan
+registrados en el hallazgo correspondiente. El modelo local predeterminado es `llama3.2` (de Meta), que se ejecuta con
+Ollama; los modelos en la nube están bloqueados. Las sesiones de Claude pueden leer
+los archivos publicados aquí.
+
+**Registro de fuentes:** antes de usar un sitio web nuevo se leen sus términos de uso y su `robots.txt`, y el resultado y la fecha de cada visita se anotan en [`docs/SOURCE_REGISTER.md`](docs/SOURCE_REGISTER.md) (en inglés).
+
+**Auditoría:** la auditoría de privacidad y seguridad está en `docs/audit/AUDIT_REPORT.md` (en inglés).
+
+### Trabajo pendiente
+
+- Encontrar los dos informes trimestrales que faltan
+  (la tarea abierta de mayor valor).
+- El nivel estatal de Nueva York: los requisitos de reporte de OPDV y OCFS, aún sin examinar.
+- El financiamiento filantrópico privado de los albergues que aceptan mascotas, que todavía no está
+  documentado aquí.
+- Condiciones concurrentes: la violencia doméstica rara vez se presenta sola, y ninguno de los
+  conjuntos de datos usados aquí la desagrega.
+- Jurisdicciones de comparación, incluidos estados con leyes de protección de mascotas más avanzadas
+  que las de Nueva York.
+- Traducción completa al español de los documentos de hallazgos.
+
+### Impacto
+
+> **[PENDIENTE: la autora agrega estas cifras antes de publicar]**
+> Horas o semanas de trabajo manual que reemplaza este proyecto: **[cifra]**, medidas así: **[cómo se midió]**.
+
+### Autora
+**Denise Cabral** — Infraestructura Segura de Datos y Ciberseguridad.
+
+Llegué a la seguridad y a los datos desde la administración y las operaciones en ayuda ante desastres y en la educación superior, donde aprendí a cumplir normas en la práctica. Construyo sistemas de datos para entornos regulados y de alto riesgo que atienden a personas en situación vulnerable, y escribo sobre ellos en inglés y en español.
+
+Certificaciones: CompTIA CySA+ · Splunk Core · GIAC GFACT.

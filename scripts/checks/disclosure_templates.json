@@ -1,0 +1,65 @@
+{
+ "docs/disclosure_templates/escalation_30_days.md": [
+  "[CASE ID]",
+  "[CONTACT METHOD YOU ARE COMFORTABLE SHARING]",
+  "[DATASET OR NOTICE NAME]",
+  "[DATE OF FIRST MESSAGE]",
+  "[DATE OF FOLLOW-UP]",
+  "[DATE]",
+  "[PUBLISHING AGENCY]",
+  "[YOUR NAME]"
+ ],
+ "docs/disclosure_templates/follow_up_14_days.md": [
+  "[CASE ID]",
+  "[DATASET OR NOTICE NAME]",
+  "[DATE OF FIRST MESSAGE]",
+  "[DATE]",
+  "[YOUR NAME]",
+  "[YOUR REFERENCE NUMBER, if you were given one]"
+ ],
+ "docs/disclosure_templates/to_dv_provider.md": [
+  "[CASE ID]",
+  "[CONTACT METHOD YOU ARE COMFORTABLE SHARING, ideally a project email alias]",
+  "[DATASET OR NOTICE NAME]",
+  "[DATE]",
+  "[HOW THEY CAN CONFIRM WHO YOU ARE, for example a link to the project's public page]",
+  "[PUBLISHING AGENCY]",
+  "[YOUR NAME]"
+ ],
+ "docs/disclosure_templates/to_dv_provider_es.md": [
+  "[CÓMO PUEDEN CONFIRMAR QUIÉN ES USTED, por ejemplo un enlace a la página pública del proyecto]",
+  "[DEPENDENCIA QUE LO PUBLICÓ]",
+  "[FECHA]",
+  "[MEDIO DE CONTACTO QUE PREFIERA COMPARTIR, de preferencia un correo del proyecto]",
+  "[NOMBRE DEL CONJUNTO DE DATOS O AVISO]",
+  "[NÚMERO DE CASO]",
+  "[SU NOMBRE]"
+ ],
+ "docs/disclosure_templates/to_open_data_dataset_owner.md": [
+  "[CASE ID]",
+  "[DATE]",
+  "[FIELD NAME]",
+  "[RECORD LOCATION: row ID or\nlink, sent privately]",
+  "[YOUR NAME]"
+ ],
+ "docs/disclosure_templates/to_publishing_agency.md": [
+  "[CASE ID]",
+  "[CONTACT METHOD YOU ARE COMFORTABLE SHARING]",
+  "[DATASET OR NOTICE NAME]",
+  "[DATE]",
+  "[FIELD NAME]",
+  "[RECORD LOCATION: link or ID, sent privately]",
+  "[TYPE OF DETAIL, for example \"location detail\"]",
+  "[YOUR NAME]"
+ ],
+ "docs/disclosure_templates/to_publishing_agency_es.md": [
+  "[FECHA]",
+  "[MEDIO DE CONTACTO QUE PREFIERA COMPARTIR]",
+  "[NOMBRE DEL CAMPO]",
+  "[NOMBRE DEL CONJUNTO DE DATOS O AVISO]",
+  "[NÚMERO DE CASO]",
+  "[SU NOMBRE]",
+  "[TIPO DE DATO, por ejemplo \"un dato de ubicación\"]",
+  "[UBICACIÓN DEL REGISTRO: enlace o identificador, enviado en privado]"
+ ]
+}

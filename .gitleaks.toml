@@ -1,0 +1,23 @@
+# Gitleaks configuration for the guardrails workflow.
+# Default secret rules, plus a rule for personal email addresses. GitHub and Anthropic no-reply addresses,
+# documentation example domains and fake credentials in tests are allowed.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-email"
+description = "Personal email address (use a GitHub no-reply address; never commit personal emails)"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+tags = ["email", "privacy"]
+[rules.allowlist]
+regexes = [
+  '''@users\.noreply\.github\.com$''',
+  '''^noreply@(?:github|anthropic)\.com$''',
+  '''@(?:[a-z0-9-]+\.)*example\.(?:org|com|net)$''',  # reserved example domains (RFC 2606) and their subdomains, used in tests
+  '''^p@www\.nysenate\.gov$''',  # fake credential URL in tests/test_fetch_web_sources.py
+  '''^git@github\.com$''',
+]
+
+[allowlist]
+description = "Paths that never hold secrets"
+paths = ['''^\.gitleaks\.toml$''']

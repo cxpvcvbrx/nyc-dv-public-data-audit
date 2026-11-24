@@ -1,0 +1,50 @@
+{
+  "_comment": "Reviewed exceptions only. Each entry needs a file, the SHA-256 of the stripped line text (line_sha256; the words themselves are never stored here) and a reason. Never add an entry to hide real personal data. To get a fingerprint: python -c \"import hashlib,sys;f,n=sys.argv[1],int(sys.argv[2]);print(hashlib.sha256(open(f).read().splitlines()[n-1].strip().encode()).hexdigest())\" <file> <line>",
+  "text_leaks": [
+    {
+      "file": "docs/audit/AUDIT_REPORT.md",
+      "line_sha256": "c46319fb796a9e0a8adabecad02425397eac5f127867a108f3621c5784b1164e",
+      "reason": "false positive: the address pattern treats the word 'row' as a street type"
+    },
+    {
+      "file": "docs/audit/AUDIT_REPORT.md",
+      "line_sha256": "abbe8118c49dae7ac85449f4b091a556475f7585567029cfde2e77f74e36a76f",
+      "reason": "false positive: a standard's number and year ('SP 800-188 2023') look like a phone number"
+    },
+    {
+      "file": "docs/findings/FINDING_06_textual_reading.md",
+      "line_sha256": "1adf08c392ca980fc9e69810e7131cd5359c854ed1c6d418d67288c760194eb2",
+      "reason": "false positive: the address pattern treats the word 'row' as a street type"
+    },
+    {
+      "file": "docs/findings/FINDING_06_textual_reading.md",
+      "line_sha256": "91d9c0da6dd5a88ed41e4cdf84713f0eba35743a4e3834a0fabfca2ae2d7ba49",
+      "reason": "false positive: the address pattern treats the word 'row' as a street type (the small count on this line is tracked separately in the delta audit)"
+    },
+    {
+      "file": "docs/findings/FINDING_01_statutory_scope.md",
+      "line_sha256": "766aea286e4d42f27b69925f95fdf449dc405ce5f231d4d714a149909ac3275e",
+      "reason": "false positive: federal program name ('... Pet Shelter and Housing Assistance ...'), not a site"
+    },
+    {
+      "file": "docs/findings/FINDING_02_federal_funding.md",
+      "line_sha256": "36f1dab72e7dcbd2107d726e1d8be50e116f954e401512feee08aca23e4bdc75",
+      "reason": "false positive: federal program name, not a site"
+    },
+    {
+      "file": "docs/findings/FINDING_02_federal_funding.md",
+      "line_sha256": "2a2005787a05274ff0076aeeb44ea27c50ff78a1d791b170252ba7965f4417c5",
+      "reason": "false positive: federal program name, not a site"
+    },
+    {
+      "file": "docs/findings/FINDING_04_data_integrity.md",
+      "line_sha256": "36176b926a044ce8c7676e2e31fe62035af1cba47ee5aa44ae394819b171ebb8",
+      "reason": "false positive: a dataset column name ('Chose to Forego Shelter ...'), not a site"
+    }
+  ],
+  "public_data": [],
+  "links": [],
+  "spanish": [],
+  "risk_docs": [],
+  "forbidden_paths": []
+}

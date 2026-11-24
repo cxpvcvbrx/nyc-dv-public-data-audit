@@ -1,0 +1,100 @@
+# Guardrail checks: run on every pull request and on every push to main.
+# Fast and free-tier friendly: one job, no network access beyond installing pinned tools.
+name: guardrails
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guardrails-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: "8.18.4"
+      GITLEAKS_SHA256: "ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d"
+    steps:
+      - name: Check out the repository (full history, for the secret scan)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned tools
+        run: python -m pip install --disable-pip-version-check "pandas==3.0.6" "ruff==0.15.8"
+
+      - name: "1. No forbidden files are tracked"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_forbidden_paths.py
+
+      - name: "2. Secret and personal-email scan (whole history)"
+        if: ${{ !cancelled() }}
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --log-level warn \
+            || { echo "FAIL: a secret or a personal email address was found (values are redacted above)."; \
+                 echo "How to fix: remove it from the file. If it was already pushed, tell the owner: it must also be removed from git history, and any secret must be revoked."; exit 1; }
+
+      - name: "3. Public data follows the sanitization rules"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_public_data.py
+
+      - name: "4. No addresses, phone numbers or site names in public files and docs"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_text_leaks.py
+
+      - name: "5. Python syntax check and basic lint"
+        if: ${{ !cancelled() }}
+        run: |
+          python -m py_compile scripts/*.py scripts/checks/*.py tests/*.py || { echo "FAIL: a Python file has a syntax error."; exit 1; }
+          ruff check --select E9,F63,F7,F82 --output-format concise scripts/ tests/ \
+            || { echo "FAIL: ruff found an error that would break the script (syntax error or undefined name)."; exit 1; }
+
+      - name: "6. Internal links and anchors work"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_links.py
+
+      - name: "7. Spanish is neutral Latin American Spanish"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_spanish.py
+
+      - name: "8. Risk documents describe risk types only"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_risk_docs.py
+
+      # Step 9 runs test code from the pull request. That is safe only because this workflow has a read-only token,
+      # no secrets, and runs on pull_request (never pull_request_target). Keep it that way.
+      - name: "9. Offline unit tests"
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests
+
+      - name: "10. Threat model rows have a framework ID and a risk to survivors"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_threat_model.py
+
+      - name: "11. No disclosure details, tracker rows or filled-in templates"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_disclosure.py
+
+      - name: "12. Approved processed/ files show no counts under 5"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_approved_files.py
+
+      - name: "13. Reading level of family-facing sections (advisory, never fails)"
+        if: ${{ !cancelled() }}
+        run: python scripts/checks/check_readability.py

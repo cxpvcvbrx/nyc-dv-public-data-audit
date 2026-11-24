@@ -1,0 +1,182 @@
+"""Offline tests for scripts/process_data.py. Synthetic data only; raw/ is never read.
+Run from the repo root:  python -m unittest tests/test_process_data.py
+"""
+import glob, os, sys, tempfile, time, unittest
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import process_data as p  # noqa: E402
+
+
+class GuardrailTest(unittest.TestCase):
+    def setUp(self):
+        p.PENDING.clear()
+        p.LOG.clear()
+
+    def test_current_public_tables_still_pass(self):
+        for f in glob.glob(os.path.join(os.path.dirname(p.OUT), "public", "*.csv")):
+            df = pd.read_csv(f, dtype=str, keep_default_na=False)
+            if "count" in df.columns:
+                df["count"] = pd.to_numeric(df["count"], errors="coerce")
+            if "suppressed" in df.columns:
+                df["suppressed"] = df["suppressed"].str.lower().eq("true")
+            if name_is_contracts(f):
+                continue
+            p.write_public(df, os.path.basename(f), "test", len(df))  # raises SystemExit if blocked
+        self.assertTrue(p.PENDING)
+
+    def blocked(self, df):
+        with self.assertRaises(SystemExit):
+            p.write_public(df, "x.csv", "test", 1)
+
+    def test_blocks(self):
+        self.blocked(pd.DataFrame({"incident_address": ["x"]}))
+        self.blocked(pd.DataFrame({"the_geom": ["x"]}))
+        self.blocked(pd.DataFrame({"year": [2024], "note": ["10:30"]}))
+        self.blocked(pd.DataFrame({"year": [2024], "day": ["2024-01-15"]}))
+        self.blocked(pd.DataFrame({"year": [2024], "agency": ["call 212-555-0100"]}))
+        self.blocked(pd.DataFrame({"year": [2024], "agency": ["someone@example.org"]}))
+        self.blocked(pd.DataFrame({"agegroup": ["18-24"], "boro_cd": ["101"], "count": [9]}))
+        self.blocked(pd.DataFrame({"year": [2024], "count": [3]}))
+
+    def test_address_regex_is_linear(self):
+        start = time.monotonic()
+        p.ADDRESS.search("Repairs at " + "12, " * 60 + "Main Street")
+        p.ADDRESS.search("Repairs at " + "1, " * 60 + "x")
+        self.assertLess(time.monotonic() - start, 1.0)
+        self.assertTrue(p.ADDRESS.search("123 1/2 Main St"))
+        self.assertTrue(p.ADDRESS.search("45 Ocean Ter"))
+
+
+def name_is_contracts(f):
+    return "contract" in os.path.basename(f)
+
+
+def contracts_raw():
+    rows = [
+        # id, agency, category, title, vendor
+        ("1", "Administration for Children\x1as Services", "Human Services", "Renewal - Example House", "Some Org"),
+        ("2", "Department of Homeless Services", "Human Services", "Operation of Example Site", "Some Org"),
+        ("3", "Human Resources Administration", "Human Services", "Domestic violence shelter services", "Example DV Provider Inc"),
+        ("4", "Housing Preservation and Development", "Services (other than human services)", "Renewal: Example Program", "Example DV Provider, Inc."),
+        ("5", "Human Resources Administration", "Human Services", "Tier-II family residence", "Other Org"),
+        ("6", "Human Resources Administration", "Human Services", "D.V. counseling", "Other Org 2"),
+        ("7", "Parks and Recreation", "Construction", "Park benches, call 212-555-0100", "Bench Co"),
+        ("8", "Parks and Recreation", "Construction", "Resurfacing", "Road Co"),
+    ]
+    return pd.DataFrame({
+        "requestid": [20240101000 + int(r[0]) for r in rows], "pin": [f"P{r[0]}" for r in rows],
+        "startdate": ["01/15/2024 12:00:00 AM"] * len(rows), "enddate": ["2025-06-30T00:00:00"] * len(rows),
+        "agencyname": [r[1] for r in rows], "categorydescription": [r[2] for r in rows],
+        "shorttitle": [r[3] for r in rows], "selectionmethoddescription": ["x"] * len(rows),
+        "specialcasereasondescription": [""] * len(rows), "contractamount": [100 * (i + 1) for i in range(len(rows))],
+        "vendorname": [r[4] for r in rows]})
+
+
+class ContractsTest(unittest.TestCase):
+    def setUp(self):
+        p.PENDING.clear()
+        p.LOG.clear()
+        self._read = p.read_raw
+        p.read_raw = lambda name: contracts_raw()
+
+    def tearDown(self):
+        p.read_raw = self._read
+
+    def test_totals_only(self):
+        p.process_contracts()
+        path, out = p.PENDING[-1]
+        self.assertEqual(path.name, "city_contract_totals_by_agency_vendor_year.csv")
+        self.assertEqual(list(out.columns), ["year", "agency", "vendor", "category", "awards", "total_amount_usd"])
+        self.assertEqual(int(out["awards"].sum()), 8)
+        self.assertEqual(int(out["total_amount_usd"].sum()), sum(100 * (i + 1) for i in range(8)))
+        self.assertFalse(out["agency"].str.contains("\x1a").any())
+        self.assertTrue(out["year"].eq(2024).all())
+
+
+class SecondarySuppressionTest(unittest.TestCase):
+    def test_no_group_with_one_hidden_cell(self):
+        df = pd.DataFrame({"year": [2024] * 6, "borough": ["A", "A", "A", "B", "B", "B"],
+                           "zip": ["1", "2", "3", "4", "5", "6"], "count": [2, 50, 60, 3, 4, 70]})
+        out = p.suppress(df, margins=[["year", "borough"]])
+        per_group = out.groupby("borough")["suppressed"].sum()
+        self.assertTrue((per_group != 1).all())
+        self.assertEqual(out.loc[1, "suppressed_reason"], "secondary")  # 50: smallest visible in A
+        self.assertTrue(out.loc[5, "suppressed"] == False)  # B already has two hidden cells
+
+    def test_missing_key_is_its_own_group(self):
+        # pandas 3: a missing margin key must not crash or drop rows from secondary suppression
+        for zip_col in (["1", None, None], [1.0, float("nan"), float("nan")]):
+            df = pd.DataFrame({"year": [2024] * 3, "zip": zip_col, "count": [40, 2, 60]})
+            for margins in ([["year", "zip"]], [["zip"]]):
+                out = p.suppress(df, margins=margins)
+                self.assertEqual(out.loc[2, "suppressed_reason"], "secondary")
+                self.assertFalse(bool(out.loc[0, "suppressed"]))
+
+    def test_fold_zip(self):
+        self.assertEqual(p.fold_zip(10025), "10025")
+        for z in (10048, 10105, 11430, 90210, None):
+            self.assertEqual(p.fold_zip(z), "Other")
+
+
+class ArrestsTest(unittest.TestCase):
+    def test_no_animal_flag_below_borough(self):
+        raw = pd.DataFrame({"ARREST_DATE": ["2025-01-02"] * 7, "ARREST_BORO": ["K"] * 7,
+                            "ARREST_PRECINCT": [70] * 7, "OFNS_DESC": ["ASSAULT 3"] * 6 + ["AGRICULTURE & MRKTS LAW"],
+                            "LAW_CAT_CD": ["M"] * 7, "PD_CD": [101] * 6 + [344], "PD_DESC": ["X"] * 6 + ["ANIMAL CRUELTY"],
+                            "AGE_GROUP": ["25-44"] * 7, "PERP_SEX": ["M"] * 7, "PERP_RACE": ["WHITE"] * 7})
+        p.PENDING.clear(); p.LOG.clear()
+        old, p.read_raw = p.read_raw, lambda name: raw
+        try:
+            p.process_nypd_arrests()
+        finally:
+            p.read_raw = old
+        tables = {path.name: df for path, df in p.PENDING}
+        precinct = tables["nypd_arrests_by_precinct_offense_year.csv"]
+        self.assertNotIn("animal_crime", precinct.columns)
+        self.assertFalse(precinct["offense"].str.contains("AGRICULTURE").any())
+        self.assertIn("nypd_animal_crime_arrests_by_borough_year.csv", tables)
+        self.assertIn("rounded", p.LOG[0])
+
+
+class ApprovedFilesTest(unittest.TestCase):
+    def test_no_small_counts_and_idempotent(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = p.APPROVED
+            try:
+                for f in ("endgbv_fact_sheet_clean_base.csv", "pets_in_shelter_clean_base.csv",
+                          "equity_nyc_clean_base.csv"):
+                    (Path(d) / f).write_bytes((old / f).read_bytes())
+                p.APPROVED = Path(d)
+                snaps = []
+                for _ in range(2):
+                    p.PENDING.clear()
+                    p.process_approved()  # raises SystemExit if a count of 1-4 is still visible
+                    for path, df in p.PENDING:
+                        df.to_csv(path, index=False)
+                    snaps.append({path.name: path.read_bytes() for path, _ in p.PENDING})
+                self.assertEqual(snaps[0], snaps[1])
+            finally:
+                p.APPROVED = old
+                p.PENDING.clear()
+
+
+class AllOrNothingTest(unittest.TestCase):
+    def test_block_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            old_out, p.OUT = p.OUT, Path(d)
+            p.PENDING.clear()
+            try:
+                p.write_public(pd.DataFrame({"year": [2024], "count": [9]}), "a.csv", "t", 1)
+                with self.assertRaises(SystemExit):
+                    p.write_public(pd.DataFrame({"year": [2024], "count": [2]}), "b.csv", "t", 1)
+                self.assertEqual(os.listdir(d), [])  # nothing is written before every output passes
+            finally:
+                p.OUT = old_out
+                p.PENDING.clear()
+
+
+if __name__ == "__main__":
+    unittest.main()
