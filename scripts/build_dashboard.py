@@ -107,15 +107,22 @@ def endgbv():
 
 
 def assert_no_small_counts(e):
-    """Every people count drawn on the page must be 0 or at least K_MIN (no visible count of 1 to 4)."""
+    """Every people count drawn on the page must be 0 or at least K_MIN (no visible count of 1 to 4).
+
+    Raises SystemExit rather than using assert, so the guard still runs under python -O.
+    """
+    def ok(v):
+        return v is None or v == 0 or v >= K_MIN
+
     series = [e["hope_unique_visitors"], e["fjc_unique_clients"], *e["programs"].values()]
     for s in series:
         for p in s:
-            assert p["value"] == 0 or p["value"] >= K_MIN, f"visible small count: {p}"
+            if not ok(p["value"]):
+                raise SystemExit(f"visible small count: {p}")
     for r in e["fjc_unique_clients_by_borough"]:
         for b in BOROUGHS:
-            v = r[b]
-            assert v is None or v == 0 or v >= K_MIN, f"visible small borough count: {r}"
+            if not ok(r[b]):
+                raise SystemExit(f"visible small borough count: {r}")
 
 
 def pets():
@@ -224,6 +231,7 @@ def reach_numbers(e):
         "fju_latest": {"year": last, "value": fju[last]}, "fju_change_2019_latest_pct": pct(fju[last], fju[2019]),
         "fjcb_first_year": first_b, "fjcb_last_year": last_b, "fjcb_change_pct": boro_change,
         "rapp_latest": {"year": max(prog["rapp_students"]), "value": prog["rapp_students"][max(prog["rapp_students"])]},
+        "rapp_peak": {"year": max(prog["rapp_students"], key=prog["rapp_students"].get), "value": max(prog["rapp_students"].values())},
         "pers_first": {"year": min(prog["home_pers"]), "value": prog["home_pers"][min(prog["home_pers"])]},
         "pers_last": {"year": max(prog["home_pers"]), "value": prog["home_pers"][max(prog["home_pers"])]},
     }
