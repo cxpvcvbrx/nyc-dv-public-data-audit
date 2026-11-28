@@ -6,6 +6,12 @@
 * **Also:** a blank `suppressed_reason` column no longer crashes the step. New tests in `tests/test_process_data.py`; the rule is described in `docs/SANITIZATION_RULES.md`.
 * **Owner must run locally:** `python scripts/process_data.py`, then review and commit both `processed/equity_nyc_clean_base.csv` and `processed/public/SANITIZATION_LOG.md` on this branch, so the log matches the table (other log lines may change on a fresh run too, so read the whole diff). Then run `python scripts/checks/run_all.py` and confirm check 12 passes. Until then check 12 fails on purpose: it now sees the visible small counts. Private mode is unchanged (it skips the approved files). Made by Claude (cloud coding session).
 
+## [2026-11-24] - Public data dashboard (branch `claude/dv-dashboard`)
+* **What:** `docs/dashboard/index.html`, a self-contained bilingual (English/Spanish) dashboard of the cleaned public tables: hotline calls, NYPD domestic incident reports (citywide and by borough), Family Justice Center civil visits, the 2022 Pets in Shelter figures, and 311 animal-abuse complaints by year. Every chart has a table view.
+* **How:** `scripts/build_dashboard.py` reads only committed public tables (never `raw/`, never writes `processed/`), computes every number, and inlines it into `docs/dashboard/dashboard.template.html`. Hidden cells stay hidden and are drawn as dashed outlines; borough is the finest level; no ZIP map because 2,961 of 5,539 ZIP cells are hidden.
+* **Data checks found:** the 2002 citywide total of all DV incident reports (22,492) does not match its borough sum (222,492), so 2002 is left out of that series; the 2023 Family Justice Center citywide figure is 20 below its borough sum and is shown as published.
+* **Not done (owner):** GitHub Pages and a README link wait until the repository is public. Made by Claude (cloud coding session).
+
 ## [2026-11-24] - Private mode for the detailed layer (branch `feature/private-mode`)
 * **What:** `scripts/process_data.py --private-out <folder>` writes the same aggregate tables with rule F off, for the private detailed layer in `docs/ACCESS_PROTOCOL.md`. Rules A, B, C, E and G and the forbidden-column guardrail are unchanged.
 * **Separation:** output only outside this repository, named `*__private.csv`; `.gitignore` ignores those names and check 1 refuses them. Approved files in `processed/` are skipped in private mode.

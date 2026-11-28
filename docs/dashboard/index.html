@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYC DV Public Data Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Privacy-first dashboard of NYC public data on domestic violence services and survivors with pets. Counts under 5 are hidden.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!--
+  GENERATED FILE. Edit docs/dashboard/dashboard.template.html, then run:
+      python scripts/build_dashboard.py
+  Every number comes from that script, which reads only tables already published in this repo.
+-->
+<style>
+/* Layout: a civic report sheet. Header band, four headline figures, then chart cards in a two-column grid that stacks on phones. */
+:root {
+  --page: #f6f7f8;
+  --surface: #fcfcfb;
+  --ink: #0f1419;
+  --ink-2: #4a5360;
+  --ink-3: #6f7883;
+  --grid: #e2e5e9;
+  --axis: #c2c8cf;
+  --line: rgba(15, 20, 25, 0.10);
+  --accent: #2a78d6;
+  --s1: #2a78d6;   /* series 1: blue */
+  --s2: #eb6834;   /* series 2: orange */
+  --s3: #1baf7a;   /* series 3: aqua */
+  --hidden-ink: #8e97a1;
+  --band: #10243a;
+  --band-ink: #eef3f8;
+  --band-ink-2: #b4c4d6;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0e1116; --surface: #161a20; --ink: #eef1f4; --ink-2: #c0c7cf; --ink-3: #8d96a1;
+    --grid: #262c34; --axis: #3a424c; --line: rgba(255, 255, 255, 0.10); --accent: #5b9be8;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --hidden-ink: #6b747e;
+    --band: #0a1a2b; --band-ink: #eef3f8; --band-ink-2: #9fb2c7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0e1116; --surface: #161a20; --ink: #eef1f4; --ink-2: #c0c7cf; --ink-3: #8d96a1;
+  --grid: #262c34; --axis: #3a424c; --line: rgba(255, 255, 255, 0.10); --accent: #5b9be8;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --hidden-ink: #6b747e;
+  --band: #0a1a2b; --band-ink: #eef3f8; --band-ink-2: #9fb2c7;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code { font-family: var(--font-data); font-size: 0.9em; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.band { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+header.band .wrap { padding-block: 28px 30px; display: grid; gap: 14px; }
+.topline { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-ink-2); }
+.lang { display: inline-flex; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 2px; }
+.lang button { font: 600 13px var(--font-body); color: var(--band-ink-2); background: transparent; border: 0; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band); }
+h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.12; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; max-width: 24ch; }
+.lede { margin: 0; color: var(--band-ink-2); max-width: 68ch; font-size: 16px; }
+.safety { margin: 4px 0 0; font-size: 13.5px; color: var(--band-ink-2); max-width: 90ch; border-left: 2px solid rgba(255,255,255,0.3); padding-left: 12px; }
+.safety a { color: var(--band-ink); }
+
+main .wrap { padding-block: 24px 40px; display: grid; gap: 24px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.kpi .label { font-size: 13px; color: var(--ink-2); }
+.kpi .value { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.kpi .note { font-size: 12.5px; color: var(--ink-3); }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 17px; margin: 0; line-height: 1.3; text-wrap: balance; }
+.card .finding { margin: 0; color: var(--ink-2); font-size: 14.5px; max-width: 72ch; }
+.card .finding strong { color: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.key { width: 14px; height: 3px; border-radius: 2px; display: inline-block; vertical-align: middle; }
+.key.hatch { height: 10px; width: 12px; border: 1px dashed var(--hidden-ink); background: transparent; }
+.chart { position: relative; width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink-3); font-family: var(--font-data); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart text.lbl { fill: var(--ink-2); font-family: var(--font-body); font-size: 12px; }
+.chart text.val { fill: var(--ink); font-family: var(--font-data); font-size: 11.5px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .baseline { stroke: var(--axis); stroke-width: 1; }
+.chart .note-rule { stroke: var(--axis); stroke-width: 1; }
+.chart .cross { stroke: var(--ink-3); stroke-width: 1; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.controls button { font: 500 12.5px var(--font-data); border: 1px solid var(--line); background: transparent; color: var(--ink-2); padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px; padding: 7px 9px; border-radius: 6px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 5; }
+.tip .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.tip .num { font-family: var(--font-data); }
+details { font-size: 13px; color: var(--ink-2); }
+details summary { cursor: pointer; color: var(--ink-2); width: max-content; max-width: 100%; }
+.tablewrap { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { color: var(--ink-3); font-weight: 600; }
+tbody th { font-weight: 500; color: var(--ink); }
+.hid { color: var(--hidden-ink); font-style: italic; }
+.source { font-size: 12px; color: var(--ink-3); margin: 0; }
+
+.privacy { display: grid; gap: 8px; }
+.prow { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 8.5rem; gap: 12px; align-items: center; font-size: 13px; }
+.prow .name { color: var(--ink-2); overflow-wrap: anywhere; }
+.meter { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--s1) 18%, var(--surface)); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--s1); border-radius: 5px 0 0 5px; }
+.prow .pct { font-family: var(--font-data); text-align: right; color: var(--ink); font-size: 12.5px; }
+.methods { columns: 2 320px; column-gap: 28px; font-size: 14px; color: var(--ink-2); }
+.methods p { margin: 0 0 10px; break-inside: avoid; }
+.methods strong { color: var(--ink); }
+footer { font-size: 12.5px; color: var(--ink-3); }
+footer .wrap { padding-block: 0 32px; }
+
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .prow { grid-template-columns: minmax(0, 1fr) 8rem; }
+  .prow .meter { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="topline">
+      <span class="eyebrow" data-i18n="eyebrow"></span>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" id="lang-es" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+    </div>
+    <h1 data-i18n="title"></h1>
+    <p class="lede" data-i18n="lede"></p>
+    <p class="safety" data-i18n-html="safety"></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 data-i18n="hot_title"></h2>
+        <p class="finding" id="hot_finding"></p>
+        <div class="chart" id="c_hotline"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_hotline"></div></details>
+        <p class="source" data-i18n="src_endgbv"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="dir_title"></h2>
+        <p class="finding" id="dir_finding"></p>
+        <ul class="legend" id="l_dirs"></ul>
+        <div class="chart" id="c_dirs"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_dirs"></div></details>
+        <p class="source" data-i18n="src_endgbv"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="boro_title"></h2>
+        <p class="finding" id="boro_finding"></p>
+        <div class="controls" id="boro_years" role="group"></div>
+        <div class="chart" id="c_boro"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_boro"></div></details>
+        <p class="source" data-i18n="src_endgbv"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="fjc_title"></h2>
+        <p class="finding" id="fjc_finding"></p>
+        <div class="chart" id="c_fjc"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_fjc"></div></details>
+        <p class="source" data-i18n="src_endgbv"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="pets_title"></h2>
+        <p class="finding" id="pets_finding"></p>
+        <div class="chart" id="c_pets"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_pets"></div></details>
+        <p class="source" data-i18n-html="src_pets"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="petsq_title"></h2>
+        <p class="finding" id="petsq_finding"></p>
+        <ul class="legend" id="l_petsq"></ul>
+        <div class="chart" id="c_petsq"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_petsq"></div></details>
+        <p class="source" data-i18n-html="src_pets"></p>
+      </article>
+
+      <article class="card wide">
+        <h2 data-i18n="aa_title"></h2>
+        <p class="finding" id="aa_finding"></p>
+        <div class="chart" id="c_aa"></div>
+        <details><summary data-i18n="show_table"></summary><div class="tablewrap" id="t_aa"></div></details>
+        <p class="source" data-i18n-html="src_311"></p>
+      </article>
+
+      <article class="card wide">
+        <h2 data-i18n="priv_title"></h2>
+        <p class="finding" id="priv_finding"></p>
+        <div class="privacy" id="privacy"></div>
+      </article>
+
+      <article class="card wide">
+        <h2 data-i18n="meth_title"></h2>
+        <div class="methods" id="methods"></div>
+      </article>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap" data-i18n-html="footer"></div></footer>
+
+<script id="dashboard-data" type="application/json">{"endgbv":{"hotline":[{"year":2002,"value":151276},{"year":2003,"value":147169},{"year":2004,"value":155375},{"year":2005,"value":124515},{"year":2006,"value":146612},{"year":2007,"value":123409},{"year":2008,"value":134903},{"year":2009,"value":140985},{"year":2010,"value":119177},{"year":2011,"value":114760},{"year":2012,"value":108131},{"year":2013,"value":99719},{"year":2015,"value":85172},{"year":2016,"value":83672},{"year":2017,"value":81759},{"year":2018,"value":81603},{"year":2019,"value":81406},{"year":2020,"value":93235},{"year":2021,"value":93753},{"year":2022,"value":85458},{"year":2023,"value":87985}],"hotline_missing_years":[2014],"dirs_all":[{"year":2006,"value":221071},{"year":2007,"value":229354},{"year":2008,"value":234988},{"year":2009,"value":250349},{"year":2010,"value":249440},{"year":2011,"value":257813},{"year":2012,"value":263207},{"year":2013,"value":284858},{"year":2014,"value":282648},{"year":2015,"value":279051}],"dirs_ipv":[{"year":2016,"value":91617},{"year":2017,"value":108821},{"year":2018,"value":111330},{"year":2019,"value":111917},{"year":2020,"value":105781},{"year":2021,"value":113059},{"year":2022,"value":119204},{"year":2023,"value":116878}],"dirs_fam":[{"year":2017,"value":81554},{"year":2018,"value":83662},{"year":2019,"value":80503},{"year":2020,"value":74595},{"year":2021,"value":76727},{"year":2022,"value":85109},{"year":2023,"value":89223}],"ipv_by_borough":[{"year":2016,"Bronx":22527,"Brooklyn":27966,"Manhattan":13900,"Queens":21398,"Staten Island":5826,"citywide":91617},{"year":2017,"Bronx":28269,"Brooklyn":32868,"Manhattan":17360,"Queens":23863,"Staten Island":6461,"citywide":108821},{"year":2018,"Bronx":29762,"Brooklyn":32560,"Manhattan":17783,"Queens":24577,"Staten Island":6648,"citywide":111330},{"year":2019,"Bronx":30665,"Brooklyn":32206,"Manhattan":18058,"Queens":24930,"Staten Island":6058,"citywide":111917},{"year":2020,"Bronx":29213,"Brooklyn":30348,"Manhattan":16424,"Queens":24138,"Staten Island":5658,"citywide":105781},{"year":2021,"Bronx":30458,"Brooklyn":33208,"Manhattan":18140,"Queens":25203,"Staten Island":6050,"citywide":113059},{"year":2022,"Bronx":32376,"Brooklyn":34481,"Manhattan":18446,"Queens":27292,"Staten Island":6609,"citywide":119204},{"year":2023,"Bronx":31286,"Brooklyn":33708,"Manhattan":17928,"Queens":27579,"Staten Island":6377,"citywide":116878}],"fjc_civil_visits":[{"year":2017,"value":45238},{"year":2018,"value":47700},{"year":2019,"value":43869},{"year":2020,"value":24612},{"year":2021,"value":42746},{"year":2022,"value":51498},{"year":2023,"value":49143}],"fjc_civil_visits_by_borough":[{"year":2017,"Bronx":9734,"Brooklyn":12106,"Manhattan":8178,"Queens":10434,"Staten Island":4786,"citywide":45238},{"year":2018,"Bronx":9172,"Brooklyn":12234,"Manhattan":9729,"Queens":9932,"Staten Island":6633,"citywide":47700},{"year":2019,"Bronx":8176,"Brooklyn":11161,"Manhattan":9174,"Queens":10274,"Staten Island":5084,"citywide":43869},{"year":2020,"Bronx":2669,"Brooklyn":4459,"Manhattan":5262,"Queens":8718,"Staten Island":3504,"citywide":24612},{"year":2021,"Bronx":7792,"Brooklyn":8267,"Manhattan":7938,"Queens":11995,"Staten Island":6754,"citywide":42746},{"year":2022,"Bronx":12888,"Brooklyn":11414,"Manhattan":9028,"Queens":11463,"Staten Island":6705,"citywide":51498},{"year":2023,"Bronx":11033,"Brooklyn":10492,"Manhattan":8931,"Queens":11906,"Staten Island":6801,"citywide":49143}],"quality_mismatches":[{"category":"DIRS","year":2002,"citywide":22492,"borough_sum":222492},{"category":"FJC_Total_Civil_Client_Visits","year":2023,"citywide":49143,"borough_sum":49163}]},"pets":{"annual":{"year":2022,"quarter":null,"applicants":31498,"had_pet":73,"would_enter_with_pet":52,"forgo_shelter":26,"intend_regain":31},"quarterly":[{"year":2023,"quarter":"Qtr 2","applicants":15371,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":0},{"year":2023,"quarter":"Qtr 3","applicants":15974,"had_pet":6,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":null},{"year":2023,"quarter":"Qtr 4","applicants":17256,"had_pet":34,"would_enter_with_pet":33,"forgo_shelter":17,"intend_regain":33},{"year":2024,"quarter":"Qtr 1","applicants":11651,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":null},{"year":2024,"quarter":"Qtr 2","applicants":12274,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2024,"quarter":"Qtr 3","applicants":11901,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2024,"quarter":"Qtr 4","applicants":11874,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 1","applicants":11901,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 2","applicants":11847,"had_pet":null,"would_enter_with_pet":null,"forgo_shelter":0,"intend_regain":null},{"year":2025,"quarter":"Qtr 3","applicants":11704,"had_pet":10,"would_enter_with_pet":8,"forgo_shelter":null,"intend_regain":null},{"year":2025,"quarter":"Qtr 4","applicants":12727,"had_pet":10,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":10},{"year":2026,"quarter":"Qtr 1","applicants":12062,"had_pet":16,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":14},{"year":2026,"quarter":"Qtr 2","applicants":12118,"had_pet":17,"would_enter_with_pet":null,"forgo_shelter":null,"intend_regain":15}]},"animal_abuse_311":[{"year":2020,"Bronx":1310,"Brooklyn":2118,"Manhattan":1189,"Queens":1792,"Staten Island":481,"citywide":6890,"hidden_cells":2},{"year":2021,"Bronx":1098,"Brooklyn":2276,"Manhattan":1284,"Queens":1741,"Staten Island":389,"citywide":6788,"hidden_cells":4},{"year":2022,"Bronx":1296,"Brooklyn":2436,"Manhattan":1242,"Queens":2031,"Staten Island":422,"citywide":7427,"hidden_cells":2},{"year":2023,"Bronx":1599,"Brooklyn":2407,"Manhattan":1310,"Queens":2063,"Staten Island":560,"citywide":7939,"hidden_cells":2},{"year":2024,"Bronx":1862,"Brooklyn":2689,"Manhattan":1967,"Queens":2396,"Staten Island":688,"citywide":9602,"hidden_cells":2},{"year":2025,"Bronx":2150,"Brooklyn":3233,"Manhattan":1882,"Queens":2551,"Staten Island":628,"citywide":10444,"hidden_cells":2}],"privacy":[{"table":"animal_abuse_311_by_precinct_year","rows":564,"hidden":18},{"table":"animal_abuse_311_by_zip_year","rows":5539,"hidden":2961},{"table":"animal_related_311_by_community_board_year","rows":2330,"hidden":1393},{"table":"facilities_by_district_type","rows":2105,"hidden":1799},{"table":"nypd_animal_crime_arrests_by_borough_year","rows":12,"hidden":10},{"table":"nypd_arrests_by_precinct_offense_year","rows":4254,"hidden":1382},{"table":"nypd_arrests_demographics_by_borough_year","rows":7049,"hidden":3456}],"headline":{"hotline_first":{"year":2002,"value":151276},"hotline_2019":81406,"hotline_2020":93235,"hotline_change_2019_2020_pct":14.5,"hotline_change_first_2019_pct":-46.2,"ipv_2019":111917,"ipv_2020":105781,"ipv_change_2019_2020_pct":-5.5,"ipv_latest":{"year":2023,"value":116878},"fam_latest":{"year":2023,"value":89223},"hotline_latest":{"year":2023,"value":87985},"fjc_2019":43869,"fjc_2020":24612,"fjc_change_2019_2020_pct":-43.9,"fjc_latest":{"year":2023,"value":49143},"fjc_peak":{"year":2022,"value":51498},"pets_annual":{"year":2022,"quarter":null,"applicants":31498,"had_pet":73,"would_enter_with_pet":52,"forgo_shelter":26,"intend_regain":31},"pets_would_enter_share_pct":71,"aa_first":{"year":2020,"value":6890},"aa_last":{"year":2025,"value":10444},"aa_change_pct":51.6},"k_min":5}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("dashboard-data").textContent);
+  var H = D.headline;
+  var REPO = "https://github.com/cxpvcvbrx/nyc-dv-public-data-audit/blob/main/";
+  var BOROS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"];
+  var lang = "en";
+  try { var saved = localStorage.getItem("dvdash-lang"); if (saved === "es" || saved === "en") lang = saved; } catch (e) {}
+
+  function nf(v, opts) { return new Intl.NumberFormat(lang === "es" ? "es-US" : "en-US", opts || {}).format(v); }
+  function pctAbs(v) { return nf(Math.abs(v), { maximumFractionDigits: 1 }) + "%"; }
+  function compact(v) { return v >= 10000 ? nf(v / 1000, { maximumFractionDigits: 0 }) + "K" : nf(v); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var T = {
+    en: {
+      eyebrow: "NYC public data audit · borough level · counts under 5 hidden",
+      title: "Domestic violence help in New York City, in public numbers",
+      lede: "What the City's own published data shows about calls for help, police reports, Family Justice Center visits, and people who come to shelter with a pet. Only public tables, only totals, and no count small enough to point to a person.",
+      safety: 'If you are in danger now, call 911. For confidential support, the <a href="https://www.thehotline.org/">National Domestic Violence Hotline</a> is 800-799-SAFE (7233). In New York City, <a href="https://www.nyc.gov/nychope">NYC HOPE</a> lists local help. If it isn\'t safe to be seen looking, use a device the other person cannot reach (<a href="https://www.techsafety.org/">safer device tips</a>).',
+      show_table: "Show the numbers as a table",
+      src_endgbv: "Source: NYC Mayor's Office to End Domestic and Gender-Based Violence (ENDGBV) annual fact sheet, as cleaned in this repo. Citywide totals as published.",
+      src_pets: 'Source: Local Law 97 of 2021 Pets in Shelter Report (NYC Department of Homeless Services), NYC Open Data <a href="https://data.cityofnewyork.us/d/5nux-zfmw">5nux-zfmw</a>. Answers are given by applicants. See <a href="' + REPO + 'docs/findings/FINDING_04_data_integrity.md">Finding 4</a> for how this file compares with the City\'s PDF reports.',
+      src_311: 'Source: NYC 311 Service Requests, NYPD animal-abuse complaints, 2020 to 2025, from this repo\'s precinct table. 2026 is left out because the extract ends on March 16, 2026. See <a href="' + REPO + 'docs/findings/FINDING_07_dv_vs_animal_reports.md">Finding 7</a> for how these compare with domestic incident reports.',
+      kpi_ipv: "Police reports of partner violence", kpi_hot: "Calls to the City's DV hotline", kpi_fjc: "Civil visits to Family Justice Centers", kpi_pet: "Shelter applicants who had a pet",
+      kpi_pet_note: function (y, n) { return "in " + y + " · " + n + " would have come in with the pet if allowed"; },
+      in_year: function (y) { return "in " + y; },
+      hot_title: "Calls to the City's DV hotline, 2002 to 2023",
+      hot_finding: function () { return "Calls fell by about <strong>" + pctAbs(H.hotline_change_first_2019_pct) + "</strong> from " + H.hotline_first.year + " to 2019, then rose <strong>" + pctAbs(H.hotline_change_2019_2020_pct) + "</strong> in 2020, the first pandemic year. 2014 is missing from the fact sheet, so the line has a gap there."; },
+      hot_series: "Hotline calls",
+      dir_title: "Domestic incident reports filed by NYPD",
+      dir_finding: function () { return "In 2020, partner-violence reports to police went <strong>down " + pctAbs(H.ipv_change_2019_2020_pct) + "</strong> while hotline calls went <strong>up " + pctAbs(H.hotline_change_2019_2020_pct) + "</strong>. The data shows the difference, not its cause. Since 2016 the fact sheet splits reports into partner and family; the older all-DV series is a different count and is shown separately."; },
+      s_all: "All DV incidents (to 2015)", s_ipv: "Intimate partner", s_fam: "Family (not partner)",
+      split_note: "Reporting split in 2016",
+      boro_title: "Partner-violence reports by borough",
+      boro_finding: function () { return "Brooklyn and the Bronx file the most reports every year. These are counts, not rates: boroughs differ in population, so a bigger bar can mean a bigger borough. Pick a year to compare."; },
+      fjc_title: "Civil client visits to Family Justice Centers",
+      fjc_finding: function () { return "Visits dropped <strong>" + pctAbs(H.fjc_change_2019_2020_pct) + "</strong> in 2020, from " + nf(H.fjc_2019) + " to " + nf(H.fjc_2020) + ", and reached their highest level, " + nf(H.fjc_peak.value) + ", in " + H.fjc_peak.year + "."; },
+      fjc_series: "Civil client visits",
+      pets_title: "People who came to City shelter with a pet, 2022",
+      pets_finding: function () { var p = H.pets_annual; return "Of " + nf(p.applicants) + " shelter applicants in 2022, <strong>" + nf(p.had_pet) + "</strong> had a pet. <strong>" + H.pets_would_enter_share_pct + "%</strong> of them (" + p.would_enter_with_pet + ") said they would have entered shelter with the pet if it were allowed, and " + p.forgo_shelter + " chose to go without shelter."; },
+      p_had: "Had a pet", p_would: "Would have entered with the pet if allowed", p_regain: "Planned to get the pet back after shelter", p_forgo: "Chose to go without shelter",
+      petsq_title: "Shelter applicants with a pet, by quarter",
+      petsq_finding: function () { return "Most quarters are hidden. When a count is under 5, or could be worked out from other cells, it is left blank, so a hidden quarter is not a zero."; },
+      hidden: "Hidden (under 5 or protecting another cell)", hidden_short: "hidden",
+      petsq_series: "Applicants with a pet",
+      aa_title: "311 animal-abuse complaints, by year",
+      aa_finding: function () { return "Complaints rose <strong>" + pctAbs(H.aa_change_pct) + "</strong>, from " + nf(H.aa_first.value) + " in " + H.aa_first.year + " to " + nf(H.aa_last.value) + " in " + H.aa_last.year + ". These are complaints, not confirmed cases. Totals add up the visible precinct counts, so they are a floor: a few small precinct counts are hidden."; },
+      aa_series: "Complaints (visible precinct counts)",
+      priv_title: "What privacy costs: share of each published table that is hidden",
+      priv_finding: function () { var z = D.privacy.filter(function (p) { return p.table === "animal_abuse_311_by_zip_year"; })[0]; return "Any count under " + D.k_min + " is blanked before a table is published, and so is any cell that could reveal one. At ZIP level, <strong>" + nf(z.hidden) + " of " + nf(z.rows) + "</strong> cells are hidden, which is why this dashboard stays at borough level and draws no ZIP map."; },
+      rows_word: "rows",
+      meth_title: "How this was made",
+      methods: function () {
+        var dq = D.endgbv.quality_mismatches.map(function (x) { return x.category === "DIRS" ? "the " + x.year + " citywide total of all DV incident reports (" + nf(x.citywide) + ") does not match its borough sum (" + nf(x.borough_sum) + "), so " + x.year + " is left out of that series" : "the " + x.year + " citywide total of Family Justice Center civil visits (" + nf(x.citywide) + ") is " + nf(x.borough_sum - x.citywide) + " lower than its borough sum; the citywide figure is shown as published"; }).join("; ");
+        return [
+          "<p><strong>Code computes, the page draws.</strong> Every number here is produced by <code>scripts/build_dashboard.py</code> from tables already published in this repo. No raw data, no row-level records and no AI-generated figures are used.</p>",
+          "<p><strong>Small counts stay hidden.</strong> Counts under " + D.k_min + " are blank in the source tables, along with cells that would let someone work one out. This page never fills a blank, never treats it as zero, and draws hidden values as dashed outlines.</p>",
+          "<p><strong>Borough is the finest level.</strong> Shelter data is never shown below borough level. Neighborhood and ZIP views are left out on purpose.</p>",
+          "<p><strong>Years only.</strong> Time is reduced to the year, or to the quarter where the City reports by quarter. The fact sheet is published yearly.</p>",
+          "<p><strong>Data checks.</strong> The build script compares each citywide total with its borough sum: " + dq + ".</p>",
+          "<p><strong>Counts are not rates.</strong> Reports and calls depend on who reports and how agencies count. A change in a count does not, by itself, show a change in how much harm happens.</p>",
+          "<p><strong>Accessibility.</strong> Every chart has a table view, a text summary above it, and labels that do not rely on color alone. The page follows your light or dark setting.</p>"
+        ].join("");
+      },
+      footer: 'Part of the <a href="' + REPO + 'README.md">NYC Domestic Violence Crisis Infrastructure public data audit</a> by Denise Cabral. Not legal advice. To report anything that could identify a person or a confidential place, follow <a href="' + REPO + 'SECURITY.md">SECURITY.md</a>, privately.',
+      year: "Year", quarter: "Quarter", citywide: "Citywide", count: "Count"
+    },
+    es: {
+      eyebrow: "Auditoría de datos públicos de NYC · nivel de condado · conteos menores de 5 ocultos",
+      title: "La ayuda contra la violencia doméstica en Nueva York, en números públicos",
+      lede: "Lo que muestran los datos que publica la propia Ciudad sobre llamadas pidiendo ayuda, denuncias a la policía, visitas a los Centros de Justicia Familiar y personas que llegan a un albergue con su mascota. Solo tablas públicas, solo totales y ningún conteo tan pequeño que pueda señalar a una persona.",
+      safety: 'Si está en peligro ahora, llame al 911. Para apoyo confidencial, la <a href="https://espanol.thehotline.org/">Línea Nacional sobre la Violencia Doméstica</a> atiende en el 800-799-SAFE (7233). En la Ciudad de Nueva York, <a href="https://www.nyc.gov/nychope">NYC HOPE</a> reúne la ayuda local. Si no es seguro que lo vean buscando, use un dispositivo al que la otra persona no tenga acceso (<a href="https://www.techsafety.org/">consejos de uso seguro</a>).',
+      show_table: "Ver los números en una tabla",
+      src_endgbv: "Fuente: hoja informativa anual de la Oficina del Alcalde para Erradicar la Violencia Doméstica y de Género (ENDGBV), depurada en este repositorio. Totales de la ciudad tal como se publicaron.",
+      src_pets: 'Fuente: Informe de Mascotas en Albergues de la Ley Local 97 de 2021 (Departamento de Servicios para Personas sin Hogar de NYC), NYC Open Data <a href="https://data.cityofnewyork.us/d/5nux-zfmw">5nux-zfmw</a>. Las respuestas las dan las personas solicitantes. Vea el <a href="' + REPO + 'docs/findings/FINDING_04_data_integrity.md">Hallazgo 4</a> para comparar este archivo con los informes PDF de la Ciudad.',
+      src_311: 'Fuente: solicitudes de servicio al 311 de NYC, quejas de maltrato animal atendidas por la NYPD, 2020 a 2025, según la tabla por precinto de este repositorio. Se deja fuera 2026 porque el extracto termina el 16 de marzo de 2026. Vea el <a href="' + REPO + 'docs/findings/FINDING_07_dv_vs_animal_reports.md">Hallazgo 7</a> para compararlas con los informes de incidentes domésticos.',
+      kpi_ipv: "Denuncias policiales de violencia de pareja", kpi_hot: "Llamadas a la línea de ayuda de la Ciudad", kpi_fjc: "Visitas civiles a los Centros de Justicia Familiar", kpi_pet: "Solicitantes de albergue con mascota",
+      kpi_pet_note: function (y, n) { return "en " + y + " · " + n + " habrían entrado con su mascota si se lo permitieran"; },
+      in_year: function (y) { return "en " + y; },
+      hot_title: "Llamadas a la línea de ayuda de la Ciudad, 2002 a 2023",
+      hot_finding: function () { return "Las llamadas bajaron cerca de un <strong>" + pctAbs(H.hotline_change_first_2019_pct) + "</strong> de " + H.hotline_first.year + " a 2019 y luego subieron un <strong>" + pctAbs(H.hotline_change_2019_2020_pct) + "</strong> en 2020, el primer año de la pandemia. Falta 2014 en la hoja informativa, por eso la línea se corta ahí."; },
+      hot_series: "Llamadas a la línea",
+      dir_title: "Informes de incidentes domésticos de la NYPD",
+      dir_finding: function () { return "En 2020, las denuncias de violencia de pareja a la policía <strong>bajaron un " + pctAbs(H.ipv_change_2019_2020_pct) + "</strong> mientras que las llamadas a la línea de ayuda <strong>subieron un " + pctAbs(H.hotline_change_2019_2020_pct) + "</strong>. Los datos muestran la diferencia, no su causa. Desde 2016 la hoja informativa separa los informes de pareja y de familia; la serie anterior de toda la violencia doméstica es otro conteo y se muestra aparte."; },
+      s_all: "Toda la violencia doméstica (hasta 2015)", s_ipv: "Pareja", s_fam: "Familia (no pareja)",
+      split_note: "División del informe en 2016",
+      boro_title: "Denuncias de violencia de pareja por condado",
+      boro_finding: function () { return "Brooklyn y el Bronx presentan más informes todos los años. Son conteos, no tasas: los condados tienen poblaciones distintas, así que una barra más grande puede significar un condado más grande. Elija un año para comparar."; },
+      fjc_title: "Visitas civiles a los Centros de Justicia Familiar",
+      fjc_finding: function () { return "Las visitas bajaron un <strong>" + pctAbs(H.fjc_change_2019_2020_pct) + "</strong> en 2020, de " + nf(H.fjc_2019) + " a " + nf(H.fjc_2020) + ", y llegaron a su nivel más alto, " + nf(H.fjc_peak.value) + ", en " + H.fjc_peak.year + "."; },
+      fjc_series: "Visitas civiles",
+      pets_title: "Personas que llegaron a un albergue de la Ciudad con mascota, 2022",
+      pets_finding: function () { var p = H.pets_annual; return "De " + nf(p.applicants) + " solicitantes de albergue en 2022, <strong>" + nf(p.had_pet) + "</strong> tenían mascota. El <strong>" + H.pets_would_enter_share_pct + "%</strong> de ellas (" + p.would_enter_with_pet + ") dijo que habría entrado al albergue con su mascota si se lo permitieran, y " + p.forgo_shelter + " decidieron quedarse sin albergue."; },
+      p_had: "Tenían mascota", p_would: "Habrían entrado con la mascota si se lo permitieran", p_regain: "Pensaban recuperar la mascota al salir", p_forgo: "Decidieron quedarse sin albergue",
+      petsq_title: "Solicitantes de albergue con mascota, por trimestre",
+      petsq_finding: function () { return "La mayoría de los trimestres están ocultos. Cuando un conteo es menor de 5, o se podría deducir de otras celdas, queda en blanco; un trimestre oculto no es un cero."; },
+      hidden: "Oculto (menor de 5 o para proteger otra celda)", hidden_short: "oculto",
+      petsq_series: "Solicitantes con mascota",
+      aa_title: "Quejas al 311 por maltrato animal, por año",
+      aa_finding: function () { return "Las quejas subieron un <strong>" + pctAbs(H.aa_change_pct) + "</strong>, de " + nf(H.aa_first.value) + " en " + H.aa_first.year + " a " + nf(H.aa_last.value) + " en " + H.aa_last.year + ". Son quejas, no casos confirmados. Los totales suman los conteos visibles por precinto, así que son un mínimo: algunos conteos pequeños están ocultos."; },
+      aa_series: "Quejas (conteos visibles por precinto)",
+      priv_title: "Lo que cuesta la privacidad: parte de cada tabla publicada que está oculta",
+      priv_finding: function () { var z = D.privacy.filter(function (p) { return p.table === "animal_abuse_311_by_zip_year"; })[0]; return "Todo conteo menor de " + D.k_min + " se deja en blanco antes de publicar una tabla, igual que cualquier celda que permita deducirlo. A nivel de código postal hay <strong>" + nf(z.hidden) + " de " + nf(z.rows) + "</strong> celdas ocultas; por eso este tablero se queda a nivel de condado y no dibuja un mapa por código postal."; },
+      rows_word: "filas",
+      meth_title: "Cómo se hizo",
+      methods: function () {
+        var dq = D.endgbv.quality_mismatches.map(function (x) { return x.category === "DIRS" ? "el total de la ciudad de " + x.year + " para todos los informes de violencia doméstica (" + nf(x.citywide) + ") no coincide con la suma de los condados (" + nf(x.borough_sum) + "), así que " + x.year + " queda fuera de esa serie" : "el total de la ciudad de " + x.year + " de visitas civiles a los Centros de Justicia Familiar (" + nf(x.citywide) + ") es " + nf(x.borough_sum - x.citywide) + " menor que la suma de los condados; se muestra la cifra de la ciudad tal como se publicó"; }).join("; ");
+        return [
+          "<p><strong>El código calcula, la página dibuja.</strong> Cada número sale de <code>scripts/build_dashboard.py</code>, a partir de tablas ya publicadas en este repositorio. No se usan datos en bruto, registros individuales ni cifras generadas por IA.</p>",
+          "<p><strong>Los conteos pequeños siguen ocultos.</strong> Los conteos menores de " + D.k_min + " están en blanco en las tablas de origen, junto con las celdas que permitirían deducirlos. Esta página nunca llena un espacio en blanco, nunca lo trata como cero y dibuja los valores ocultos con un contorno de rayas.</p>",
+          "<p><strong>El condado es el nivel más detallado.</strong> Los datos de albergues nunca se muestran por debajo del condado. Se dejan fuera a propósito las vistas por vecindario y por código postal.</p>",
+          "<p><strong>Solo años.</strong> El tiempo se reduce al año, o al trimestre cuando la Ciudad informa por trimestre. La hoja informativa se publica cada año.</p>",
+          "<p><strong>Revisión de datos.</strong> El programa compara cada total de la ciudad con la suma de sus condados: " + dq + ".</p>",
+          "<p><strong>Conteos, no tasas.</strong> Las denuncias y las llamadas dependen de quién informa y de cómo cuentan las agencias. Un cambio en un conteo no muestra, por sí solo, un cambio en cuánto daño ocurre.</p>",
+          "<p><strong>Accesibilidad.</strong> Cada gráfico tiene una vista en tabla, un resumen en texto y etiquetas que no dependen solo del color. La página sigue su modo claro u oscuro.</p>"
+        ].join("");
+      },
+      footer: 'Parte de la <a href="' + REPO + 'README.md">auditoría de datos públicos sobre la infraestructura de crisis de violencia doméstica de NYC</a>, de Denise Cabral. No es asesoría legal. Para avisar de algo que pueda identificar a una persona o un lugar confidencial, siga <a href="' + REPO + 'SECURITY.md">SECURITY.md</a>, en privado.',
+      year: "Año", quarter: "Trimestre", citywide: "Toda la ciudad", count: "Conteo"
+    }
+  };
+  function t(k) { var v = T[lang][k]; return typeof v === "function" ? v.apply(null, Array.prototype.slice.call(arguments, 1)) : v; }
+
+  /* ---------- SVG helpers ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function txt(parent, x, y, s, cls, anchor) { var n = el("text", { x: x, y: y, "text-anchor": anchor || "start" }, parent); if (cls) n.setAttribute("class", cls); n.textContent = s; return n; }
+  function niceMax(v) { var p = Math.pow(10, Math.floor(Math.log10(v))); var m = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < m.length; i++) if (m[i] * p >= v) return m[i] * p; return 10 * p; }
+  function ticks(max, n) { var step = max / n, out = []; for (var i = 0; i <= n; i++) out.push(step * i); return out; }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function tipFor(host) { var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; host.appendChild(tip); return tip; }
+  function roundTopRect(x, y, w, h, r) { r = Math.min(r, h, w / 2); return "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z"; }
+  function roundRightRect(x, y, w, h, r) { r = Math.min(r, w, h / 2); return "M" + x + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h - r) + "Q" + (x + w) + "," + (y + h) + " " + (x + w - r) + "," + (y + h) + "H" + x + "Z"; }
+
+  /* Line chart: series = [{label, color, points:[{x, y}]}]; a missing year breaks the line. */
+  function lineChart(host, cfg) {
+    host.innerHTML = "";
+    var W = Math.max(300, host.clientWidth), Hh = cfg.height || 240;
+    var m = { t: 16, r: cfg.endLabels ? 52 : 18, b: 26, l: 44 };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": cfg.aria }, host);
+    var xs = cfg.xMin, xe = cfg.xMax, ymax = niceMax(cfg.yMax);
+    var X = function (v) { return m.l + (v - xs) / (xe - xs) * (W - m.l - m.r); };
+    var Y = function (v) { return Hh - m.b - v / ymax * (Hh - m.t - m.b); };
+    ticks(ymax, 4).forEach(function (v, i) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), "class": i ? "gridline" : "baseline" }, svg); txt(svg, m.l - 6, Y(v) + 4, compact(v), null, "end"); });
+    var span = xe - xs, every = W < 480 ? (span > 12 ? 5 : 2) : (span > 12 ? 3 : 1);
+    for (var yr = xs; yr <= xe; yr++) if ((yr - xs) % every === 0 || (yr === xe && (xe - xs) % every >= every / 2)) txt(svg, X(yr), Hh - 8, String(yr), null, "middle");
+    (cfg.notes || []).forEach(function (n) { el("line", { x1: X(n.x), x2: X(n.x), y1: m.t - 6, y2: Hh - m.b, "class": "note-rule" }, svg); txt(svg, X(n.x) - 4, m.t + 2, n.label, "lbl", "end"); });
+    cfg.series.forEach(function (s) {
+      var col = cssVar(s.color), d = "", prev = null;
+      s.points.forEach(function (p) { d += (prev !== null && p.x === prev + 1 ? "L" : "M") + X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1); prev = p.x; });
+      el("path", { d: d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      s.points.forEach(function (p, i) { var iso = !(s.points[i - 1] && s.points[i - 1].x === p.x - 1) && !(s.points[i + 1] && s.points[i + 1].x === p.x + 1); if (iso) el("circle", { cx: X(p.x), cy: Y(p.y), r: 3, fill: col }, svg); });
+      var last = s.points[s.points.length - 1];
+      el("circle", { cx: X(last.x), cy: Y(last.y), r: 4, fill: col, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
+      if (cfg.endLabels) txt(svg, X(last.x) + 8, Y(last.y) + 4, compact(last.y), "val");
+      else if (cfg.labelLast) txt(svg, X(last.x), Y(last.y) - 10, nf(last.y), "val", "end");
+    });
+    var cross = el("line", { y1: m.t, y2: Hh - m.b, "class": "cross", visibility: "hidden" }, svg);
+    var hit = el("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: Hh - m.b, fill: "transparent" }, svg);
+    var tip = tipFor(host);
+    function show(evt) {
+      var r = svg.getBoundingClientRect(), sx = (evt.clientX - r.left) * W / r.width;
+      var yr = Math.round(xs + (sx - m.l) / (W - m.l - m.r) * (xe - xs)); yr = Math.max(xs, Math.min(xe, yr));
+      var rows = cfg.series.map(function (s) { var p = s.points.filter(function (q) { return q.x === yr; })[0]; return p ? '<div class="row"><span><span class="key" style="background:' + cssVar(s.color) + '"></span> ' + esc(s.label) + '</span><span class="num">' + nf(p.y) + "</span></div>" : ""; }).join("");
+      if (!rows) rows = '<div class="row"><span>' + esc(t("no_data")) + "</span></div>";
+      cross.setAttribute("x1", X(yr)); cross.setAttribute("x2", X(yr)); cross.setAttribute("visibility", "visible");
+      tip.innerHTML = "<strong>" + yr + "</strong>" + rows; tip.hidden = false;
+      var px = X(yr) / W * r.width; tip.style.left = Math.min(Math.max(px, 90), r.width - 90) + "px"; tip.style.top = (m.t / Hh * r.height + 8) + "px";
+    }
+    hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
+    hit.addEventListener("pointerleave", function () { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  }
+
+  /* Horizontal bars: items = [{label, value, extra}] */
+  function hbars(host, cfg) {
+    host.innerHTML = "";
+    var W = Math.max(300, host.clientWidth), bh = 20, gap = 12;
+    var stacked = cfg.stackLabels && W < 520;
+    var labelW = stacked ? 0 : Math.min(W * 0.42, cfg.labelW || 120);
+    var rowH = stacked ? bh + gap + 18 : bh + gap + (cfg.labelW > 150 ? 8 : 0);
+    var Hh = cfg.items.length * rowH;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": cfg.aria }, host);
+    var x0 = stacked ? 0 : labelW + 10;
+    var xMax = cfg.max || Math.max.apply(null, cfg.items.map(function (i) { return i.value; }));
+    var Wb = W - x0 - 70;
+    var tip = tipFor(host), col = cssVar("--s1");
+    cfg.items.forEach(function (it, i) {
+      var y = i * rowH + (stacked ? 18 : 0);
+      if (stacked) txt(svg, 0, y - 6, it.label, "lbl");
+      else wrapLabel(svg, x0 - 10, y + bh / 2 + 4, it.label, labelW);
+      var w = Math.max(2, it.value / xMax * Wb);
+      var bar = el("path", { d: roundRightRect(x0, y, w, bh, 4), fill: col }, svg);
+      txt(svg, x0 + w + 6, y + bh / 2 + 4, nf(it.value) + (it.extra ? "  " + it.extra : ""), "val");
+      var hitR = el("rect", { x: 0, y: i * rowH, width: W, height: rowH, fill: "transparent" }, svg);
+      hitR.addEventListener("pointermove", function () { var r = svg.getBoundingClientRect(); tip.innerHTML = "<strong>" + esc(it.label) + '</strong><div class="row"><span class="num">' + nf(it.value) + (it.extra ? " · " + esc(it.extra) : "") + "</span></div>"; tip.hidden = false; tip.style.left = Math.min(Math.max((x0 + w / 2) / W * r.width, 90), r.width - 90) + "px"; tip.style.top = (y / Hh * r.height) + "px"; bar.setAttribute("opacity", "0.85"); });
+      hitR.addEventListener("pointerleave", function () { tip.hidden = true; bar.setAttribute("opacity", "1"); });
+    });
+    if (!stacked) el("line", { x1: x0, x2: x0, y1: 0, y2: Hh - gap, "class": "baseline" }, svg);
+  }
+  function wrapLabel(svg, x, y, s, maxW) {
+    var words = s.split(" "), lines = [""], perLine = Math.max(8, Math.floor(maxW / 6.4));
+    words.forEach(function (w) { var cand = (lines[lines.length - 1] + " " + w).trim(); if (cand.length > perLine && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = cand; });
+    var n = txt(svg, x, y - (lines.length - 1) * 7, "", "lbl", "end");
+    lines.forEach(function (l, i) { var ts = el("tspan", { x: x, dy: i ? 14 : 0 }, n); ts.textContent = l; });
+  }
+
+  /* Columns; hidden values are drawn as dashed outlines, never as zero: items = [{label, value|null}] */
+  function columns(host, cfg) {
+    host.innerHTML = "";
+    var W = Math.max(300, host.clientWidth), Hh = cfg.height || 220, m = { t: 20, r: 8, b: cfg.twoLineX ? 36 : 24, l: 40 };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": cfg.aria }, host);
+    var vals = cfg.items.map(function (i) { return i.value || 0; }), ymax = niceMax(Math.max.apply(null, vals));
+    var n = cfg.items.length, band = (W - m.l - m.r) / n, bw = Math.min(24, band * 0.62);
+    var Y = function (v) { return Hh - m.b - v / ymax * (Hh - m.t - m.b); };
+    ticks(ymax, 4).forEach(function (v, i) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), "class": i ? "gridline" : "baseline" }, svg); txt(svg, m.l - 6, Y(v) + 4, compact(v), null, "end"); });
+    var col = cssVar("--s1"), hid = cssVar("--hidden-ink"), tip = tipFor(host);
+    var hiddenH = Math.max(10, (Hh - m.t - m.b) * 0.12);
+    cfg.items.forEach(function (it, i) {
+      var cx = m.l + band * i + band / 2, x = cx - bw / 2;
+      if (it.value === null) {
+        el("rect", { x: x + 0.5, y: Hh - m.b - hiddenH, width: bw - 1, height: hiddenH - 0.5, rx: 3, fill: "none", stroke: hid, "stroke-dasharray": "3 2" }, svg);
+      } else {
+        var y = Y(it.value); el("path", { d: roundTopRect(x, y, bw, Hh - m.b - y, 4), fill: col }, svg);
+        if (cfg.labelValues) txt(svg, cx, y - 5, nf(it.value), "val", "middle");
+      }
+      if (!cfg.showEvery || i % cfg.showEvery === 0 || i === n - 1) it.label.split("\n").forEach(function (l, j) { txt(svg, cx, Hh - m.b + 14 + j * 12, l, null, "middle"); });
+      var hitR = el("rect", { x: m.l + band * i, y: 0, width: band, height: Hh - m.b, fill: "transparent" }, svg);
+      hitR.addEventListener("pointermove", function () { var r = svg.getBoundingClientRect(); tip.innerHTML = "<strong>" + esc(it.label.replace("\n", " ")) + '</strong><div class="row"><span class="num">' + (it.value === null ? esc(t("hidden_short")) : nf(it.value)) + "</span></div>"; tip.hidden = false; tip.style.left = Math.min(Math.max(cx / W * r.width, 60), r.width - 60) + "px"; tip.style.top = ((it.value === null ? Hh - m.b - hiddenH : Y(it.value)) / Hh * r.height) + "px"; });
+      hitR.addEventListener("pointerleave", function () { tip.hidden = true; });
+    });
+  }
+
+  function table(host, head, rows) {
+    host.innerHTML = "<table><thead><tr>" + head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr>" + r.map(function (c, i) { var hidden = c === null; var tag = i ? "td" : "th"; return "<" + tag + (i ? "" : ' scope="row"') + (hidden ? ' class="hid"' : "") + ">" + (hidden ? esc(t("hidden_short")) : esc(typeof c === "number" ? nf(c) : c)) + "</" + tag + ">"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+  }
+  function legend(host, items) { host.innerHTML = items.map(function (i) { return '<li><span class="key' + (i.hatch ? " hatch" : "") + '"' + (i.hatch ? "" : ' style="background:' + cssVar(i.color) + '"') + "></span>" + esc(i.label) + "</li>"; }).join(""); }
+
+  /* ---------- Sections ---------- */
+  var E = D.endgbv;
+  var boroYear = E.ipv_by_borough[E.ipv_by_borough.length - 1].year;
+  T.en.no_data = "not in the fact sheet"; T.es.no_data = "no aparece en la hoja informativa";
+
+  function kpis() {
+    var items = [
+      { label: t("kpi_ipv"), value: H.ipv_latest.value, note: t("in_year", H.ipv_latest.year) },
+      { label: t("kpi_hot"), value: H.hotline_latest.value, note: t("in_year", H.hotline_latest.year) },
+      { label: t("kpi_fjc"), value: H.fjc_latest.value, note: t("in_year", H.fjc_latest.year) },
+      { label: t("kpi_pet"), value: H.pets_annual.had_pet, note: t("kpi_pet_note", H.pets_annual.year, H.pets_annual.would_enter_with_pet) }
+    ];
+    document.getElementById("kpis").innerHTML = items.map(function (k) { return '<div class="kpi"><span class="label">' + esc(k.label) + '</span><span class="value">' + nf(k.value) + '</span><span class="note">' + esc(k.note) + "</span></div>"; }).join("");
+  }
+
+  function pts(arr) { return arr.map(function (p) { return { x: p.year, y: p.value }; }); }
+  function renderCharts() {
+    lineChart(document.getElementById("c_hotline"), { aria: t("hot_title"), xMin: 2002, xMax: 2023, yMax: 160000, labelLast: true, series: [{ label: t("hot_series"), color: "--s1", points: pts(E.hotline) }] });
+
+    var dirsSeries = [{ label: t("s_all"), color: "--s3", points: pts(E.dirs_all) }, { label: t("s_ipv"), color: "--s1", points: pts(E.dirs_ipv) }, { label: t("s_fam"), color: "--s2", points: pts(E.dirs_fam) }];
+    legend(document.getElementById("l_dirs"), dirsSeries);
+    lineChart(document.getElementById("c_dirs"), { aria: t("dir_title"), xMin: 2006, xMax: 2023, yMax: 290000, endLabels: true, notes: [{ x: 2016, label: t("split_note") }], series: dirsSeries });
+
+    var row = E.ipv_by_borough.filter(function (r) { return r.year === boroYear; })[0];
+    var items = BOROS.map(function (b) { return { label: b, value: row[b], extra: Math.round(row[b] / row.citywide * 100) + "%" }; }).sort(function (a, b) { return b.value - a.value; });
+    var bmax = Math.max.apply(null, E.ipv_by_borough.map(function (r) { return Math.max.apply(null, BOROS.map(function (b) { return r[b]; })); }));
+    hbars(document.getElementById("c_boro"), { aria: t("boro_title") + " " + boroYear, items: items, max: bmax, labelW: 100 });
+
+    lineChart(document.getElementById("c_fjc"), { aria: t("fjc_title"), xMin: 2017, xMax: 2023, yMax: 55000, labelLast: true, series: [{ label: t("fjc_series"), color: "--s1", points: pts(E.fjc_civil_visits) }] });
+
+    var pa = D.pets.annual;
+    hbars(document.getElementById("c_pets"), { aria: t("pets_title"), labelW: 200, stackLabels: true, items: [
+      { label: t("p_had"), value: pa.had_pet }, { label: t("p_would"), value: pa.would_enter_with_pet },
+      { label: t("p_regain"), value: pa.intend_regain }, { label: t("p_forgo"), value: pa.forgo_shelter }] });
+
+    legend(document.getElementById("l_petsq"), [{ label: t("petsq_series"), color: "--s1" }, { label: t("hidden"), hatch: true }]);
+    var q = D.pets.quarterly.map(function (r) { return { label: r.quarter.replace("Qtr ", "Q") + "\n" + r.year, value: r.had_pet }; });
+    var narrowQ = document.getElementById("c_petsq").clientWidth < 460;
+    columns(document.getElementById("c_petsq"), { aria: t("petsq_title"), items: q, labelValues: true, twoLineX: true, showEvery: narrowQ ? 2 : 0 });
+
+    columns(document.getElementById("c_aa"), { aria: t("aa_title"), height: 230, labelValues: true, items: D.animal_abuse_311.map(function (r) { return { label: String(r.year), value: r.citywide }; }) });
+  }
+
+  function byBoroughRows(arr) { return arr.map(function (r) { return [String(r.year)].concat(BOROS.map(function (b) { return r[b]; })).concat([r.citywide]); }); }
+  function renderTables() {
+    table(document.getElementById("t_hotline"), [t("year"), t("hot_series")], E.hotline.map(function (p) { return [String(p.year), p.value]; }));
+    var yrs = {}; [["all", E.dirs_all], ["ipv", E.dirs_ipv], ["fam", E.dirs_fam]].forEach(function (s) { s[1].forEach(function (p) { (yrs[p.year] = yrs[p.year] || {})[s[0]] = p.value; }); });
+    function cell(v) { return v === undefined ? "–" : v; }
+    table(document.getElementById("t_dirs"), [t("year"), t("s_all"), t("s_ipv"), t("s_fam")], Object.keys(yrs).sort().map(function (y) { return [y, cell(yrs[y].all), cell(yrs[y].ipv), cell(yrs[y].fam)]; }));
+    table(document.getElementById("t_boro"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(E.ipv_by_borough));
+    table(document.getElementById("t_fjc"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(E.fjc_civil_visits_by_borough));
+    var pa = D.pets.annual;
+    table(document.getElementById("t_pets"), ["2022", t("count")], [[t("p_had"), pa.had_pet], [t("p_would"), pa.would_enter_with_pet], [t("p_regain"), pa.intend_regain], [t("p_forgo"), pa.forgo_shelter]]);
+    table(document.getElementById("t_petsq"), [t("quarter"), t("petsq_series")], D.pets.quarterly.map(function (r) { return [r.year + " " + r.quarter.replace("Qtr ", "Q"), r.had_pet]; }));
+    table(document.getElementById("t_aa"), [t("year")].concat(BOROS).concat([t("citywide")]), byBoroughRows(D.animal_abuse_311));
+  }
+
+  function renderPrivacy() {
+    document.getElementById("privacy").innerHTML = D.privacy.slice().sort(function (a, b) { return b.hidden / b.rows - a.hidden / a.rows; }).map(function (p) {
+      var share = p.hidden / p.rows * 100, s = nf(share, { maximumFractionDigits: 0 }) + "%";
+      return '<div class="prow"><span class="name"><code>' + esc(p.table) + '</code></span><span class="meter" role="img" aria-label="' + s + '"><span style="width:' + share.toFixed(1) + '%"></span></span><span class="pct">' + s + " · " + nf(p.rows) + " " + esc(t("rows_word")) + "</span></div>";
+    }).join("");
+  }
+
+  function boroControls() {
+    var host = document.getElementById("boro_years");
+    host.setAttribute("aria-label", t("year"));
+    host.innerHTML = E.ipv_by_borough.map(function (r) { return '<button type="button" id="by-' + r.year + '" data-year="' + r.year + '" aria-pressed="' + (r.year === boroYear) + '">' + r.year + "</button>"; }).join("");
+  }
+  document.getElementById("boro_years").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-year]"); if (!b) return;
+    boroYear = Number(b.getAttribute("data-year")); boroControls(); renderCharts();
+    var again = document.getElementById("by-" + boroYear); if (again) again.focus();
+  });
+
+  function renderText() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (n) { n.innerHTML = t(n.getAttribute("data-i18n-html")); });
+    ["hot", "dir", "boro", "fjc", "pets", "petsq", "aa", "priv"].forEach(function (k) { document.getElementById(k + "_finding").innerHTML = t(k + "_finding"); });
+    document.getElementById("methods").innerHTML = t("methods");
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  }
+  function renderAll() { renderText(); kpis(); boroControls(); renderCharts(); renderTables(); renderPrivacy(); }
+
+  document.querySelector(".lang").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-lang]"); if (!b) return;
+    lang = b.getAttribute("data-lang"); try { localStorage.setItem("dvdash-lang", lang); } catch (err) {}
+    renderAll();
+  });
+  var rt, lastW = 0;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; renderCharts(); } }, 120); });
+  function recolor() { renderCharts(); renderTables(); }
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", recolor); }
+  new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  lastW = window.innerWidth;
+  renderAll();
+})();
+</script>
+</body>
+</html>
