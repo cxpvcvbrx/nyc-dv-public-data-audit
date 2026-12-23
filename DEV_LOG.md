@@ -1,5 +1,10 @@
 # Development Log & Milestone Tracking
 
+## [2026-12-23] - Pre-publication cleanup (branch `claude/prepublish-cleanup`)
+* **Owner decisions:** publish this repository as it is, without another fresh start. MIT for code, CC BY 4.0 for the writing. The "time saved" placeholder is removed (EN/ES).
+* **Small counts in history:** the 810 counts of 1 to 4 fixed on 2026-11-24 remain in earlier versions of `processed/equity_nyc_clean_base.csv`. They are indicators the City publishes (mostly contracts, Wi-Fi hotspots, kiosks and street projects; about 140 are about people or homes, mainly evictions and tenant outreach by ZIP code). None is about domestic violence. The owner accepted this on 2026-12-23, and the README says so (EN/ES).
+* Made by Claude (cloud coding session) at the owner's request.
+
 ## [2026-11-24] - Equity table: small counts that slipped past the unit check (branch `claude/equity-small-counts`)
 * **Problem:** the equity table's small-count rule only applied to rows whose unit exactly matched a short list ("individual", "household" and three more). It missed "Individual" with a capital letter, "contract", "business", "training", "crashes" and every row with a blank unit, so 810 counts of 1 to 4 stayed visible. Check 12 reused the same rule, so it passed too.
 * **Fix (`scripts/process_data.py`, `equity_count_rows`):** units are compared without case. A row is treated as a count unless its unit is a percent, dollar amount, time or "per ..." rate, or its indicator's name says rate, index, percent, median, average, ratio or score, or the same indicator and unit has a value with a fraction. A blank or unknown unit counts as a count, so when in doubt the cell is hidden. This also hides some small counts of things rather than people (for example Wi-Fi hotspots or kiosks); that is the cautious side. A run on today's file hides 819 cells: the 810 small counts and 9 more so they can't be worked out by subtraction.

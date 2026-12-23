@@ -83,11 +83,6 @@ A worked before-and-after showing each rule firing on a single record:
 | **Legal and policy research** — reading statutes and grant records, and saying what they do not establish | [`docs/findings/`](docs/findings/) |
 | **Bilingual technical writing (English and Spanish)** — plain-language text for families, technical text for reviewers | This README, finding summaries in Spanish |
 
-### Impact
-
-> **[PLACEHOLDER: the author adds these figures before publishing]**
-> Hours or weeks of manual work this pipeline replaces: **[number]**, measured as **[how it was measured]**.
-
 ## Findings
 
 Each finding is a standalone document with its own sources, its own stated limits, and an explicit
@@ -150,7 +145,7 @@ Survivor safety comes before analytical convenience. Every design decision follo
   - **C — Time:** no exact times; dates are reduced to the year.
   - **D — Funding:** contract amounts are published as totals by agency, vendor, category, and year — they are public accountability data.
   - **E — Shelter details:** nothing that could help locate a confidential shelter or narrow down which shelters accept pets. Shelter-related facilities are shown by borough only; contract titles are never published. (The current facilities file was made before the filter was widened; it will be regenerated, see audit R2-B5-01.)
-  - **F — Small counts:** any count below 5 is hidden ("suppressed"). A hidden cell means the true count is between 1 and 4. A few more cells are hidden on purpose ("secondary suppression") so the small ones cannot be worked out by subtraction. The approved files in `processed/` follow the same rule.
+  - **F — Small counts:** any count below 5 is hidden ("suppressed"). A hidden cell means the true count is between 1 and 4. A few more cells are hidden on purpose ("secondary suppression") so the small ones cannot be worked out by subtraction. The approved files in `processed/` follow the same rule. *Correction, December 2026:* earlier versions of one table (`processed/equity_nyc_clean_base.csv`, indicators from a City report) showed 810 counts from 1 to 4 because a check missed some labels. The current file hides them; the earlier versions are still in this repository's history. None of them is about domestic violence, and none names a person.
   - **G — Demographics:** age, sex, and race are published by borough only.
   - Full rules, reasons, and per-dataset decisions: [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md).
 - **Main risk:** every input is already public. The danger is *aggregation*: joining harmless public records until they point to one survivor. Risk types and what we do about each: [`docs/AGGREGATION_RISK.md`](docs/AGGREGATION_RISK.md).
@@ -247,6 +242,9 @@ The author reviews all AI output. Privacy decisions and sanitization rules are m
 - **PD code:** the NYPD's code for a type of offense.
 - **Raw data:** files exactly as downloaded. They stay on the local computer and are never published.
 
+## License
+Code is under the [MIT License](LICENSE). The writing is under [CC BY 4.0](LICENSE-DOCS.md): use it, and give credit. Public data keeps its publishers' terms.
+
 ## Author
 **Denise Cabral** — Secure Data Infrastructure & Cybersecurity.
 
@@ -328,6 +326,7 @@ La seguridad de las personas sobrevivientes está por encima de la comodidad ana
 - No se publican direcciones, coordenadas, la hora exacta de los reportes ni ninguna información que
   pueda ayudar a ubicar un albergue (refugio) confidencial. Las fechas se reducen al año. Los contratos se publican solo como totales (por dependencia, proveedor, categoría y año), sin títulos.
 - Las cifras menores de 5 se ocultan, y se ocultan algunas más a propósito para que no se puedan calcular por resta. Esto también se aplica a los archivos aprobados en `processed/`. Los datos de edad, sexo y raza se publican solo por condado. Los códigos postales que corresponden a un solo edificio se agrupan como "Otro".
+- *Corrección, diciembre de 2026:* versiones anteriores de una tabla (`processed/equity_nyc_clean_base.csv`, con indicadores de un informe de la Ciudad) mostraban 810 cifras de 1 a 4 porque una revisión no detectó algunas etiquetas. El archivo actual las oculta; las versiones anteriores siguen en el historial de este repositorio. Ninguna trata de violencia doméstica ni nombra a una persona.
 - Las reglas de protección de datos (reglas A–G) se aplican con código a los archivos de `processed/public/`,
   no con inteligencia artificial. Los archivos aprobados en `processed/` también se revisan con código.
 - Un archivo solo se publica después de una revisión de privacidad y si aparece por nombre en `.gitignore`.
@@ -380,10 +379,8 @@ los archivos publicados aquí.
   que las de Nueva York.
 - Traducción completa al español de los documentos de hallazgos.
 
-### Impacto
-
-> **[PENDIENTE: la autora agrega estas cifras antes de publicar]**
-> Horas o semanas de trabajo manual que reemplaza este proyecto: **[cifra]**, medidas así: **[cómo se midió]**.
+### Licencia
+El código usa la [licencia MIT](LICENSE). Los textos usan [CC BY 4.0](LICENSE-DOCS.md): puedes usarlos si das crédito. Los datos públicos conservan las condiciones de quien los publica.
 
 ### Autora
 **Denise Cabral** — Infraestructura Segura de Datos y Ciberseguridad.
