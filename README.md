@@ -25,7 +25,7 @@ New York City shares a lot of public information about help for domestic violenc
 
 We only count things. We never show who anyone is or where they live. We don't guess why things are the way they are; we show what the public records say.
 
-## What I built
+## What this project is
 
 A privacy-first civic data pipeline. Public NYC datasets go in at one end; aggregate tables designed
 to lower the risk of identifying anyone come out the other. The sanitizer enforces seven rules in code and
@@ -193,7 +193,7 @@ Survivor safety comes before analytical convenience. Every design decision follo
 1. **Collect (local only):** public datasets are downloaded into `raw/`. `fetch_raw_opendata.py` does this for the NYC Open Data sources and `fetch_web_sources.py` for the web sources W24–W26 in `docs/SOURCES.md`. Some raw files used by the sanitizer were downloaded by hand; their sources are being added to `docs/SOURCES.md`.
 2. **Sanitize:** `process_data.py` applies rules A–G, groups data into non-identifying areas, and hides counts under 5. Before writing any file it stops if it finds a forbidden column (such as an address, coordinate, record number, or contact field), a date with a time of day, demographics below borough level, or a visible count under 5. This is done in code, not by an AI model, so it can be repeated and checked.
 3. **Review:** a person reads the outputs before they are committed, including a bilingual (English/Spanish) review of text fields.
-4. **Analyze:** Tableau dashboards (planned; not in this repository) and a local, offline AI model (Ollama). Raw data is never sent to cloud AI services; cloud AI (Claude) works only with the files in this repository, never the raw data.
+4. **Analyze:** Tableau dashboards (planned; not in this repository) and a local, offline AI model (Ollama). Raw data is never sent to cloud AI services; cloud AI (Claude) works only with the files in this repository.
 
 **Run it** (Python 3.10 or newer, with `pandas` 2.0 or newer and `requests`; last tested with `pip install "pandas==3.0.6" "requests==2.33.1"`):
 ```
@@ -210,7 +210,7 @@ python -m unittest discover -s tests               # offline tests
 ## AI Assistance & Transparency
 This project was built with AI help. In full:
 - Earlier versions of the scripts and this README were drafted with Google Gemini, including helper `.py` files used to update documentation.
-- Claude (Anthropic) helped with source research, privacy reviews and audits of the repository, the findings documents, and this README. It also wrote and changed code, tests and the dashboard. These sessions can read the files published here.
+- Claude (Anthropic) helped with source research, privacy reviews and audits of the repository, the findings documents, and this README. It also wrote and changed much of the code, the tests and the dashboard, so most commits here carry its name. These sessions can read the files published here.
 - A local model through Ollama runs offline. It summarizes documentation and explains the public tables through `scripts/query_engine.py`. Python computes every number first; the model only explains them, and its output is a draft. The default local model is Meta's `llama3.2`, run through Ollama; any other local model can be chosen with `OLLAMA_MODEL`, and cloud models are blocked.
 
 The author reviews all AI output. Privacy decisions and sanitization rules are made and checked by the author, not handed to a model.
@@ -354,12 +354,13 @@ La seguridad de las personas sobrevivientes está por encima de la comodidad ana
 
 ### Uso de inteligencia artificial
 
+La autora definió las preguntas, las reglas de privacidad y qué se publica, y procesó los datos originales en su computadora.
 El proyecto se hizo con ayuda de herramientas de inteligencia artificial (Google Gemini, Claude de
 Anthropic y un modelo local con Ollama). Python calcula todas las cifras; el modelo solo las explica,
-y una persona revisa todo el resultado antes de usarlo. **Los errores se documentan, no se corrigen
+y la autora revisa todo el resultado antes de usarlo. **Los errores se documentan, no se corrigen
 en silencio:** cuando un análisis produjo una cifra equivocada, el error y su causa quedan
 registrados en el hallazgo correspondiente. El modelo local predeterminado es `llama3.2` (de Meta), que se ejecuta con
-Ollama; los modelos en la nube están bloqueados. Claude también escribió y cambió código, pruebas y el panel de datos. Sus sesiones pueden leer
+Ollama; los modelos en la nube están bloqueados. Claude también escribió y cambió gran parte del código, las pruebas y el panel de datos; por eso la mayoría de los cambios registrados aquí llevan su nombre. Sus sesiones pueden leer
 los archivos publicados aquí.
 
 **Registro de fuentes:** antes de usar un sitio web nuevo se leen sus términos de uso y su `robots.txt`, y el resultado y la fecha de cada visita se anotan en [`docs/SOURCE_REGISTER.md`](docs/SOURCE_REGISTER.md) (en inglés).
