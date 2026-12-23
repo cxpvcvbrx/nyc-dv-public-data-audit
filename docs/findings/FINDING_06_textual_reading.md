@@ -58,8 +58,8 @@ Every action performed by the department is administrative:
 no.** The word "barrier" does not appear. Neither does "denied," "refused," "turned away," or
 "capacity."
 
-A household in this dataset does not get excluded. It **forgoes**. The grammar locates the decision
-entirely with the person holding the leash.
+A household in this dataset does not get excluded. It **forgoes**. The wording places the decision
+with the household.
 
 ### 2.2 The placement schema has no option for keeping the animal
 
@@ -141,8 +141,8 @@ laws may apply; this is a reading of the section, not legal advice.)
 
 Observable effect: the latest quarter in the published extract covers **October–December 2025**. On the
 timing shown by the first report, the report for **January–March 2026** would be expected by about
-mid-July 2026; as of 2026-09-30 it was not located. The **April–June 2026** report would not yet be
-expected. (The quarter labels are fiscal, not calendar; Finding 4 §6.1 establishes this from the City's
+mid-July 2026; as of 2026-09-30 it was not located. The **April–June 2026** report would have been expected by about mid-October 2026. Last checked 2026-09-30; both
+may have been posted since. (The quarter labels are fiscal, not calendar; Finding 4 §6.1 establishes this from the City's
 own PDFs.)
 
 ### 3.4 There is no obligation to respond
@@ -189,8 +189,8 @@ Every one of those figures is the City's own, produced by an instrument the Coun
 > shelter system with an animal, where the animal is sent, and whether the household would have
 > stayed together if allowed. It does not require the City to record whether staying together was
 > possible, why it was not, what became of the animal, what became of the household, or whether
-> anyone was turned away. It creates no obligation to act on any of it, and no consequence for not
-> reporting.
+> anyone was turned away. It creates no obligation to act on any of it, and this section names no
+> consequence for not reporting.
 >
 > The instrument measures the consequences of the barrier while containing no field capable of
 > recording the barrier itself — and it begins counting only after a person has already applied,
@@ -201,8 +201,8 @@ Every one of those figures is the City's own, produced by an instrument the Coun
 ## 6. Why this matters for the amendment
 
 The policy ask in Finding 1 was to extend § 21-327's scope to HRA domestic violence shelters. This
-reading says scope alone is insufficient. Extending a blind instrument produces a second blind
-dataset.
+reading says scope alone is insufficient. Extending it unchanged would leave the same
+questions unanswered for a second system.
 
 Four additions, each a single clause, each using machinery that already exists:
 

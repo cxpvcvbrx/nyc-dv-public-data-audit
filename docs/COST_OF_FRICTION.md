@@ -104,10 +104,7 @@ the same sentence), and **what is not known**. Evidence tiers follow the
   they fear the animal will be harmed. Friction in finding pet-inclusive options lengthens that delay.
 - **Evidence.** Faver and Strand report that over a fourth of 41 pet-owning women who had been abused said concern
   for their pets affected their decision to leave or stay†
-  ([J Interpers Violence, 2003](https://doi.org/10.1177/0886260503258028)). A 2021 survey by Urban Resource
-  Institute and the National Domestic Violence Hotline of nearly 2,500 people who contacted the Hotline reports
-  that 50% would not consider shelter without their pet† (a self-selected advocacy survey, not peer-reviewed;
-  [PALS report summary](https://urinyc.org/wp-content/uploads/2021/05/PALS-Report-Exec-Summary.pdf)). In this
+  ([J Interpers Violence, 2003](https://doi.org/10.1177/0886260503258028)). In this
   repository, [Finding 4](findings/FINDING_04_data_integrity.md) records that the City's own homeless-shelter pet
   data understates households who chose to forgo shelter.
 - **Not known.** How many NYC DV survivors delay leaving because of a pet. Local Law 97 of 2021 does not reach HRA

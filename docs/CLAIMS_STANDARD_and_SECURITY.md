@@ -148,8 +148,8 @@ rebuild ([`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md)).
 
 ## B.4 Open weaknesses
 
-**Secondary suppression is new.** It is implemented in code (B2-08, owner decision), but the published tables
-predate it until the owner rebuilds them locally. Until then, some hidden cells may be partly inferable.
+**Secondary suppression is new.** It is implemented in code (B2-08, owner decision), and the public tables
+were rebuilt with it on 2026-11-28. It lowers the risk that a hidden cell can be worked out; it does not remove it.
 
 **k=5 is below the norm for sensitive populations.** HHS/CMS uses 11 for beneficiary data. Defensible
 here because the inputs are complaint and arrest counts rather than survivor records — but that
@@ -174,9 +174,8 @@ decision). Recording its digest and where it was obtained is still open for the 
 deletion step. NIST treats this as part of de-identification governance and it's the most common
 omission in otherwise-solid projects.
 
-**The repository was public, and history is not yet cleaned.** It was readable anonymously as of
-2026-09-29, before going private. Two removed files and one earlier document detail remain in git history
-(R2-B1-01; cleanup pending). History rewriting does not retract what was fetched or cached while public. Treat anything
+**An earlier version of this repository was public.** It was readable anonymously as of
+2026-09-29, before going private. This repository was started fresh on 2026-11-24 without its history. Removing history does not retract what was fetched or cached while public. Treat anything
 published before that date as permanently disclosed, and make re-publication decisions on that
 basis rather than on the assumption that the rewrite undid it.
 

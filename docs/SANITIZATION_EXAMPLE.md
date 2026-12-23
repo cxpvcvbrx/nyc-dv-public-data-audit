@@ -30,16 +30,16 @@ incident_address          : [house number] [street name], Apt [unit]
 latitude                  : 40.xxxxx
 longitude                 : -73.xxxxx
 bbl                       : [10-digit borough-block-lot number]
-zip_code                  : 11225
-community_district        : 309
-police_precinct           : 71
+zip_code                  : [ZIP]
+community_district        : [district]
+police_precinct           : [precinct]
 borough                   : Brooklyn
-intake_datetime           : 2024-03-11 23:47:00
-referral_datetime         : 2024-03-12 02:15:00
-client_age                : 29
-client_sex                : F
-client_race               : Hispanic/Latina
-household_children        : 2
+intake_datetime           : [exact date and time], 2024
+referral_datetime         : [exact date and time], 2024
+client_age                : [age]
+client_sex                : [sex]
+client_race               : [race]
+household_children        : [number]
 has_pet                   : Y
 pet_type                  : dog
 referred_facility_name    : [a named DV shelter site]
@@ -70,7 +70,7 @@ administrative data. **That is exactly the problem** — see §4.
 | **C** Time | `intake_datetime` | **→ `2024`** | Reduced to year. A timestamp plus a small geography is close to unique. |
 | **C** | `referral_datetime` | **→ `2024`** | Two timestamps hours apart also describe a *sequence*, which narrows further. |
 | **D** Funding | `contract_amount`, `award_date`, `agency` | **kept, unchanged** | Public accountability data. The exception to rule C, stated as an exception. |
-| **D** | `vendor_name` | **→ `VOLUNTEERS OF AMERICA`** | Kept, but the embedded street address is stripped. See §3.1. |
+| **D** | `vendor_name` | **→ `[VENDOR NAME]`** | Kept, but the embedded street address is stripped. See §3.1. |
 | **E** Shelter protection | `referred_facility_name` | **dropped** | Naming a site, plus anything else, helps locate a confidential shelter. |
 | **E** | `referred_facility_address` | **dropped** | — |
 | **F** Small counts | any output cell < 5 | **suppressed** | Cell blanked, `suppressed = True`. |
@@ -100,7 +100,7 @@ And on the funding side, published in full under rule D:
 ```
 year                  : 2024
 agency                : DSS/HRA
-vendor_name           : VOLUNTEERS OF AMERICA
+vendor_name           : [VENDOR NAME]
 contract_amount       : 2410000
 award_date            : 2024-02-08
 ```
@@ -112,8 +112,8 @@ question still answers, and no further.
 
 ### 3.1 The vendor-name case, which is not hypothetical
 
-A vendor name of the form `[VENDOR NAME], [HOUSE NUMBER] [STREET NAME]` **occurs in the City's contract data**,
-found during the audit (Finding 3 §6.2). The real value is not reproduced here: an address in a DV provider's vendor name could be a program site. The
+A vendor name of the form `[VENDOR NAME], [HOUSE NUMBER] [STREET NAME]` **can occur in public contract data**,
+so the sanitizer checks for it. The
 example demonstrates something the rule design had to
 account for:
 
@@ -130,14 +130,8 @@ column is called.
 Read the input record again. Nearly every field is individually innocuous, and several are published
 routinely by agencies across the country.
 
-Now consider someone who is not looking for *a* survivor, but for **one specific person, and who
-already knows most of the answer**: roughly when the person left, the neighborhood, that there is a
-dog, that there are two children. (Who this is, and how serious the risk is, is explained in
-[`AGGREGATION_RISK.md`](AGGREGATION_RISK.md).)
-
-For that searcher, the published data does not need to *identify* anyone. It only needs to **confirm**
-what they already believe. A single row reading *"2024 · Brooklyn · dog · declined"* is not anonymous to
-someone holding that much context — it is a confirmation.
+Someone who already knows a person may need only one more clue. That is why small counts are hidden and
+places are kept broad. The types of risk are described in [`AGGREGATION_RISK.md`](AGGREGATION_RISK.md).
 
 **This is why the rules are not a checklist of scary-looking fields.** Rule F exists because a count
 of 1 in a small geography is a person. Rule G exists because age-sex-race plus a precinct is close to
@@ -195,10 +189,8 @@ rendición de cuentas.
 `suppressed = True`. Esto significa que el valor real está entre 1 y 4.
 
 **Por qué las reglas se escriben contra la *combinación* de datos:** casi todos los campos del
-registro de entrada son inofensivos por separado. El riesgo aparece al unirlos. Una persona agresora
-que busca a alguien en particular ya sabe casi todo: la temporada, el vecindario, que tiene un perro,
-que tiene dos hijas o hijos. Para esa persona, los datos publicados no necesitan *identificar* a
-nadie — solo necesitan **confirmar** lo que ya cree. Por eso las reglas no son una lista de campos
+registro de entrada son inofensivos por separado. El riesgo aparece al unirlos. A quien ya
+conoce a una persona puede bastarle una sola pista más. Por eso las reglas no son una lista de campos
 peligrosos, sino una defensa contra la agregación.
 
 **El costo, dicho con claridad:** ocultar las cifras menores de 5 protege a esa persona y, en un

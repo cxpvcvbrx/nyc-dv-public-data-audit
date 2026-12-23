@@ -71,7 +71,9 @@ Actor*. CWE-200 is *Exposure of Sensitive Information to an Unauthorized Actor* 
 counts). CWE-494 is *Download of Code Without Integrity Check* and CWE-400 *Uncontrolled Resource Consumption* (name not
 re-checked). Where no CWE fits (documentation, accuracy or
 claims problems), the table says so rather than forcing one. CAPEC-118 is *Collect and Analyze Information*.
-Status is as of 2026-09-30. "Public files not yet regenerated" means the fix is in the code but the
+**Update, 2026-12-23:** the public tables were rebuilt on 2026-11-28 with the fixes in place, and this repository was
+started fresh on 2026-11-24 without earlier history, so rows about old files or history describe the earlier repository.
+The wording of each row is from 2026-09-30 and has not been re-checked one by one. "Public files not yet regenerated" means the fix is in the code but the
 published tables still come from the older run; the owner regenerates them locally with `python scripts/process_data.py`.
 Rows D1-xx and D2-xx are from the delta audit in PR #8, which is not merged yet.
 

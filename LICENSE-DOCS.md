@@ -6,7 +6,7 @@ Suggested credit: "NYC Domestic Violence Crisis Infrastructure: Public Data Audi
 
 ## What this license does not cover
 - **Code** (`scripts/`, `tests/`, `.github/`) is under the [MIT License](LICENSE).
-- **City, state and federal data, and quotes from laws and reports,** belong to their publishers and keep their publishers' terms. See [`docs/SOURCES.md`](docs/SOURCES.md) and [`docs/SOURCE_REGISTER.md`](docs/SOURCE_REGISTER.md).
+- **Government data, laws and quoted reports.** The author claims no rights in them; their publishers' terms, if any, apply. The tables in `processed/` are modified from public data (for example, small counts are hidden). See [`docs/SOURCES.md`](docs/SOURCES.md) and [`docs/SOURCE_REGISTER.md`](docs/SOURCE_REGISTER.md).
 
 ## A request, not a legal condition
 Please don't use this work to find, contact or identify a survivor or a confidential shelter. If you see something here that could do that, tell us privately as described in [`SECURITY.md`](SECURITY.md).

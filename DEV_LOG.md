@@ -3,6 +3,7 @@
 ## [2026-12-23] - Pre-publication cleanup (branch `claude/prepublish-cleanup`)
 * **Owner decisions:** publish this repository as it is, without another fresh start. MIT for code, CC BY 4.0 for the writing. The "time saved" placeholder is removed (EN/ES).
 * **Small counts in history:** the 810 counts of 1 to 4 fixed on 2026-11-24 remain in earlier versions of `processed/equity_nyc_clean_base.csv`. They are indicators the City publishes (mostly contracts, Wi-Fi hotspots, kiosks and street projects; about 140 are about people or homes, mainly evictions and tenant outreach by ZIP code). None is about domestic violence. The owner accepted this on 2026-12-23, and the README says so (EN/ES).
+* **Review:** three AI reviewers read the repository from nine outside viewpoints (safety, government and legal, funding and employers). Their confirmed points are fixed here: overstated wording, the README role statement, Finding 3's count, Finding 4's scope, a provider name in the worked example, and stale notes. This does not replace a review by a DV advocate or privacy professional (Gate 7).
 * Made by Claude (cloud coding session) at the owner's request.
 
 ## [2026-11-24] - Equity table: small counts that slipped past the unit check (branch `claude/equity-small-counts`)
@@ -94,8 +95,8 @@
 
 
 ## [2026-08-24] - Local AI Pipeline & Architecture Refinement
-* **Model Stack Transition:** Migrated away from standard filtered models to fully unhindered, abliterated weights (`richardyoung/qwen2.5-14b-instruct-abliterated`) via Ollama and Odysseus to ensure seamless parsing of complex text, legal records, and homelab scripts without false safety refusals.
-* **Documentation Clean-Up:** Streamlined the root repository structure by finalizing a professional `README.md` that explicitly frames the NYC municipal data analysis problem, local containerized architecture, and execution workflow, entirely omitting redundant appendix files.
+* **Model Stack Transition:** Switched the local model, run through Ollama and Odysseus, to `richardyoung/qwen2.5-14b-instruct-abliterated` (a version with refusals removed), because the standard model declined some legal and technical text. The default is now the standard `llama3.2`.
+* **Documentation Clean-Up:** Streamlined the root repository structure by finalizing a professional `README.md` that explicitly frames the NYC municipal data analysis problem, local containerized architecture, and execution workflow.
 * **Data Governance & Privacy:** Re-verified local data segregation protocols to ensure raw municipal datasets, support services records, and localized crime metrics remain isolated and excluded from version control.
 
 ## [Previous Milestones]

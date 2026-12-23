@@ -1,4 +1,4 @@
-# Finding 2 — Congress created a funding line for exactly this. Cities can apply. New York City's own record cannot show that it ever did.
+# Finding 2 — Congress created a grant program for this. Cities can apply. We have not confirmed whether New York City has.
 
 > This work is offered in memory and in respect of people harmed by domestic violence. See the [acknowledgment and disclaimer](../../README.md).
 
@@ -145,9 +145,8 @@ project went to **Our Family Services, $400,000, FY2023** (`15POVC-23-GG-01217-N
 *"scattered-site transitional housing interventions, and shelter services to victims of domestic
 violence and their companion animals."*
 
-A national program of roughly ten awards a year is small. That cuts both ways, and both directions
-belong in any ask built on this: the program is **modest** relative to need, and it is also
-**uncrowded** — a well-prepared applicant competes against a small field.
+A national program of roughly ten awards a year is small. The program is **modest**
+relative to need, and the number of applicants is not known.
 
 ---
 
@@ -208,9 +207,9 @@ A reader could reasonably respond to all three: *there is no money for this, so 
 category.*
 
 **This finding closes that response.** The money has a name, a statutory citation, an annual
-solicitation, an eligibility list that includes cities, and a New York City recipient. The gap
-documented in this project is therefore not a funding gap. It is a **measurement and category gap
-sitting on top of an existing, live funding stream**.
+solicitation, an eligibility list that includes cities, and a New York City recipient. So the lack of a
+federal program does not explain the gap this project documents. Whether the funding is **enough** is a separate
+question this project did not study, and the program's status after fiscal year 2025 was not checked.
 
 ---
 

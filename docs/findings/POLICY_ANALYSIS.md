@@ -1,4 +1,4 @@
-# Findings, rewritten — and what the law actually cements
+# Policy analysis (working draft, not a finding)
 **Date:** 2026-09-29
 **Purpose:** three corrected Key Findings, plus the statutory floor a policymaker can stand on,
 separated from what the data merely suggests.
@@ -8,10 +8,9 @@ separated from what the data merely suggests.
 > [`FINDING_04_data_integrity.md`](FINDING_04_data_integrity.md). Mismatch-log items (`X05` etc.)
 > refer to the author's private log, which is not published. Nothing here is legal advice.
 
-> ⚠️ **Verify before publishing.** The statutory language below was read through a page-summarizer,
-> not quoted from the PDF directly. Open [Local Law 97 of 2021](https://www.nyc.gov/assets/hra/downloads/pdf/news/Local-Law-97-of-2021.pdf)
-> and confirm the definition of "shelter" and the required data points verbatim before any of this
-> is cited. The whole argument rests on that one definition, so it has to be exact.
+> **Unfinished.** Parts of this draft rest on a summary of the law. For the checked reading of the enacted text,
+> use [`FINDING_01_statutory_scope.md`](FINDING_01_statutory_scope.md). Before citing this draft, open [Local Law 97 of 2021](https://www.nyc.gov/assets/hra/downloads/pdf/news/Local-Law-97-of-2021.pdf)
+> and confirm the definition of "shelter" and the required data points verbatim.
 
 ---
 
@@ -84,7 +83,7 @@ record structure, and it is the purest expression of letting the data speak.
 These are obligations in law, as the author reads the texts cited below. Whether and how they were
 met is a separate question. This is not legal advice.
 
-## 2.1 The gap is statutory, not accidental — this is your strongest card
+## 2.1 The gap comes from the wording of the law
 
 Local Law 97 of 2021 requires the **Department of Homeless Services** to report quarterly on pets
 whose owners enter shelter. Its definition of "shelter" is housing provided by *"the department or
@@ -104,7 +103,7 @@ Reframe the finding accordingly:
 That is a **legislative gap with a named remedy**: amend the law's scope, or pass a parallel
 reporting requirement for HRA. It is the single most actionable thing in this project.
 
-## 2.2 The city already conceded the barrier is real
+## 2.2 The law's wording assumes pets can affect shelter entry
 
 Local Law 97 requires DHS to report, for each household, **whether they "would have entered shelter
 with their pet if permitted"** — and how many days they declined shelter over it.
@@ -172,7 +171,7 @@ These are not findings. They are threads, and they must be written as questions.
 |---|---|---|
 | Pet programs may be funded inside untitled line items | 0 of 315 titles; URI and VOA-GNY demonstrably run pet programs | "The contract record cannot show this either way." Not "the city hides it." |
 | The 17-vs-2 gap | City report vs. two independent directories | "Unreconciled, and not reconcilable from public sources." Not "the city overstates." |
-| Stale directory listings | Mayor's Alliance listed as reverified 2025 for a program its own site dates 2006–2015 | "Public directories carry entries that appear discontinued." Name the safety consequence, not a motive. |
+| Stale directory listings | One listing reverified in 2025 for a program that appears to have ended earlier | "Public directories carry entries that appear discontinued." Name the safety consequence, not a motive. |
 | Animal cruelty ↔ DV co-occurrence | Borough-level 311 and arrest counts | Almost nothing yet. n=5 boroughs supports no correlation claim. Precinct level might, with a stated method. |
 | PD codes 344 / 816 / 940 / 946 | Carried from a working list, unverified | Verify or publish the count with the uncertainty stated. |
 
@@ -189,7 +188,7 @@ what gets things passed:
 
 > **Extend Local Law 97 of 2021's quarterly pet reporting to HRA domestic violence shelters.**
 
-Why it is hard to refuse:
+What already exists:
 - The reporting instrument already exists and has run quarterly since January 2023
 - The fields are already defined, including "would have entered with their pet if permitted"
 - DHS already does it, so the operational burden is demonstrated, not speculative
@@ -222,7 +221,7 @@ need to.
 
 ---
 
-# Verification before any of this ships
+# Open checks for this draft
 
 1. **Confirm the Local Law 97 definition of "shelter" verbatim from the PDF.** Everything in 2.1
    depends on it.

@@ -18,7 +18,7 @@ agency declining to collect data. The domestic violence system falls outside the
 own definition of "shelter."
 
 > **New York City measures the pet barrier in its homeless shelter system — by law, every three
-> months, since January 2023. It does not measure it in its domestic violence shelter system,
+> months. Reports were due from January 2023; the first submission combined the first three. It does not measure it in its domestic violence shelter system,
 > because Local Law 97 of 2021 reaches only the Department of Homeless Services and its contracted
 > providers.**
 
@@ -64,8 +64,8 @@ section's reach, so the absence of DV shelter reporting is not a compliance ques
 §7.1; separate questions about DHS's own reports are in Finding 4). Closing the gap by law would
 require Council action; an agency could still choose to report voluntarily.
 
-**3.2 The reporting instrument already exists and functions.** § 21-327(c) has produced quarterly
-reports since January 2023, transmitted to the Speaker and the Mayor. Extending its scope requires
+**3.2 The reporting instrument already exists and functions.** § 21-327(c) has required quarterly
+reports since January 2023 (the first submission combined the first three), transmitted to the Speaker and the Mayor. Extending its scope requires
 no new instrument, no new questionnaire design, and no pilot — § 21-327(d) required DHS to build the
 questionnaire within 120 days of enactment, and it exists.
 
@@ -134,7 +134,7 @@ Why this is a low-cost ask:
   disaggregated only by borough. For DV shelters, an extension should also require suppression of
   counts under 5 and should not report the borough of intake (Finding 4 §6.2 shows the borough
   field reflects the intake site).
-- Compliance burden is demonstrated rather than speculative — DHS has met it since January 2023.
+- Compliance burden is demonstrated rather than speculative — DHS publishes these reports now.
 
 **Secondary, if amendment is out of reach:** Add a pet-accommodation indicator to HRA's performance
 measures in the Mayor's Management Report under NYC Charter § 12, which already requires program
@@ -214,7 +214,7 @@ names expanding transitional shelter beds for DV survivors with pets, enhancing 
 providers on the DV–animal abuse connection. Corrects the current README claim that pet funding is
 private.
 
-**Finding 3 — The contract record cannot show pet spending.** 313 awards, $4.58B, zero titles
+**Finding 3 — The contract record cannot show pet spending.** 315 awards, $4,598,661,694, zero titles
 mentioning pets or animals.
 
 **Finding 4 — § 21-327 requires identifying foster organizations and animal shelters; the

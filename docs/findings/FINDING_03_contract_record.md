@@ -1,4 +1,7 @@
-# Finding 3 — The City itemizes animal work 81 times. Never in a social services contract.
+# Finding 3 — Some City contract titles name animal work. We found none in social services award titles.
+
+> **Count under review.** The published count is 81 awards; the best re-check gives 83 (see §5). The re-check has not
+> yet confirmed which agencies hold the two extra awards. Please say "about 80" until it does.
 
 > This work is offered in memory and in respect of people harmed by domestic violence. See the [acknowledgment and disclaimer](../../README.md).
 
@@ -22,7 +25,7 @@
 > **The Department of Social Services / Human Resources Administration — the agency that runs New
 > York City's domestic violence shelter system — does it zero times.**
 
-The City knows how to write "animal" into a contract title. It has done so 81 times. No award title
+The City knows how to write "animal" into a contract title. It has done so about 80 times. No award title
 in this dataset (2003–2026) does so in a social services contract, or in an award to any of these three
 domestic violence providers.
 
@@ -66,7 +69,7 @@ Veterinary Clinic*, *Brooklyn Animal Care Center Rebid*, *ANIMAL CONTROL SERVICE
 daily care, medical services and retirement*.
 
 The City writes contracts for bed-bug detection dogs, dog run reconstruction, and adult pet food.
-Ten agencies itemize animal work. The one that shelters survivors does not.
+Ten agencies itemize animal work. No DSS/HRA award title in the published count does.
 
 ---
 
