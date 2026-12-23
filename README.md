@@ -217,6 +217,18 @@ The author reviews all AI output. Privacy decisions and sanitization rules are m
 
 **Errors are logged, not quietly fixed.** Where an analysis in this repository produced a wrong number, the error and its cause are recorded in the finding that carried it — see Finding 3 §5 and Finding 6 §4. A repository that never records a mistake is not a repository that never made one.
 
+### How I build with AI
+
+I use AI as a fast pair of hands, not as the decision-maker. My workflow:
+
+1. **I set the rules.** The privacy rules, the questions and what may be published are my decisions, written down in [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md). An early version of this project let too much detail through. I took it private and rebuilt it around those written rules.
+2. **Code enforces the rules, not the model.** The sanitizer refuses to write a file that breaks a rule, and 13 CI checks run on every pull request (12 can block it; the reading-level check only advises). AI-written code goes through the same checks as mine.
+3. **Numbers come from Python, never from a model.** Models explain figures; they don't produce them. Cloud models are blocked at the analysis layer.
+4. **I decide what is published.** Every published file is reviewed by hand and allowlisted by name.
+5. **Mistakes are logged in the open.** When an analysis produced a wrong number, the cause was recorded in place (Finding 3 §5, Finding 6 §4).
+
+**What this shows:** AI let one person build a pipeline, an audit, a threat model and bilingual documentation. The guardrails are there because fast work can still be wrong, and the people behind this data would pay for the mistake.
+
 ## Limitations
 - Public data shows only what agencies collect and release. Missing data does not mean missing need.
 - Datasets use different areas, time periods, and definitions. Overlaps are documented, not silently merged.
@@ -366,6 +378,18 @@ los archivos publicados aquí.
 **Registro de fuentes:** antes de usar un sitio web nuevo se leen sus términos de uso y su `robots.txt`, y el resultado y la fecha de cada visita se anotan en [`docs/SOURCE_REGISTER.md`](docs/SOURCE_REGISTER.md) (en inglés).
 
 **Auditoría:** la auditoría de privacidad y seguridad está en `docs/audit/AUDIT_REPORT.md` (en inglés).
+
+#### Cómo trabajo con inteligencia artificial
+
+Uso la inteligencia artificial como un par de manos rápidas, no como quien toma las decisiones. Así trabajo:
+
+1. **Yo fijo las reglas.** Las reglas de privacidad, las preguntas y lo que se publica son decisiones mías, escritas en [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md) (en inglés). Una versión anterior de este proyecto dejó pasar demasiados detalles. La hice privada y la reconstruí a partir de esas reglas escritas.
+2. **El código hace cumplir las reglas, no el modelo.** El programa de limpieza se niega a escribir un archivo que rompa una regla, y 13 controles automáticos (CI) se ejecutan en cada pull request (12 pueden bloquearlo; el de nivel de lectura solo da consejos). El código escrito con IA pasa por los mismos controles que el mío.
+3. **Las cifras salen de Python, nunca de un modelo.** Los modelos explican las cifras; no las producen. Los modelos en la nube están bloqueados en la capa de análisis.
+4. **Yo decido qué se publica.** Cada archivo publicado se revisa a mano y se autoriza por nombre.
+5. **Los errores se registran a la vista de todos.** Cuando un análisis produjo una cifra equivocada, la causa quedó registrada en el hallazgo (Hallazgo 3 §5, Hallazgo 6 §4).
+
+**Lo que esto demuestra:** la IA le permitió a una sola persona construir un sistema de datos, una auditoría, un modelo de amenazas y documentación bilingüe. Los controles existen porque el trabajo rápido también puede estar equivocado, y las personas detrás de estos datos pagarían por el error.
 
 ### Trabajo pendiente
 
