@@ -13,7 +13,7 @@ An example of how an advocate and a survivor might work through a crisis when a 
 
 ## What the repository measures
 
-Pets are one reason survivors delay leaving or return. This repository counts public records about DV resources and pets. In this workflow, the steps most affected are placement (step 3) and reunification (step 5). Gaps in real pet access, such as waitlists and no available capacity, are what the repository measures. It reports what public data shows and does not speculate about the intent of any agency or organization. See [`FINDINGS`](../README.md#findings) in the README and [`COST_OF_FRICTION.md`](COST_OF_FRICTION.md).
+Pets are one reason survivors delay leaving or return. This repository counts public records about DV resources and pets. In this workflow, the steps most affected are placement (step 3) and reunification (step 5). Waitlists and a lack of space matter too, but no public dataset used here measures them, and this page cannot tell you which shelters have space. It reports what public data shows and does not speculate about the intent of any agency or organization. See [`FINDINGS`](../README.md#findings) in the README and [`COST_OF_FRICTION.md`](COST_OF_FRICTION.md).
 
 ## The first 48 hours
 
@@ -56,7 +56,7 @@ Pets are one reason survivors delay leaving or return. This repository counts pu
 ### 3. Pet-inclusive placement or foster
 
 - **Advocate** checks for a pet-inclusive DV shelter, a program that works with pet foster networks, or emergency boarding.
-- Note whether the service had a waitlist or no capacity. Those outcomes, counted in aggregate, are the access gaps this repository looks for.
+- Note whether the service had a waitlist or no capacity. Those outcomes, counted in aggregate, would show real access gaps, but no public dataset used here records them.
 - Do not share where Pet 1 is placed with anyone who has not been cleared by the Advocate. The confidentiality of the placement protects Survivor A and Pet 1.
 - If Survivor A must choose between safety and a pet, the plan should name a temporary, safe arrangement for Pet 1 and a route back to it.
 
@@ -96,7 +96,7 @@ No real names, dockets, addresses, coordinates, phone numbers of individuals, ex
 
 - Este documento usa solo marcadores: Persona sobreviviente A, Mascota 1. No contiene nombres, números de expediente, direcciones ni datos de ningún caso real.
 - La seguridad de las personas sobrevivientes va antes que cualquier paso relacionado con una mascota. Una mascota nunca es razón para quedarse o volver a una situación de peligro.
-- Las brechas reales de acceso para las mascotas, como listas de espera y falta de cupo, son lo que mide este repositorio. Solo se informa lo que muestran los datos públicos; no se especula sobre la intención de ninguna dependencia ni organización.
+- Las brechas reales de acceso para las mascotas, como listas de espera y falta de cupo, son importantes, pero ningún conjunto de datos público usado aquí las mide. Esta página no puede decir qué albergues tienen cupo. Solo se informa lo que muestran los datos públicos; no se especula sobre la intención de ninguna dependencia ni organización.
 
 **Las primeras 48 horas**
 
@@ -108,8 +108,8 @@ No real names, dockets, addresses, coordinates, phone numbers of individuals, ex
 
 **Seguridad tecnológica:** los dispositivos pueden estar vigilados, las cuentas pueden ser compartidas y la ubicación compartida puede revelar dónde están. Cambiar los datos de contacto de la clínica veterinaria o del microchip puede avisar a la otra parte. Usen un dispositivo seguro y consulten a una persona defensora.
 
-**Línea nacional de ayuda (Estados Unidos):** 800-799-SAFE (7233); envíen el mensaje START al 88788; chat en thehotline.org. Fuente: https://www.thehotline.org/plan-for-safety/pet-safety-during-domestic-violence/ (consultada el 2026-10-04). Esa página menciona el Safe Havens Mapping Project.
+**Línea nacional de ayuda (Estados Unidos):** 800-799-SAFE (7233); envíen el mensaje START al 88788; chat en https://espanol.thehotline.org/. Fuente: https://www.thehotline.org/plan-for-safety/pet-safety-during-domestic-violence/ (en inglés, consultada el 2026-10-04). Esa página menciona el Safe Havens Mapping Project.
 
-**RedRover Safe Escape:** ofrece subvenciones para los gastos de las mascotas de familias que huyen de la violencia doméstica, incluidos hasta 45 días de alojamiento y atención veterinaria limitada. Las personas sobrevivientes no solicitan directamente: la solicitud la presenta una persona del personal de un albergue para víctimas de violencia doméstica, y debe haber una autorización para compartir información. Pidan a una persona defensora que la presente. Fuente: https://redrover.org/safe-escape/ (consultada el 2026-10-04).
+**RedRover Safe Escape:** ofrece subvenciones para los gastos de las mascotas de familias que huyen de la violencia doméstica, incluidos hasta 45 días de alojamiento y atención veterinaria limitada. Las personas sobrevivientes no solicitan directamente: la solicitud la presenta una persona del personal de un albergue para sobrevivientes de violencia doméstica, y debe haber una autorización para compartir información. Pidan a una persona defensora que la presente. Fuente: https://redrover.org/safe-escape/ (consultada el 2026-10-04).
 
 Más detalles, en inglés, arriba. Para las reglas de privacidad, vean [`SANITIZATION_RULES.md`](SANITIZATION_RULES.md).

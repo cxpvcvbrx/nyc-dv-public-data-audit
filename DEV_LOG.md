@@ -1,5 +1,17 @@
 # Development Log & Milestone Tracking
 
+## [2026-12-23] - Pre-publication cleanup (branch `claude/prepublish-cleanup`)
+* **Owner decisions:** publish this repository as it is, without another fresh start. MIT for code, CC BY 4.0 for the writing. The "time saved" placeholder is removed (EN/ES).
+* **Small counts in history:** the 810 counts of 1 to 4 fixed on 2026-11-24 remain in earlier versions of `processed/equity_nyc_clean_base.csv`. They are indicators the City publishes (mostly contracts, Wi-Fi hotspots, kiosks and street projects; about 140 are about people or homes, mainly evictions and tenant outreach by ZIP code). None is about domestic violence. The owner accepted this on 2026-12-23, and the README says so (EN/ES).
+* **Review:** three AI reviewers read the repository from nine outside viewpoints (safety, government and legal, funding and employers). Their confirmed points are fixed here: overstated wording, the README role statement, Finding 3's count, Finding 4's scope, a provider name in the worked example, and stale notes. This does not replace a review by a DV advocate or privacy professional (Gate 7).
+* Made by Claude (cloud coding session) at the owner's request.
+
+## [2026-11-24] - Equity table: small counts that slipped past the unit check (branch `claude/equity-small-counts`)
+* **Problem:** the equity table's small-count rule only applied to rows whose unit exactly matched a short list ("individual", "household" and three more). It missed "Individual" with a capital letter, "contract", "business", "training", "crashes" and every row with a blank unit, so 810 counts of 1 to 4 stayed visible. Check 12 reused the same rule, so it passed too.
+* **Fix (`scripts/process_data.py`, `equity_count_rows`):** units are compared without case. A row is treated as a count unless its unit is a percent, dollar amount, time or "per ..." rate, or its indicator's name says rate, index, percent, median, average, ratio or score, or the same indicator and unit has a value with a fraction. A blank or unknown unit counts as a count, so when in doubt the cell is hidden. This also hides some small counts of things rather than people (for example Wi-Fi hotspots or kiosks); that is the cautious side. A run on today's file hides 819 cells: the 810 small counts and 9 more so they can't be worked out by subtraction.
+* **Also:** a blank `suppressed_reason` column no longer crashes the step. New tests in `tests/test_process_data.py`; the rule is described in `docs/SANITIZATION_RULES.md`.
+* **Owner must run locally:** `python scripts/process_data.py`, then review and commit both `processed/equity_nyc_clean_base.csv` and `processed/public/SANITIZATION_LOG.md` on this branch, so the log matches the table (other log lines may change on a fresh run too, so read the whole diff). Then run `python scripts/checks/run_all.py` and confirm check 12 passes. Until then check 12 fails on purpose: it now sees the visible small counts. Private mode is unchanged (it skips the approved files). Made by Claude (cloud coding session).
+
 ## [2026-11-24] - Public data dashboard (branch `claude/dv-dashboard`)
 * **What:** `docs/dashboard/index.html`, a self-contained bilingual (English/Spanish) dashboard of the cleaned public tables: hotline calls, NYPD domestic incident reports (citywide and by borough), Family Justice Center civil visits, the 2022 Pets in Shelter figures, and 311 animal-abuse complaints by year. Every chart has a table view.
 * **How:** `scripts/build_dashboard.py` reads only committed public tables (never `raw/`, never writes `processed/`), computes every number, and inlines it into `docs/dashboard/dashboard.template.html`. Hidden cells stay hidden and are drawn as dashed outlines; borough is the finest level; no ZIP map because 2,961 of 5,539 ZIP cells are hidden.
@@ -83,8 +95,8 @@
 
 
 ## [2026-08-24] - Local AI Pipeline & Architecture Refinement
-* **Model Stack Transition:** Migrated away from standard filtered models to fully unhindered, abliterated weights (`richardyoung/qwen2.5-14b-instruct-abliterated`) via Ollama and Odysseus to ensure seamless parsing of complex text, legal records, and homelab scripts without false safety refusals.
-* **Documentation Clean-Up:** Streamlined the root repository structure by finalizing a professional `README.md` that explicitly frames the NYC municipal data analysis problem, local containerized architecture, and execution workflow, entirely omitting redundant appendix files.
+* **Model Stack Transition:** Switched the local model, run through Ollama and Odysseus, to `richardyoung/qwen2.5-14b-instruct-abliterated` (a version with refusals removed), because the standard model declined some legal and technical text. The default is now the standard `llama3.2`.
+* **Documentation Clean-Up:** Streamlined the root repository structure by finalizing a professional `README.md` that explicitly frames the NYC municipal data analysis problem, local containerized architecture, and execution workflow.
 * **Data Governance & Privacy:** Re-verified local data segregation protocols to ensure raw municipal datasets, support services records, and localized crime metrics remain isolated and excluded from version control.
 
 ## [Previous Milestones]

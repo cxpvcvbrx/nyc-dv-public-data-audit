@@ -21,18 +21,18 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > `nyc.gov`, and as a machine-readable file on NYC Open Data.
 >
 > **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Eight match
-> exactly on the three fields compared. Three do not — and they are consecutive.** The entire **fiscal year 2024 block**
-> (October 2023 through June 2024) disagrees with the City's own reports.
+> exactly on the three fields compared. Three do not — and they are consecutive.** **Three of the four fiscal year 2024 quarters**
+> (October 2023 through June 2024) disagree with the City's own reports.
 >
 > **Two quarters are missing from the machine-readable file altogether.** October–December 2023 and
 > January–March 2024 both have published PDFs; neither quarter's figures appear anywhere in the data
 > file.
 >
 > The variable this affects most is the one the entire policy question rests on. The published file
-> reports **29** households that chose to forego shelter. Reconciled against the City's own PDFs, the
+> reports **29** households that chose to forego shelter in its quarterly rows (October 2022 on; a separate row for 2022 reports 26 more). Reconciled against the City's own PDFs, the
 > figure is **43**.
 >
-> **About a third of the households recorded as choosing to forego shelter are missing from the file
+> **About a third of the households recorded in the quarterly reports as choosing to forego shelter are missing from the file
 > a researcher, a journalist, or a Council staffer would actually download.** The data does not record
 > why a household chose to forego shelter, or where it went.
 >
@@ -66,7 +66,7 @@ Counts from 1 to 4 are shown as "<5" (rule F).
 
 **Eight exact matches across eleven checked rows**, on the three fields in this table; the two
 combined-report rows carry the borough-column exception in §5.3. The file is not generally unreliable.
-On these three fields, the failure is confined to three consecutive rows covering one fiscal year.
+On these three fields, the failure is confined to three consecutive rows in fiscal year 2024.
 
 ### 2.1 What is in the three bad rows
 
@@ -82,7 +82,7 @@ FY24 Q2 and FY24 Q3 records are absent:
 `2024 Qtr 2` and `2024 Qtr 4` are identical on **every** data field — species, boroughs, placements,
 forego counts — and differ only in applicant count. `2024 Qtr 3` and `2025 Qtr 1` are identical
 including applicant count. Two quarters of independent human experience cannot coincide in every
-respect. One row in each pair is a copy.
+respect. This is consistent with a copied row; only DHS can confirm it.
 
 ### 2.2 The consequential one
 
@@ -156,8 +156,8 @@ open question.
 The latest quarter in the file covers **October–December 2025**. On the timing shown by the first
 report (data through September 30 reported on January 15, about three and a half months later), the
 report for **January–March 2026** would be expected by about mid-July 2026. As of 2026-09-30 it was not
-located in the file or at the URL pattern. The report for **April–June 2026** would not yet be expected on
-that timing. This is an observation about what this project could locate, not a finding of
+located in the file or at the URL pattern. The report for **April–June 2026** would have been expected by about
+mid-October 2026. Last checked 2026-09-30; both may have been posted since. This is an observation about what this project could locate, not a finding of
 non-compliance, and it is not legal advice.
 
 ---
@@ -300,12 +300,12 @@ Only DHS can say which publication is authoritative. The questions are narrow an
 | Which borough split is correct for `2023 Qtr 2` and `2023 Qtr 3`, where the City's two publications of the same quarter disagree (§5.3)? | DHS / DSS |
 | Does the combined-report comparison in §5 hold against the 2026-09-29 extract cited here, not only the 2026-03-16 snapshot? | **Re-run the comparison — open task** |
 
-**This is a correctable clerical problem, and naming it is not an accusation.** Publication pipelines
+**This looks correctable, and naming it is not an accusation.** Publication pipelines
 drop and duplicate rows; that eight of eleven checked rows match exactly suggests the pipeline works and
 one fiscal year's load did not.
 
 The reason it matters is that the dropped rows are not random. The missing quarter carries the
-**second-largest forego count in the entire series**, and the variable it moves by 48% is the one any
+**second-largest quarterly forego count in the series**, and the variable it moves by 48% is the one any
 policy argument would cite.
 
 ---
@@ -317,7 +317,7 @@ record has no category for this work, and that the statute contains no field for
 establishes that federal money for exactly this purpose exists and that cities may apply for it.
 
 This finding establishes something narrower and more immediate: **the number the City publishes in
-machine-readable form is about a third lower than the count of households recorded as choosing to
+machine-readable quarterly rows is about a third lower than the count of households recorded as choosing to
 forego shelter in the City's own PDF reports.**
 
 Every other finding argues that the measurement is aimed at the wrong place. This one shows that
