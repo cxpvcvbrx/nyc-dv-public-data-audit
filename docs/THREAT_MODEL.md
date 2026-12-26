@@ -82,7 +82,7 @@ Rows D1-xx and D2-xx are from the delta audit in PR #8, which is not merged yet.
 | B1-01 | Critical | CWE-359 | — | Needs owner | PR (Protect) | Could identify or confirm a specific person or household |
 | R2-B1-01 | Critical | CWE-212 | — | Needs owner | RS (Respond) | Sensitive files stay retrievable from history or caches after removal |
 | XR-01 | Critical | CWE-200 | CAPEC-118 | Fixed (PR #12); old text remains in git history (cleanup pending) | GV (Govern), PR (Protect) | Documentation could teach someone how to narrow down a location |
-| D1-01 | Critical | CWE-212 | CAPEC-118 | Fix proposed in PR #8 (open); part needs owner | PR (Protect) | Could help someone locate a confidential shelter or program site |
+| D1-01 | Critical | CWE-212 | CAPEC-118 | Fixed; old text is only in the earlier private repository | PR (Protect) | Could help someone locate a confidential shelter or program site |
 | B1-02 | High | CWE-359 | — | Needs owner | PR (Protect) | Could identify or confirm a specific person or household |
 | B2-01 | High | No CWE fits (analytical accuracy) | — | Fixed in code; public files not yet regenerated | ID (Identify) | A wrong figure misstates the conditions survivors face |
 | B2-02 | High | CWE-212 | CAPEC-118 | Fixed in code; public files not yet regenerated | PR (Protect) | Could help someone locate a confidential shelter or program site |
