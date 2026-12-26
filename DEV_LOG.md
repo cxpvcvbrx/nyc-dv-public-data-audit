@@ -1,5 +1,12 @@
 # Development Log & Milestone Tracking
 
+## [2026-12-26] - FY26 Q1 report checked; what small numbers mean (branch `claude/finding4-fy26q1`)
+* **Finding 4 §4.3:** the owner downloaded the FY26 Q1 report by hand. All 15 printed figures match the file. Twelve of fifteen quarterly rows are now checked; 29 and 43 do not change.
+* **Finding 4 §1.1:** says that these numbers count the people the City recorded, not everyone affected.
+* **README (EN/ES):** row counts updated.
+* **Not changed:** `scripts/reconcile_ll97.py` does not include this report yet.
+* Made by Claude (cloud coding session) at the owner's request.
+
 ## [2026-12-26] - README opening, dashboard link and current row counts (branch `claude/readme-independent-practice`)
 * **README (EN/ES):** a short "At a glance" section now follows the opening note, the dashboard is linked, planned items that do not exist yet are removed, and the author section says who directs the project.
 * **Finding 3 count:** the README now says "about 80". The open question about the exact count stays in Finding 3 §5.
