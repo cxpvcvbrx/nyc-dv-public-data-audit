@@ -28,8 +28,8 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > New York City publishes its Local Law 97 pet-in-shelter data twice: as quarterly PDF reports on
 > `nyc.gov`, and as a machine-readable file on NYC Open Data.
 >
-> **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Eight match
-> exactly on the three fields compared. Three do not — and they are consecutive.** **Three of the four fiscal year 2024 quarters**
+> **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Six match
+> on all three fields compared. Two more match except that the PDF leaves the forego-shelter cell blank. Three do not — and they are consecutive.** **Three of the four fiscal year 2024 quarters**
 > (October 2023 through June 2024) disagree with the City's own reports.
 >
 > **Two quarters are missing from the machine-readable file altogether.** October–December 2023 and
@@ -72,7 +72,8 @@ Counts from 1 to 4 are shown as "<5" (rule F).
 
 † The PDF cell is blank, not zero. A blank is not counted as a mismatch.
 
-**Eight exact matches across eleven checked rows**, on the three fields in this table; the two
+**Eight of the eleven checked rows have no conflicting figure**: six match on all three fields in this table, and
+two match on the two fields the PDF fills in. The two
 combined-report rows carry the borough-column exception in §5.3. The file is not generally unreliable.
 On these three fields, the failure is confined to three consecutive rows in fiscal year 2024.
 
@@ -309,7 +310,7 @@ Only DHS can say which publication is authoritative. The questions are narrow an
 | Does the combined-report comparison in §5 hold against the 2026-09-29 extract cited here, not only the 2026-03-16 snapshot? | **Re-run the comparison — open task** |
 
 **This looks correctable, and naming it is not an accusation.** Publication pipelines
-drop and duplicate rows; that eight of eleven checked rows match exactly suggests the pipeline works and
+drop and duplicate rows; that eight of eleven checked rows have no conflicting figure suggests the pipeline works and
 one fiscal year's load did not.
 
 The reason it matters is that the dropped rows are not random. The missing quarter carries the
