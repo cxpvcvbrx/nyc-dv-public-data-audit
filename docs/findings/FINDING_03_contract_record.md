@@ -154,15 +154,6 @@ alone. They may be the GNY affiliate, another chapter, or the national organizat
 Safe Horizon appears under **7 spellings**, including two distinct typos — `SAFE HORIZION` and
 `SAFE HORIZONE`. URI appears under exactly one, cleanly.
 
-### 6.2 An observation for the rule E review
-
-One vendor name contains a street address (the value is not reproduced here, because an address attached to a DV
-provider's name could be a program site).
-
-Location data in this dataset is not confined to contract titles. It appears in the vendor-name
-field. The audit branch's sweep of vendor names that identify a site was correct, and this is a
-concrete instance of why.
-
 ---
 
 ## 7. Sources

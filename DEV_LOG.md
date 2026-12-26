@@ -1,5 +1,10 @@
 # Development Log & Milestone Tracking
 
+## [2026-12-26] - Audit notes brought in line with house rules (branch `claude/shorten-audit-notes`)
+* **Changed:** some audit rows, the matching threat-model and pre-publication lines, and a short side note in Finding 3 now describe risk types only, as `CLAUDE.md` asks. Statuses are up to date, and the audit report opens with a note explaining that it describes an earlier, private repository.
+* **Not changed:** no data file, figure or conclusion.
+* Made by Claude (cloud coding session) at the owner's request.
+
 ## [2026-12-23] - Pre-publication cleanup (branch `claude/prepublish-cleanup`)
 * **Owner decisions:** publish this repository as it is, without another fresh start. MIT for code, CC BY 4.0 for the writing. The "time saved" placeholder is removed (EN/ES).
 * **Small counts in history:** the 810 counts of 1 to 4 fixed on 2026-11-24 remain in earlier versions of `processed/equity_nyc_clean_base.csv`. They are indicators the City publishes (mostly contracts, Wi-Fi hotspots, kiosks and street projects; about 140 are about people or homes, mainly evictions and tenant outreach by ZIP code). None is about domestic violence. The owner accepted this on 2026-12-23, and the README says so (EN/ES).
