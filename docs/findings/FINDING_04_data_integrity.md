@@ -384,10 +384,9 @@ policy argument would cite.
 
 ### 7.1 Asking the City to correct it
 
-**Status on 2026-12-26: written, not yet sent.** This section will be updated when the request is sent and when the
-City replies.
+**Status: sent by email on 2026-12-26. No reply yet.** This section will be updated when the City replies.
 
-The owner has written a request to the NYC Open Data team and the Department of Homeless Services, which owns the
+The owner sent a request to the NYC Open Data team, addressed to the Department of Homeless Services, which owns the
 data. It asks the City to:
 
 1. Say which figures are right for the three quarters in §2, and correct the file with a note or explain the difference.
