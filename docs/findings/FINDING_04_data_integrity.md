@@ -7,6 +7,14 @@
 extract `5nux-zfmw` retrieved 2026-09-29
 **Date:** 2026-09-29 · **Revised:** 2026-09-30, coverage extended from 5 to 9 verified quarters; 2026-11-03, coverage extended from 9 to 11 after hand verification of the combined first report
 
+> **Update, 2026-12-26.** The live file was read again. The three rows in §2 are unchanged. The file now also
+> has `2026 Qtr 3` (January–March 2026) and `2026 Qtr 4` (April–June 2026). The four fiscal year 2026
+> reports were not at the web addresses the earlier reports use. Search results show newer reports on another City
+> website, the Government Publications Portal. This project calls those reports **hard to find**, and §4.2 says exactly
+> what that means. None of the four has been opened or compared yet. Neither new row adds to the count of households
+> choosing to forego shelter, so the file's quarterly total is still 29 and the reconciled figure is still 43. The
+> other totals below describe the thirteen quarterly rows in the 2026-09-29 extract.
+
 > **On method.** This finding compares two documents the City published. It does not assert a cause,
 > and it does not assert which of the two is correct — only that they disagree, and by how much.
 > Every figure below is transcribed from the source named beside it and is reproducible by anyone
@@ -20,8 +28,8 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > New York City publishes its Local Law 97 pet-in-shelter data twice: as quarterly PDF reports on
 > `nyc.gov`, and as a machine-readable file on NYC Open Data.
 >
-> **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Eight match
-> exactly on the three fields compared. Three do not — and they are consecutive.** **Three of the four fiscal year 2024 quarters**
+> **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Six match
+> on all three fields compared. Two more match except that the PDF leaves the forego-shelter cell blank. Three do not — and they are consecutive.** **Three of the four fiscal year 2024 quarters**
 > (October 2023 through June 2024) disagree with the City's own reports.
 >
 > **Two quarters are missing from the machine-readable file altogether.** October–December 2023 and
@@ -64,7 +72,8 @@ Counts from 1 to 4 are shown as "<5" (rule F).
 
 † The PDF cell is blank, not zero. A blank is not counted as a mismatch.
 
-**Eight exact matches across eleven checked rows**, on the three fields in this table; the two
+**Eight of the eleven checked rows have no conflicting figure**: six match on all three fields in this table, and
+two match on the two fields the PDF fills in. The two
 combined-report rows carry the borough-column exception in §5.3. The file is not generally unreliable.
 On these three fields, the failure is confined to three consecutive rows in fiscal year 2024.
 
@@ -159,6 +168,29 @@ report for **January–March 2026** would be expected by about mid-July 2026. As
 located in the file or at the URL pattern. The report for **April–June 2026** would have been expected by about
 mid-October 2026. Last checked 2026-09-30; both may have been posted since. This is an observation about what this project could locate, not a finding of
 non-compliance, and it is not legal advice.
+
+### 4.2 What "hard to find" means here (added 2026-12-26)
+
+**"Hard to find" means the reports are public, but the page where people would look for them doesn't list them
+or say where they are.**
+
+What was checked on 2026-12-26:
+
+- The Department of Homeless Services [Stats & Reports page](https://www.nyc.gov/site/dhs/about/stats-and-reports.page)
+  lists the Local Law 97 pet reports through FY25 Q4 (April–June 2025). It lists none after that, and it has no link
+  or note pointing to the Government Publications Portal.
+- Search results show at least three newer reports on that portal: [FY26 Q1](https://a860-gpp.nyc.gov/concern/nyc_government_publications/6m311v28x?locale=en)
+  (July–September 2025), FY26 Q2 (October–December 2025) and FY27 Q1 (July–September 2026).
+- FY26 Q3 and FY26 Q4 did not appear in those results. The portal refused an automated visit, so it was not
+  searched directly and no report on it was opened.
+
+What the phrase does not mean:
+
+- **Not "missing."** At least three of the newer reports are listed on the portal. The other two may be there too.
+- **Not "hidden."** That word would suggest a purpose. The record shows where the reports are listed, not why.
+
+This section updates the "not located" statements in §2, §4 and §4.1, which describe what was checked by 2026-09-30.
+It is not a finding of non-compliance, and it is not legal advice.
 
 ---
 
@@ -294,14 +326,14 @@ Only DHS can say which publication is authoritative. The questions are narrow an
 | Which publication governs where they disagree — the PDF or the Open Data extract? | DHS / DSS |
 | Where are the October–December 2023 and January–March 2024 figures in the Open Data file? | DHS / DSS or the Open Data publisher |
 | Why does `2024 Qtr 4` report 11,874 applicants when its PDF reports 12,274? | DHS / DSS |
-| Are the FY26 Q1 and FY26 Q2 reports posted anywhere? | DHS / DSS |
-| When will the January–March and April–June 2026 reports be posted? | DHS / DSS |
+| Can the DHS reports page list the FY26 and later reports, or link to the portal that has them (§4.2)? | DHS / DSS |
+| Where are the January–March and April–June 2026 reports posted? | DHS / DSS |
 | Will the file be corrected and re-published? | NYC Open Data, per the Open Data Law's data-quality provisions |
 | Which borough split is correct for `2023 Qtr 2` and `2023 Qtr 3`, where the City's two publications of the same quarter disagree (§5.3)? | DHS / DSS |
 | Does the combined-report comparison in §5 hold against the 2026-09-29 extract cited here, not only the 2026-03-16 snapshot? | **Re-run the comparison — open task** |
 
 **This looks correctable, and naming it is not an accusation.** Publication pipelines
-drop and duplicate rows; that eight of eleven checked rows match exactly suggests the pipeline works and
+drop and duplicate rows; that eight of eleven checked rows have no conflicting figure suggests the pipeline works and
 one fiscal year's load did not.
 
 The reason it matters is that the dropped rows are not random. The missing quarter carries the
