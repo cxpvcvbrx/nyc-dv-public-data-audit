@@ -7,6 +7,12 @@
 extract `5nux-zfmw` retrieved 2026-09-29
 **Date:** 2026-09-29 · **Revised:** 2026-09-30, coverage extended from 5 to 9 verified quarters; 2026-11-03, coverage extended from 9 to 11 after hand verification of the combined first report
 
+> **Update, 2026-12-26.** The live file was read again. The three rows in §2 are unchanged. The file now also
+> has `2026 Qtr 3` (January–March 2026) and `2026 Qtr 4` (April–June 2026). No PDF was located for either, or for
+> `2026 Qtr 1` and `2026 Qtr 2`, at the usual web addresses. Neither new row adds to the count of households
+> choosing to forego shelter, so the file's quarterly total is still 29 and the reconciled figure is still 43. The
+> other totals below describe the thirteen quarterly rows in the 2026-09-29 extract.
+
 > **On method.** This finding compares two documents the City published. It does not assert a cause,
 > and it does not assert which of the two is correct — only that they disagree, and by how much.
 > Every figure below is transcribed from the source named beside it and is reproducible by anyone

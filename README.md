@@ -13,6 +13,15 @@
 > - If you are in danger now, call 911. For confidential support, call the [National Domestic Violence Hotline](https://www.thehotline.org/) at 800-799-SAFE (7233) or text START to 88788. In New York City, [NYC HOPE](https://www.nyc.gov/nychope) lists local help. If it isn't safe to be seen looking, use a device and account the other person cannot reach ([tips on safer device use](https://www.techsafety.org/)).
 > - If you see anything here that could reveal a person or a confidential location, please tell us privately, as described in [`SECURITY.md`](SECURITY.md). Do not post it publicly.
 
+## At a glance
+The City counts households with a pet that chose to go without homeless shelter. It publishes that number in two places, and they don't match. Its data file adds up to **29**. With the City's own reports, it is **43**. I found the gap by checking one against the other, row by row ([Finding 4](docs/findings/FINDING_04_data_integrity.md)).
+
+That is the work here. Read what the record says. Test it against its source. Write down what it can't tell us. And keep people safe the whole way through.
+
+- **See the numbers:** [public data dashboard](docs/dashboard/index.html), in English and Spanish. Download the file and open it in your browser.
+- **Read the findings:** [what the records show](#findings), and what they don't.
+- **See how people are protected:** [privacy and safety](#privacy--safety-first).
+
 ## Purpose
 Some people have to leave home to be safe from someone who hurts them. Many of them have pets, and many have children. Leaving is harder when a shelter can't take your dog or cat.
 
@@ -39,7 +48,7 @@ against what it actually publishes, and documents the difference.
 | | |
 |---|---|
 | **Core challenge** | Every input is public and individually harmless. The risk is *aggregation* — joining public facts until they point at one person or one confidential shelter. The pipeline is designed against that, not against any single field. |
-| **Stack** | Python 3.10+, pandas, requests · Socrata / NYC Open Data API · Ollama (local LLM, offline) · Tableau (planned) · Git, GitHub Actions |
+| **Stack** | Python 3.10+, pandas, requests · Socrata / NYC Open Data API · Ollama (local LLM, offline) · HTML/JavaScript dashboard · Git, GitHub Actions |
 | **Engineering** | Rule-based sanitizer with pre-write guardrails · deny-by-default `.gitignore` allowlist · provenance logging (source, filter, timestamp, row count, checksum per pull) · manual review of every published file · 13 CI checks on every pull request, including a whole-history secret scan and a small-count check on every published file ([`guardrails.yml`](.github/workflows/guardrails.yml)) · reproduction scripts for Findings 4 and 7 |
 | **Governance** | Documented sanitization rules with stated reasons · claims standard with evidence tiers · threat model (who might misuse the data, and how) · logged errors and corrections · bilingual (EN/ES) review of published text |
 | **AI posture** | Python computes every number; models never produce figures. Local Ollama only for analysis; cloud models blocked at the analysis layer. All AI output reviewed by me. Errors are logged in place, not quietly fixed. |
@@ -55,7 +64,7 @@ flowchart LR
     C -->|"refuses to write<br/>on any violation"| D[processed/public/]
     D --> E{{"manual review<br/>of each file"}}
     E --> F[committed only if<br/>allowlisted by name]
-    F --> G[local Ollama · Tableau planned]
+    F --> G[local Ollama · public dashboard]
     F --> H[docs/findings/]
     R --> H
     C -.->|"rows in · rows out<br/>cells suppressed"| L[SANITIZATION_LOG.md]
@@ -69,9 +78,9 @@ flowchart LR
 A worked before-and-after showing each rule firing on a single record:
 [`docs/SANITIZATION_EXAMPLE.md`](docs/SANITIZATION_EXAMPLE.md).
 
-### What this project shows I can do
+### How the work is held together
 
-| Skill | Where to see it |
+| Practice | Where it lives |
 |---|---|
 | **Privacy engineering** — turning legal and ethical limits into rules that code enforces | [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md), `scripts/process_data.py` |
 | **Compliance mapping** — matching each control to NIST Privacy Framework, SP 800-122, SP 800-188 and CSF 2.0, and saying where a gap remains | [`docs/STANDARDS_AND_ETHICS.md`](docs/STANDARDS_AND_ETHICS.md), [`docs/audit/AUDIT_REPORT.md`](docs/audit/AUDIT_REPORT.md) |
@@ -93,8 +102,8 @@ Findings 4 and 7 have reproduction scripts; the others list their sources and me
 |---|---|---|
 | [1](docs/findings/FINDING_01_statutory_scope.md) | The City's pet-in-shelter reporting law reaches homeless shelters only. It does not reach domestic violence shelters. | Statutory text, NYC Admin. Code §§ 21-301, 21-327 |
 | [2](docs/findings/FINDING_02_federal_funding.md) | A dedicated federal grant program for pet-inclusive DV shelter has existed since 2018. Cities are eligible to apply. A NYC nonprofit has won one. | 34 U.S.C. § 20127; OVC solicitations and award records |
-| [3](docs/findings/FINDING_03_contract_record.md) | City contract titles name animal work in about 80 awards (81 as published, 83 on re-check; the exact count is under review, see [Finding 3 §5](docs/findings/FINDING_03_contract_record.md)). The published count found none in social services award titles. | City Record contract awards, 53,447 rows |
-| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports. Two quarters are missing from it.** | Ten DHS quarterly PDFs vs. NYC Open Data `5nux-zfmw`; eleven of thirteen rows checked |
+| [3](docs/findings/FINDING_03_contract_record.md) | City contract titles name animal work in about 80 awards, and none of the awards counted is in social services ([how they were counted](docs/findings/FINDING_03_contract_record.md)). | City Record contract awards, 53,447 rows |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports. Two quarters are missing from it.** | Ten DHS quarterly PDFs vs. NYC Open Data `5nux-zfmw`; eleven quarters checked |
 | [6](docs/findings/FINDING_06_textual_reading.md) | The statute records no City action, has no value for a pet staying with its household, and never asks why separation occurred. | Local Law 97 of 2021, enacted text |
 | [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | From 2020 to 2023, boroughs with more domestic incident reports also tended to have more 311 animal-abuse reports, mostly because of borough size. The Bronx has the lowest ratio of animal-abuse reports to domestic incident reports. The data shows the difference, not its cause. | ENDGBV fact sheet data, 311 and NYPD tables published here; `scripts/compare_dv_pet.py` |
 
@@ -107,8 +116,8 @@ Supporting analysis: [policy analysis](docs/findings/POLICY_ANALYSIS.md) ·
 [case study: security friction](docs/CASE_STUDY_SECURITY_FRICTION.md) ·
 [responsible disclosure](docs/RESPONSIBLE_DISCLOSURE.md)
 
-*Finding 5 is in preparation. Numbering follows the order the questions were opened, not the
-order they were answered.*
+*There is no separate Finding 5. That question, a wording error in the law, is noted in
+[Finding 1](docs/findings/FINDING_01_statutory_scope.md) §9.*
 
 ### If you read only one thing
 
@@ -130,8 +139,8 @@ script's usage notes).
 2. **The borough field is not where survivors live.** The City's PDFs state that borough of entry is
    *"based on the intake center location."* Do not map it as client geography. This project does not
    publish a borough map of this dataset.
-3. **Every total here is a floor.** Two of thirteen quarterly rows cannot yet be checked against
-   source PDFs (no PDF has been located for either).
+3. **Every total here is a floor.** On December 26, 2026, the City's file had fifteen quarterly rows.
+   Eleven have been checked against a PDF. No PDF has been located for the four newest.
 
 ## Privacy & Safety First
 Survivor safety comes before analytical convenience. Every design decision follows from that.
@@ -159,6 +168,7 @@ Survivor safety comes before analytical convenience. Every design decision follo
 | Path | Contents |
 |---|---|
 | `docs/findings/` | The findings above, each standalone and sourced |
+| `docs/dashboard/` | Public dashboard in English and Spanish, built by `scripts/build_dashboard.py` from the published tables |
 | `processed/public/` | Aggregate tables written by `scripts/process_data.py` after all rules and checks pass |
 | `processed/` | Four other datasets approved by name in `.gitignore` (see the audit report for their review status) |
 | `scripts/process_data.py` | The sanitizer: applies rules A–G and refuses to write a file that breaks them |
@@ -193,7 +203,7 @@ Survivor safety comes before analytical convenience. Every design decision follo
 1. **Collect (local only):** public datasets are downloaded into `raw/`. `fetch_raw_opendata.py` does this for the NYC Open Data sources and `fetch_web_sources.py` for the web sources W24–W26 in `docs/SOURCES.md`. Some raw files used by the sanitizer were downloaded by hand; their sources are being added to `docs/SOURCES.md`.
 2. **Sanitize:** `process_data.py` applies rules A–G, groups data into non-identifying areas, and hides counts under 5. Before writing any file it stops if it finds a forbidden column (such as an address, coordinate, record number, or contact field), a date with a time of day, demographics below borough level, or a visible count under 5. This is done in code, not by an AI model, so it can be repeated and checked.
 3. **Review:** a person reads the outputs before they are committed, including a bilingual (English/Spanish) review of text fields.
-4. **Analyze:** Tableau dashboards (planned; not in this repository) and a local, offline AI model (Ollama). Raw data is never sent to cloud AI services; cloud AI (Claude) works only with the files in this repository.
+4. **Analyze:** a [public dashboard](docs/dashboard/index.html), built by `scripts/build_dashboard.py` from the published tables only, and a local, offline AI model (Ollama). Raw data is never sent to cloud AI services; cloud AI (Claude) works only with the files in this repository.
 
 **Run it** (Python 3.10 or newer, with `pandas` 2.0 or newer and `requests`; last tested with `pip install "pandas==3.0.6" "requests==2.33.1"`):
 ```
@@ -227,7 +237,7 @@ I use AI as a fast pair of hands, not as the decision-maker. My workflow:
 4. **I decide what is published.** Every published file is reviewed by hand and allowlisted by name.
 5. **Mistakes are logged in the open.** When an analysis produced a wrong number, the cause was recorded in place (Finding 3 §5, Finding 6 §4).
 
-**What this shows:** AI let one person build a pipeline, an audit, a threat model and bilingual documentation. The guardrails are there because fast work can still be wrong, and the people behind this data would pay for the mistake.
+**Why it is built this way:** AI let one person build a pipeline, an audit, a threat model and bilingual documentation. The guardrails are there because fast work can still be wrong, and the people behind this data would pay for the mistake.
 
 ## Limitations
 - Public data shows only what agencies collect and release. Missing data does not mean missing need.
@@ -239,7 +249,7 @@ I use AI as a fast pair of hands, not as the decision-maker. My workflow:
 - **This project measures records, not need.** Everything here begins after a person has already applied for shelter. Anyone deterred earlier — by a pet policy, a waitlist, or anything else — is outside every dataset used here, by construction. See [Finding 6](docs/findings/FINDING_06_textual_reading.md) §3.1.
 
 ## Open work
-- Locate the two missing Local Law 97 quarterly reports (Finding 4 §7 — the highest-value open task).
+- Locate the four Local Law 97 quarterly reports not yet found (Finding 4 §7 — the highest-value open task).
 - New York State layer: OPDV and OCFS reporting requirements, unexamined so far.
 - Private philanthropic funding of pet-inclusive DV sheltering, not yet documented here.
 - Co-occurring conditions: DV rarely presents alone, and no dataset used here disaggregates it.
@@ -262,6 +272,12 @@ Code is under the [MIT License](LICENSE). The writing is under [CC BY 4.0](LICEN
 
 I came to security and data work from administration and operations in disaster relief and higher education, where I learned compliance by doing it. I build data systems for high-stakes, regulated settings that serve people at risk, and I write about them in English and Spanish.
 
+This project is mine to steer: the questions, the rules, and what gets published. No agency or organization directs it.
+
+My work reaches past this one subject, into data pipelines, privacy, data quality and security. If you are building something that calls for this kind of care, I'm glad to talk: [LinkedIn](https://www.linkedin.com/in/denise--cabral).
+
+The people behind these numbers are not a selling point. This work is here for them first.
+
 Certifications: CompTIA CySA+ · Splunk Core · GIAC GFACT.
 
 ---
@@ -282,6 +298,18 @@ Certifications: CompTIA CySA+ · Splunk Core · GIAC GFACT.
 **Versión en español.** Los documentos de hallazgos (`docs/findings/`) están en inglés; su traducción
 completa está en curso y aparece en la lista de trabajo pendiente.
 
+### En pocas palabras
+
+La Ciudad cuenta los hogares con mascota que decidieron renunciar al albergue para personas sin hogar. Publica esa cifra en dos lugares, y no coinciden. Su archivo de datos suma **29**. Con los informes de la propia Ciudad, son **43**. Encontré la diferencia al comparar uno con otro, fila por fila ([Hallazgo 4](docs/findings/FINDING_04_data_integrity.md), en inglés).
+
+Ese es el trabajo aquí. Leer lo que dice el registro. Compararlo con su fuente. Escribir lo que no puede decirnos. Y cuidar a las personas en todo momento.
+
+- **Vean las cifras:** [panel de datos públicos](docs/dashboard/index.html), en español y en inglés. Descarguen el archivo y ábranlo en su navegador.
+- **Lean los hallazgos:** [lo que muestran los registros](#hallazgos), y lo que no.
+- **Vean cómo se protege a las personas:** [privacidad y seguridad](#privacidad-y-seguridad-ante-todo).
+
+### Propósito
+
 Algunas personas tienen que irse de su casa para estar a salvo de alguien que les hace daño. Muchas tienen mascotas, y muchas tienen niñas y niños. Irse es más difícil cuando un albergue no acepta a su perro o a su gato.
 
 La Ciudad de Nueva York comparte mucha información pública sobre la ayuda para la violencia doméstica: albergues, servicios, dinero y seguridad. Pero está repartida en muchos sitios web e informes. Este proyecto junta las piezas para hacer preguntas sencillas:
@@ -299,8 +327,8 @@ Solo contamos. Nunca mostramos quién es nadie ni dónde vive. No adivinamos por
 |---|---|---|
 | [1](docs/findings/FINDING_01_statutory_scope.md) | La ley municipal que exige informar sobre mascotas en albergues abarca únicamente los albergues para personas sin hogar. No abarca los albergues para sobrevivientes de violencia doméstica. | Texto legal, Código Administrativo de NYC §§ 21-301, 21-327 |
 | [2](docs/findings/FINDING_02_federal_funding.md) | Desde 2018 existe un programa federal de subvenciones dedicado específicamente a albergues para sobrevivientes con mascotas. Las ciudades pueden solicitar sus subvenciones. Una organización sin fines de lucro de Nueva York ya recibió una de ellas. | 34 U.S.C. § 20127; convocatorias y registros de adjudicación de la OVC |
-| [3](docs/findings/FINDING_03_contract_record.md) | La Ciudad detalla trabajo relacionado con animales en los títulos de unos 80 contratos (81 según lo publicado, 83 al revisarlo; la cifra exacta está en revisión, véase [Hallazgo 3 §5](docs/findings/FINDING_03_contract_record.md)). En el conteo publicado, ninguno aparece en títulos de servicios sociales. | Registro de contratos del City Record, 53,447 filas |
-| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF que la propia Ciudad publica. Faltan dos trimestres.** | Diez informes trimestrales del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron once de trece filas |
+| [3](docs/findings/FINDING_03_contract_record.md) | La Ciudad detalla trabajo relacionado con animales en los títulos de unos 80 contratos, y ninguno de los contados es de servicios sociales ([cómo se contaron](docs/findings/FINDING_03_contract_record.md), en inglés). | Registro de contratos del City Record, 53,447 filas |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF que la propia Ciudad publica. Faltan dos trimestres.** | Diez informes trimestrales del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron once trimestres |
 | [6](docs/findings/FINDING_06_textual_reading.md) | La ley no registra ninguna acción de la Ciudad, no tiene ninguna opción para que la mascota permanezca con su familia, y nunca pregunta por qué ocurrió la separación. | Ley Local 97 de 2021, texto promulgado |
 | [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | De 2020 a 2023, los condados con más informes de incidentes domésticos también tendían a tener más denuncias de maltrato animal al 311, sobre todo por el tamaño de cada condado. El Bronx tiene la razón más baja entre denuncias de maltrato animal e informes de incidentes domésticos. Los datos muestran la diferencia, no su causa. | Datos de ENDGBV y tablas del 311 y de la policía (NYPD) publicadas aquí; `scripts/compare_dv_pet.py` |
 
@@ -324,8 +352,9 @@ trimestres que se verificaron como faltantes, el mínimo es **43**.
    la Ciudad señalan que el condado de entrada *"se basa en la ubicación del centro de admisión"*. No
    debe usarse como geografía de las personas atendidas. Este proyecto no publica ningún mapa por
    condado de este conjunto de datos.
-3. **Todas las cifras aquí son mínimos.** Dos de trece filas trimestrales todavía no se pueden
-   verificar contra sus PDF de origen (no se ha encontrado el PDF de ninguna de las dos).
+3. **Todas las cifras aquí son mínimos.** El 26 de diciembre de 2026, el archivo de la Ciudad tenía
+   quince filas trimestrales. Once se verificaron contra un PDF. No se ha encontrado el PDF de las cuatro
+   más recientes.
 
 ### Privacidad y seguridad ante todo
 
@@ -389,11 +418,11 @@ Uso la inteligencia artificial como un par de manos rápidas, no como quien toma
 4. **Yo decido qué se publica.** Cada archivo publicado se revisa a mano y se autoriza por nombre.
 5. **Los errores se registran a la vista de todos.** Cuando un análisis produjo una cifra equivocada, la causa quedó registrada en el hallazgo (Hallazgo 3 §5, Hallazgo 6 §4).
 
-**Lo que esto demuestra:** la IA le permitió a una sola persona construir un sistema de datos, una auditoría, un modelo de amenazas y documentación bilingüe. Los controles existen porque el trabajo rápido también puede estar equivocado, y las personas detrás de estos datos pagarían por el error.
+**Por qué está hecho así:** la IA le permitió a una sola persona construir un sistema de datos, una auditoría, un modelo de amenazas y documentación bilingüe. Los controles existen porque el trabajo rápido también puede estar equivocado, y las personas detrás de estos datos pagarían por el error.
 
 ### Trabajo pendiente
 
-- Encontrar los dos informes trimestrales que faltan
+- Encontrar los cuatro informes trimestrales que todavía no se han localizado
   (la tarea abierta de mayor valor).
 - El nivel estatal de Nueva York: los requisitos de reporte de OPDV y OCFS, aún sin examinar.
 - El financiamiento filantrópico privado de los albergues que aceptan mascotas, que todavía no está
@@ -411,5 +440,11 @@ El código usa la [licencia MIT](LICENSE). Los textos usan [CC BY 4.0](LICENSE-D
 **Denise Cabral** — Infraestructura Segura de Datos y Ciberseguridad.
 
 Llegué a la seguridad y a los datos desde la administración y las operaciones en ayuda ante desastres y en la educación superior, donde aprendí a cumplir normas en la práctica. Construyo sistemas de datos para entornos regulados y de alto riesgo que atienden a personas en situación vulnerable, y escribo sobre ellos en inglés y en español.
+
+Este proyecto lo dirijo yo: las preguntas, las reglas y lo que se publica. Ninguna dependencia ni organización lo dirige.
+
+Mi trabajo va más allá de este tema: sistemas de datos, privacidad, calidad de datos y seguridad. Si están construyendo algo que pide este tipo de cuidado, conversemos con gusto: [LinkedIn](https://www.linkedin.com/in/denise--cabral).
+
+Las personas detrás de estas cifras no son un argumento de venta. Este trabajo es, primero, para ellas.
 
 Certificaciones: CompTIA CySA+ · Splunk Core · GIAC GFACT.

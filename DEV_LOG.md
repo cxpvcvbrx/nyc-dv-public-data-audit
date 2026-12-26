@@ -1,5 +1,11 @@
 # Development Log & Milestone Tracking
 
+## [2026-12-26] - README opening, dashboard link and current row counts (branch `claude/readme-independent-practice`)
+* **README (EN/ES):** a short "At a glance" section now follows the opening note, the dashboard is linked, planned items that do not exist yet are removed, and the author section says who directs the project.
+* **Finding 3 count:** the README now says "about 80". The open question about the exact count stays in Finding 3 §5.
+* **Finding 4:** a dated update records the live file on 2026-12-26: fifteen quarterly rows, the same three mismatches, the same 29 and 43.
+* Made by Claude (cloud coding session) at the owner's request.
+
 ## [2026-12-26] - Audit notes brought in line with house rules (branch `claude/shorten-audit-notes`)
 * **Changed:** some audit rows, the matching threat-model and pre-publication lines, and a short side note in Finding 3 now describe risk types only, as `CLAUDE.md` asks. Statuses are up to date, and the audit report opens with a note explaining that it describes an earlier, private repository.
 * **Not changed:** no data file, figure or conclusion.
