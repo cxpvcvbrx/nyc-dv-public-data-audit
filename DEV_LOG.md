@@ -4,6 +4,8 @@
 * **Finding 4 §4.3:** the owner downloaded the FY26 Q1 report by hand. All 15 printed figures match the file. Twelve of fifteen quarterly rows are now checked; 29 and 43 do not change.
 * **Finding 4 §1.1:** says that these numbers count the people the City recorded, not everyone affected.
 * **README (EN/ES):** row counts updated.
+* **Finding 4 §3.1 and Finding 6 §4:** totals added for all fifteen quarterly rows (157 with a pet, 130 would have entered, 43 chose to forego). Finding 6 notes the first pet surrender recorded in a quarterly row.
+* **Open, needs the owner's computer:** `processed/pets_in_shelter_clean_base.csv` and the dashboard still end at `2026 Qtr 2`.
 * **Not changed:** `scripts/reconcile_ll97.py` does not include this report yet.
 * Made by Claude (cloud coding session) at the owner's request.
 

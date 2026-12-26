@@ -14,7 +14,7 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > what that means. The owner has since opened the FY26 Q1 report, and it matches the file (§4.3). The
 > other three have not been compared yet. That brings the total to twelve of the file's fifteen quarterly rows checked. Neither new row adds to the count of households
 > choosing to forego shelter, so the file's quarterly total is still 29 and the reconciled figure is still 43. The
-> other totals below describe the thirteen quarterly rows in the 2026-09-29 extract.
+> other totals below describe the thirteen quarterly rows in the 2026-09-29 extract; §3.1 gives them for all fifteen.
 
 > **On method.** This finding compares two documents the City published. It does not assert a cause,
 > and it does not assert which of the two is correct — only that they disagree, and by how much.
@@ -150,6 +150,23 @@ the two most recent, have no published PDF located (§4). *Corrected 2026-10-15 
 four rows, matching Finding 6 §4. Updated 2026-11-03 to two, in both findings, after the hand verification
 recorded in §5. The reconciled figures above do not change, because the combined-report rows match the file
 on these fields.*
+
+### 3.1 The same totals with the two newest quarters (added 2026-12-26)
+
+The City's file now has fifteen quarterly rows, October 2022 through June 2026. The new rows are `2026 Qtr 3` (10,663
+applicants, 19 with a pet) and `2026 Qtr 4` (10,561 applicants, 12 with a pet). Neither records anyone choosing to
+forego shelter.
+
+| Measure | As published | Reconciled | Change |
+|---|---|---|---|
+| Households reporting a pet | 145 | **157** | +12 |
+| **Chose to forego shelter** | **29** | **43** | **+14** |
+| Would have entered shelter with pet if allowed | 120 | **130** | +10 |
+| Total applicants | 189,884 | **190,459** | +575 |
+
+The differences are the same as in the table above, because they come from the same three rows. Three of the fifteen
+rows (`2026 Qtr 2`, `2026 Qtr 3` and `2026 Qtr 4`) have not been compared with a report. They are included here as the
+City published them. These totals count the people the City recorded, not everyone affected (§1.1).
 
 ---
 
