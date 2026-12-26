@@ -300,7 +300,7 @@ completa está en curso y aparece en la lista de trabajo pendiente.
 
 ### En pocas palabras
 
-La Ciudad cuenta cuántas solicitudes de albergue con mascota terminaron en la decisión de renunciar al albergue para personas sin hogar. Publica esas cifras en dos lugares, y no coinciden. Las cifras trimestrales de su archivo de datos suman **29**. Con los informes de la propia Ciudad, suman **43**. Encontré la diferencia al comparar uno con otro, fila por fila ([Hallazgo 4](docs/findings/FINDING_04_data_integrity.md), en inglés).
+La Ciudad cuenta cuántas personas que solicitaron albergue con una mascota decidieron renunciar al albergue para personas sin hogar. Publica esas cifras en dos lugares, y no coinciden. Las cifras trimestrales de su archivo de datos suman **29**. Con los informes de la propia Ciudad, suman **43**. Encontré la diferencia al comparar uno con otro, fila por fila ([Hallazgo 4](docs/findings/FINDING_04_data_integrity.md), en inglés).
 
 Ese es el trabajo aquí. Leer lo que dice el registro. Compararlo con su fuente. Escribir lo que no puede decirnos. Y cuidar a las personas en todo momento.
 
