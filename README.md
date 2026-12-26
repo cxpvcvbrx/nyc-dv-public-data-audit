@@ -14,7 +14,7 @@
 > - If you see anything here that could reveal a person or a confidential location, please tell us privately, as described in [`SECURITY.md`](SECURITY.md). Do not post it publicly.
 
 ## At a glance
-The City counts households with a pet that chose to go without homeless shelter. It publishes that number in two places, and they don't match. Its data file adds up to **29**. With the City's own reports, it is **43**. I found the gap by checking one against the other, row by row ([Finding 4](docs/findings/FINDING_04_data_integrity.md)).
+The City counts how many shelter applicants with a pet chose to go without homeless shelter. It publishes those counts in two places, and they don't match. The quarterly counts in its data file add up to **29**. With the City's own reports, they add up to **43**. I found the gap by checking one against the other, row by row ([Finding 4](docs/findings/FINDING_04_data_integrity.md)).
 
 That is the work here. Read what the record says. Test it against its source. Write down what it can't tell us. And keep people safe the whole way through.
 
@@ -140,7 +140,7 @@ script's usage notes).
    *"based on the intake center location."* Do not map it as client geography. This project does not
    publish a borough map of this dataset.
 3. **Every total here is a floor.** On December 26, 2026, the City's file had fifteen quarterly rows.
-   Eleven have been checked against a PDF. No PDF has been located for the four newest.
+   Eleven have been checked against a PDF. The four newest have not been checked yet.
 
 ## Privacy & Safety First
 Survivor safety comes before analytical convenience. Every design decision follows from that.
@@ -249,7 +249,7 @@ I use AI as a fast pair of hands, not as the decision-maker. My workflow:
 - **This project measures records, not need.** Everything here begins after a person has already applied for shelter. Anyone deterred earlier — by a pet policy, a waitlist, or anything else — is outside every dataset used here, by construction. See [Finding 6](docs/findings/FINDING_06_textual_reading.md) §3.1.
 
 ## Open work
-- Locate the four Local Law 97 quarterly reports not yet found (Finding 4 §7 — the highest-value open task).
+- Compare the four newest Local Law 97 quarters with their reports (Finding 4 §7 — the highest-value open task).
 - New York State layer: OPDV and OCFS reporting requirements, unexamined so far.
 - Private philanthropic funding of pet-inclusive DV sheltering, not yet documented here.
 - Co-occurring conditions: DV rarely presents alone, and no dataset used here disaggregates it.
@@ -300,7 +300,7 @@ completa está en curso y aparece en la lista de trabajo pendiente.
 
 ### En pocas palabras
 
-La Ciudad cuenta los hogares con mascota que decidieron renunciar al albergue para personas sin hogar. Publica esa cifra en dos lugares, y no coinciden. Su archivo de datos suma **29**. Con los informes de la propia Ciudad, son **43**. Encontré la diferencia al comparar uno con otro, fila por fila ([Hallazgo 4](docs/findings/FINDING_04_data_integrity.md), en inglés).
+La Ciudad cuenta cuántas solicitudes de albergue con mascota terminaron en la decisión de renunciar al albergue para personas sin hogar. Publica esas cifras en dos lugares, y no coinciden. Las cifras trimestrales de su archivo de datos suman **29**. Con los informes de la propia Ciudad, suman **43**. Encontré la diferencia al comparar uno con otro, fila por fila ([Hallazgo 4](docs/findings/FINDING_04_data_integrity.md), en inglés).
 
 Ese es el trabajo aquí. Leer lo que dice el registro. Compararlo con su fuente. Escribir lo que no puede decirnos. Y cuidar a las personas en todo momento.
 
@@ -353,8 +353,8 @@ trimestres que se verificaron como faltantes, el mínimo es **43**.
    debe usarse como geografía de las personas atendidas. Este proyecto no publica ningún mapa por
    condado de este conjunto de datos.
 3. **Todas las cifras aquí son mínimos.** El 26 de diciembre de 2026, el archivo de la Ciudad tenía
-   quince filas trimestrales. Once se verificaron contra un PDF. No se ha encontrado el PDF de las cuatro
-   más recientes.
+   quince filas trimestrales. Once se verificaron contra un PDF. Las cuatro más recientes
+   todavía no se han verificado.
 
 ### Privacidad y seguridad ante todo
 
@@ -422,7 +422,7 @@ Uso la inteligencia artificial como un par de manos rápidas, no como quien toma
 
 ### Trabajo pendiente
 
-- Encontrar los cuatro informes trimestrales que todavía no se han localizado
+- Comparar los cuatro trimestres más recientes con sus informes
   (la tarea abierta de mayor valor).
 - El nivel estatal de Nueva York: los requisitos de reporte de OPDV y OCFS, aún sin examinar.
 - El financiamiento filantrópico privado de los albergues que aceptan mascotas, que todavía no está
