@@ -170,6 +170,18 @@ Reading the published series through the text:
 
 Every one of those figures is the City's own, produced by an instrument the Council designed.
 
+> **Update, 2026-12-26.** The figures above cover October 2022 through December 2025. The City's file now runs through
+> June 2026. With the two newest quarters, the counts are:
+>
+> - **157** households reported a pet.
+> - **130** of them (83%) said they would have entered with it if allowed.
+> - **43** chose to forego shelter, the same as before (Finding 4 §3.1).
+>
+> One statement above no longer holds for the file. In early 2026 (January to March), the file records a small number
+> (under 5) of pets surrendered to an animal shelter. That is the first in any quarterly entry, and it has not been
+> compared with the City's report. The file still records no foster care or non-profit placements in any quarter. These
+> numbers count the people the City recorded, not everyone affected.
+
 > **Correction, 2026-09-29.** An earlier version of this section stated that 30 animals were
 > surrendered to animal shelters. That was an error: 30 is the count of pets *placed with family* in
 > the 2022 annual row, which was read from the wrong column. Quarterly surrenders are zero. The

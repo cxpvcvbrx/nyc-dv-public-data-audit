@@ -105,7 +105,7 @@ Findings 4 and 7 have reproduction scripts; the others list their sources and me
 | [1](docs/findings/FINDING_01_statutory_scope.md) | The City's pet-in-shelter reporting law reaches homeless shelters only. It does not reach domestic violence shelters. | Statutory text, NYC Admin. Code §§ 21-301, 21-327 |
 | [2](docs/findings/FINDING_02_federal_funding.md) | A dedicated federal grant program for pet-inclusive DV shelter has existed since 2018. Cities are eligible to apply. A NYC nonprofit has won one. | 34 U.S.C. § 20127; OVC solicitations and award records |
 | [3](docs/findings/FINDING_03_contract_record.md) | City contract titles name animal work in about 80 awards, and none of the awards counted is in social services ([how they were counted](docs/findings/FINDING_03_contract_record.md)). | City Record contract awards, 53,447 rows |
-| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports. Two quarters are missing from it.** | Ten DHS quarterly PDFs vs. NYC Open Data `5nux-zfmw`; eleven quarters checked |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports. Two quarters are missing from it.** | Eleven DHS quarterly PDFs vs. NYC Open Data `5nux-zfmw`; twelve quarters checked |
 | [6](docs/findings/FINDING_06_textual_reading.md) | The statute records no City action, has no value for a pet staying with its household, and never asks why separation occurred. | Local Law 97 of 2021, enacted text |
 | [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | From 2020 to 2023, boroughs with more domestic incident reports also tended to have more 311 animal-abuse reports, mostly because of borough size. The Bronx has the lowest ratio of animal-abuse reports to domestic incident reports. The data shows the difference, not its cause. | ENDGBV fact sheet data, 311 and NYPD tables published here; `scripts/compare_dv_pet.py` |
 
@@ -142,7 +142,7 @@ script's usage notes).
    *"based on the intake center location."* Do not map it as client geography. This project does not
    publish a borough map of this dataset.
 3. **Every total here is a floor.** On December 26, 2026, the City's file had fifteen quarterly rows.
-   Eleven have been checked against a PDF. The four newest have not been checked yet.
+   Twelve have been checked against a PDF. The three newest have not been checked yet.
 
 ## Privacy & Safety First
 Survivor safety comes before analytical convenience. Every design decision follows from that.
@@ -251,7 +251,7 @@ I use AI as a fast pair of hands, not as the decision-maker. My workflow:
 - **This project measures records, not need.** Everything here begins after a person has already applied for shelter. Anyone deterred earlier — by a pet policy, a waitlist, or anything else — is outside every dataset used here, by construction. See [Finding 6](docs/findings/FINDING_06_textual_reading.md) §3.1.
 
 ## Open work
-- Compare the four newest Local Law 97 quarters with their reports (Finding 4 §7 — the highest-value open task).
+- Compare the three newest Local Law 97 quarters with their reports (Finding 4 §7 — the highest-value open task).
 - New York State layer: OPDV and OCFS reporting requirements, unexamined so far.
 - Private philanthropic funding of pet-inclusive DV sheltering, not yet documented here.
 - Co-occurring conditions: DV rarely presents alone, and no dataset used here disaggregates it.
@@ -332,7 +332,7 @@ Solo contamos. Nunca mostramos quién es nadie ni dónde vive. No adivinamos por
 | [1](docs/findings/FINDING_01_statutory_scope.md) | La ley municipal que exige informar sobre mascotas en albergues abarca únicamente los albergues para personas sin hogar. No abarca los albergues para sobrevivientes de violencia doméstica. | Texto legal, Código Administrativo de NYC §§ 21-301, 21-327 |
 | [2](docs/findings/FINDING_02_federal_funding.md) | Desde 2018 existe un programa federal de subvenciones dedicado específicamente a albergues para sobrevivientes con mascotas. Las ciudades pueden solicitar sus subvenciones. Una organización sin fines de lucro de Nueva York ya recibió una de ellas. | 34 U.S.C. § 20127; convocatorias y registros de adjudicación de la OVC |
 | [3](docs/findings/FINDING_03_contract_record.md) | La Ciudad detalla trabajo relacionado con animales en los títulos de unos 80 contratos, y ninguno de los contados es de servicios sociales ([cómo se contaron](docs/findings/FINDING_03_contract_record.md), en inglés). | Registro de contratos del City Record, 53,447 filas |
-| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF que la propia Ciudad publica. Faltan dos trimestres.** | Diez informes trimestrales del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron once trimestres |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF que la propia Ciudad publica. Faltan dos trimestres.** | Once informes trimestrales del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron doce trimestres |
 | [6](docs/findings/FINDING_06_textual_reading.md) | La ley no registra ninguna acción de la Ciudad, no tiene ninguna opción para que la mascota permanezca con su familia, y nunca pregunta por qué ocurrió la separación. | Ley Local 97 de 2021, texto promulgado |
 | [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | De 2020 a 2023, los condados con más informes de incidentes domésticos también tendían a tener más denuncias de maltrato animal al 311, sobre todo por el tamaño de cada condado. El Bronx tiene la razón más baja entre denuncias de maltrato animal e informes de incidentes domésticos. Los datos muestran la diferencia, no su causa. | Datos de ENDGBV y tablas del 311 y de la policía (NYPD) publicadas aquí; `scripts/compare_dv_pet.py` |
 
@@ -357,7 +357,7 @@ trimestres que se verificaron como faltantes, el mínimo es **43**.
    debe usarse como geografía de las personas atendidas. Este proyecto no publica ningún mapa por
    condado de este conjunto de datos.
 3. **Todas las cifras aquí son mínimos.** El 26 de diciembre de 2026, el archivo de la Ciudad tenía
-   quince filas trimestrales. Once se verificaron contra un PDF. Las cuatro más recientes
+   quince filas trimestrales. Doce se verificaron contra un PDF. Las tres más recientes
    todavía no se han verificado.
 
 ### Privacidad y seguridad ante todo
@@ -426,7 +426,7 @@ Uso la inteligencia artificial como un par de manos rápidas, no como quien toma
 
 ### Trabajo pendiente
 
-- Comparar los cuatro trimestres más recientes con sus informes
+- Comparar los tres trimestres más recientes con sus informes
   (la tarea abierta de mayor valor).
 - El nivel estatal de Nueva York: los requisitos de reporte de OPDV y OCFS, aún sin examinar.
 - El financiamiento filantrópico privado de los albergues que aceptan mascotas, que todavía no está

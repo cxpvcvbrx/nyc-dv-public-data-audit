@@ -3,7 +3,7 @@
 > This work is offered in memory and in respect of people harmed by domestic violence. See the [acknowledgment and disclaimer](../../README.md).
 
 **Evidence tier:** Record (two official City publications, compared directly)
-**Sources:** Ten DHS quarterly PDF reports issued under Local Law 97 of 2021, and the NYC Open Data
+**Sources:** Eleven DHS quarterly PDF reports issued under Local Law 97 of 2021, and the NYC Open Data
 extract `5nux-zfmw` retrieved 2026-09-29
 **Date:** 2026-09-29 · **Revised:** 2026-09-30, coverage extended from 5 to 9 verified quarters; 2026-11-03, coverage extended from 9 to 11 after hand verification of the combined first report
 
@@ -11,9 +11,10 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > has `2026 Qtr 3` (January–March 2026) and `2026 Qtr 4` (April–June 2026). The four fiscal year 2026
 > reports were not at the web addresses the earlier reports use. Search results show newer reports on another City
 > website, the Government Publications Portal. This project calls those reports **hard to find**, and §4.2 says exactly
-> what that means. None of the four has been opened or compared yet. Neither new row adds to the count of households
+> what that means. The owner has since opened the FY26 Q1 report, and it matches the file (§4.3). The
+> other three have not been compared yet. That brings the total to twelve of the file's fifteen quarterly rows checked. Neither new row adds to the count of households
 > choosing to forego shelter, so the file's quarterly total is still 29 and the reconciled figure is still 43. The
-> other totals below describe the thirteen quarterly rows in the 2026-09-29 extract.
+> other totals below describe the thirteen quarterly rows in the 2026-09-29 extract; §3.1 gives them for all fifteen.
 
 > **On method.** This finding compares two documents the City published. It does not assert a cause,
 > and it does not assert which of the two is correct — only that they disagree, and by how much.
@@ -49,6 +50,18 @@ extract `5nux-zfmw` retrieved 2026-09-29
 
 ---
 
+### 1.1 A small number on paper is not a small number of people
+
+> These are the people the City recorded, not everyone this happened to. A small number here means few were
+> counted. It does not mean few were affected.
+
+The reports count only applicants who came to a homeless-shelter intake center and reported a pet on the City's
+questionnaire. They cannot show people who never applied because they expected a pet to be turned away, people
+who had a pet and did not report it, or people who entered a domestic violence shelter, which this report does not
+cover ([Finding 1](FINDING_01_statutory_scope.md)). How many people that is cannot be known from this record.
+
+---
+
 ## 2. The comparison, row by row
 
 Each PDF was compared with the Open Data file on three fields (the reproduction script matches on the first two).
@@ -67,12 +80,12 @@ Counts from 1 to 4 are shown as "<5" (rule F).
 | `2025 Qtr 4` | Apr–Jun 2025 | FY25 Q4 | 12,727 = 12,727 | 10 = 10 | <5 = <5 | ✓ |
 | `2023 Qtr 2` | Oct–Dec 2022 | combined first report | 15,371 = 15,371 | <5 = <5 | <5 = <5 | ✓ |
 | `2023 Qtr 3` | Jan–Mar 2023 | combined first report | 15,974 = 15,974 | 6 = 6 | <5 = <5 | ✓ |
-| `2026 Qtr 1` | Jul–Sep 2025 | **no PDF located** | 12,062 | 16 | <5 | — |
+| `2026 Qtr 1` | Jul–Sep 2025 | FY26 Q1 (added 2026-12-26) | 12,062 = 12,062 | 16 = 16 | <5 = <5 | ✓ |
 | `2026 Qtr 2` | Oct–Dec 2025 | **no PDF located** | 12,118 | 17 | <5 | — |
 
 † The PDF cell is blank, not zero. A blank is not counted as a mismatch.
 
-**Eight of the eleven checked rows have no conflicting figure**: six match on all three fields in this table, and
+**Nine of the twelve checked rows have no conflicting figure**: seven match on all three fields in this table, and
 two match on the two fields the PDF fills in. The two
 combined-report rows carry the borough-column exception in §5.3. The file is not generally unreliable.
 On these three fields, the failure is confined to three consecutive rows in fiscal year 2024.
@@ -138,6 +151,23 @@ four rows, matching Finding 6 §4. Updated 2026-11-03 to two, in both findings, 
 recorded in §5. The reconciled figures above do not change, because the combined-report rows match the file
 on these fields.*
 
+### 3.1 The same totals with the two newest quarters (added 2026-12-26)
+
+The City's file now has fifteen quarterly rows, October 2022 through June 2026. The new rows are `2026 Qtr 3` (10,663
+applicants, 19 with a pet) and `2026 Qtr 4` (10,561 applicants, 12 with a pet). Neither records anyone choosing to
+forego shelter.
+
+| Measure | As published | Reconciled | Change |
+|---|---|---|---|
+| Households reporting a pet | 145 | **157** | +12 |
+| **Chose to forego shelter** | **29** | **43** | **+14** |
+| Would have entered shelter with pet if allowed | 120 | **130** | +10 |
+| Total applicants | 189,884 | **190,459** | +575 |
+
+The differences are the same as in the table above, because they come from the same three rows. Three of the fifteen
+rows (`2026 Qtr 2`, `2026 Qtr 3` and `2026 Qtr 4`) have not been compared with a report. They are included here as the
+City published them. These totals count the people the City recorded, not everyone affected (§1.1).
+
 ---
 
 ## 4. Two quarters in the file have no published report
@@ -181,8 +211,9 @@ What was checked on 2026-12-26:
   or note pointing to the Government Publications Portal.
 - Search results show at least three newer reports on that portal: [FY26 Q1](https://a860-gpp.nyc.gov/concern/nyc_government_publications/6m311v28x?locale=en)
   (July–September 2025), FY26 Q2 (October–December 2025) and FY27 Q1 (July–September 2026).
+- The owner opened the portal by hand and downloaded the FY26 Q1 report (§4.3).
 - FY26 Q3 and FY26 Q4 did not appear in those results. The portal refused an automated visit, so it was not
-  searched directly and no report on it was opened.
+  searched directly.
 
 What the phrase does not mean:
 
@@ -191,6 +222,17 @@ What the phrase does not mean:
 
 This section updates the "not located" statements in §2, §4 and §4.1, which describe what was checked by 2026-09-30.
 It is not a finding of non-compliance, and it is not legal advice.
+
+### 4.3 The FY26 Q1 report matches the file (added 2026-12-26)
+
+The owner downloaded the July–September 2025 report from the Government Publications Portal and compared it with the
+City's file as read the same day. **All 15 figures printed in the report match `2026 Qtr 1`.** Five cells in the
+report are blank (Brooklyn, Manhattan, foster care provider, nonprofit provider, animal shelter). The file shows 0 for
+each. The report does not say whether a blank means zero or missing.
+
+This adds one checked row and changes no total: the file still shows 29, and the reconciled figure is still 43.
+Three rows have not been compared with a report: `2026 Qtr 2`, `2026 Qtr 3` and `2026 Qtr 4`. The statements in §1, §3, §4 and §7
+that count eleven checked rows, or say this report was not located, describe what was known by 2026-11-03.
 
 ---
 
@@ -340,6 +382,21 @@ The reason it matters is that the dropped rows are not random. The missing quart
 **second-largest quarterly forego count in the series**, and the variable it moves by 48% is the one any
 policy argument would cite.
 
+### 7.1 Asking the City to correct it
+
+**Status: sent by email on 2026-12-26. No reply yet.** This section will be updated when the City replies.
+
+The owner sent a request to the NYC Open Data team, addressed to the Department of Homeless Services, which owns the
+data. It asks the City to:
+
+1. Say which figures are right for the three quarters in §2, and correct the file with a note or explain the difference.
+2. Say whether a blank in a report means zero or missing.
+3. Check every field in those rows, including the count of people who had a pet.
+4. List the newer reports on the DHS reports page, or link to where they are (§4.2).
+
+The request links to each row and report, so the City can check the same evidence. It does not say what caused the
+difference. A reply will be recorded here whichever publication turns out to be right.
+
 ---
 
 ## 8. Why this finding matters most
@@ -368,6 +425,7 @@ legislation at all.
 - [Combined first report](https://www.nyc.gov/assets/hra/downloads/pdf/news/LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) — 2/1/22–9/30/22, 10/1/22–12/31/22, 1/1/23–3/31/23
 - [FY23 Q4](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY23Q4-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · [FY24 Q1](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY24Q1-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · [FY24 Q2](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY24Q2-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · FY24 Q3 · FY24 Q4
 - FY25 Q1 · FY25 Q2 · [FY25 Q3](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY25Q3-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf) · [FY25 Q4](https://www.nyc.gov/assets/hra/downloads/pdf/news/FY25Q4-LL-97-of-2021-Quarterly-Report-on-Pets-Whose-Owners-Enter-Homeless-Shelters.pdf)
+- [FY26 Q1](https://a860-gpp.nyc.gov/concern/nyc_government_publications/6m311v28x?locale=en), Government Publications Portal, opened by the owner 2026-12-26. Courtesy of the Municipal Library, City of New York
 - `FY26Q1` and `FY26Q2` at the same pattern: **HTTP 404** when checked (on or before 2026-09-30; exact date to confirm)
 
 **Machine-readable extract**
