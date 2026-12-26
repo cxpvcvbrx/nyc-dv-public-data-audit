@@ -16,6 +16,8 @@
 ## At a glance
 The City counts how many shelter applicants with a pet chose to go without homeless shelter. It publishes those counts in two places, and they don't match. The quarterly counts in its data file add up to **29**. With the City's own reports, they add up to **43**. I found the gap by checking one against the other, row by row ([Finding 4](docs/findings/FINDING_04_data_integrity.md)).
 
+The newer reports are also **hard to find**. That means they are public, but the page where people would look for them doesn't list them or say where they are. It doesn't mean they are missing, or that anyone hid them.
+
 That is the work here. Read what the record says. Test it against its source. Write down what it can't tell us. And keep people safe the whole way through.
 
 - **See the numbers:** [public data dashboard](docs/dashboard/index.html), in English and Spanish. Download the file and open it in your browser.
@@ -301,6 +303,8 @@ completa está en curso y aparece en la lista de trabajo pendiente.
 ### En pocas palabras
 
 La Ciudad cuenta cuántas personas que solicitaron albergue con una mascota decidieron renunciar al albergue para personas sin hogar. Publica esas cifras en dos lugares, y no coinciden. Las cifras trimestrales de su archivo de datos suman **29**. Con los informes de la propia Ciudad, suman **43**. Encontré la diferencia al comparar uno con otro, fila por fila ([Hallazgo 4](docs/findings/FINDING_04_data_integrity.md), en inglés).
+
+Los informes más nuevos también son **difíciles de encontrar**. Eso significa que son públicos, pero la página donde la gente los buscaría no los incluye ni dice dónde están. No significa que falten, ni que alguien los haya escondido.
 
 Ese es el trabajo aquí. Leer lo que dice el registro. Compararlo con su fuente. Escribir lo que no puede decirnos. Y cuidar a las personas en todo momento.
 

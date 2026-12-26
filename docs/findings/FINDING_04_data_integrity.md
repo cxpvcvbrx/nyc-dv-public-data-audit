@@ -9,9 +9,9 @@ extract `5nux-zfmw` retrieved 2026-09-29
 
 > **Update, 2026-12-26.** The live file was read again. The three rows in §2 are unchanged. The file now also
 > has `2026 Qtr 3` (January–March 2026) and `2026 Qtr 4` (April–June 2026). The four fiscal year 2026
-> reports were not at the web addresses the earlier reports use. A search shows that the City's Government
-> Publications Portal (a860-gpp.nyc.gov) lists the FY26 Q1 report, so at least one is published there. None of the
-> four has been opened or compared yet. Neither new row adds to the count of households
+> reports were not at the web addresses the earlier reports use. Search results show newer reports on another City
+> website, the Government Publications Portal. This project calls those reports **hard to find**, and §4.2 says exactly
+> what that means. None of the four has been opened or compared yet. Neither new row adds to the count of households
 > choosing to forego shelter, so the file's quarterly total is still 29 and the reconciled figure is still 43. The
 > other totals below describe the thirteen quarterly rows in the 2026-09-29 extract.
 
@@ -169,6 +169,29 @@ located in the file or at the URL pattern. The report for **April–June 2026** 
 mid-October 2026. Last checked 2026-09-30; both may have been posted since. This is an observation about what this project could locate, not a finding of
 non-compliance, and it is not legal advice.
 
+### 4.2 What "hard to find" means here (added 2026-12-26)
+
+**"Hard to find" means the reports are public, but the page where people would look for them doesn't list them
+or say where they are.**
+
+What was checked on 2026-12-26:
+
+- The Department of Homeless Services [Stats & Reports page](https://www.nyc.gov/site/dhs/about/stats-and-reports.page)
+  lists the Local Law 97 pet reports through FY25 Q4 (April–June 2025). It lists none after that, and it has no link
+  or note pointing to the Government Publications Portal.
+- Search results show at least three newer reports on that portal: [FY26 Q1](https://a860-gpp.nyc.gov/concern/nyc_government_publications/6m311v28x?locale=en)
+  (July–September 2025), FY26 Q2 (October–December 2025) and FY27 Q1 (July–September 2026).
+- FY26 Q3 and FY26 Q4 did not appear in those results. The portal refused an automated visit, so it was not
+  searched directly and no report on it was opened.
+
+What the phrase does not mean:
+
+- **Not "missing."** At least three of the newer reports are listed on the portal. The other two may be there too.
+- **Not "hidden."** That word would suggest a purpose. The record shows where the reports are listed, not why.
+
+This section updates the "not located" statements in §2, §4 and §4.1, which describe what was checked by 2026-09-30.
+It is not a finding of non-compliance, and it is not legal advice.
+
 ---
 
 ## 5. The first report, and a number that appears nowhere in the data
@@ -303,8 +326,8 @@ Only DHS can say which publication is authoritative. The questions are narrow an
 | Which publication governs where they disagree — the PDF or the Open Data extract? | DHS / DSS |
 | Where are the October–December 2023 and January–March 2024 figures in the Open Data file? | DHS / DSS or the Open Data publisher |
 | Why does `2024 Qtr 4` report 11,874 applicants when its PDF reports 12,274? | DHS / DSS |
-| Are the FY26 Q1 and FY26 Q2 reports posted anywhere? | DHS / DSS |
-| When will the January–March and April–June 2026 reports be posted? | DHS / DSS |
+| Can the DHS reports page list the FY26 and later reports, or link to the portal that has them (§4.2)? | DHS / DSS |
+| Where are the January–March and April–June 2026 reports posted? | DHS / DSS |
 | Will the file be corrected and re-published? | NYC Open Data, per the Open Data Law's data-quality provisions |
 | Which borough split is correct for `2023 Qtr 2` and `2023 Qtr 3`, where the City's two publications of the same quarter disagree (§5.3)? | DHS / DSS |
 | Does the combined-report comparison in §5 hold against the 2026-09-29 extract cited here, not only the 2026-03-16 snapshot? | **Re-run the comparison — open task** |
