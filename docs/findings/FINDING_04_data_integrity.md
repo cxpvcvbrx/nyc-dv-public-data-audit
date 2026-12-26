@@ -382,6 +382,22 @@ The reason it matters is that the dropped rows are not random. The missing quart
 **second-largest quarterly forego count in the series**, and the variable it moves by 48% is the one any
 policy argument would cite.
 
+### 7.1 Asking the City to correct it
+
+**Status on 2026-12-26: written, not yet sent.** This section will be updated when the request is sent and when the
+City replies.
+
+The owner has written a request to the NYC Open Data team and the Department of Homeless Services, which owns the
+data. It asks the City to:
+
+1. Say which figures are right for the three quarters in §2, and correct the file with a note or explain the difference.
+2. Say whether a blank in a report means zero or missing.
+3. Check every field in those rows, including the count of people who had a pet.
+4. List the newer reports on the DHS reports page, or link to where they are (§4.2).
+
+The request links to each row and report, so the City can check the same evidence. It does not say what caused the
+difference. A reply will be recorded here whichever publication turns out to be right.
+
 ---
 
 ## 8. Why this finding matters most
