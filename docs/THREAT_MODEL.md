@@ -21,8 +21,8 @@ Related: [claims standard and security model](CLAIMS_STANDARD_and_SECURITY.md) (
 The person most likely to misuse this kind of data is not a hacker looking for millions of records. It is an
 abusive partner or family member looking for **one person** they already know a lot about. They do not need a
 name; they need one more clue, such as a borough, a program, or a pet, to confirm a guess. So the main danger is
-**combining** harmless public facts. The rules in this project (hide small counts, no addresses, no site names,
-borough-level only for shelters) are built against that.
+**combining** public facts that look harmless. The rules in this project (hide small counts, no addresses, no site names,
+borough-level only for shelters) are built to lower that risk.
 
 ## 2. Adversary profile (summary)
 

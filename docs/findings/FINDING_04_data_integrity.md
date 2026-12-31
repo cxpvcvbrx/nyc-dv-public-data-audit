@@ -3,9 +3,9 @@
 > This work is offered in memory and in respect of people harmed by domestic violence. See the [acknowledgment and disclaimer](../../README.md).
 
 **Evidence tier:** Record (two official City publications, compared directly)
-**Sources:** Eleven DHS quarterly PDF reports issued under Local Law 97 of 2021, and the NYC Open Data
+**Sources:** Eleven DHS PDF reports, covering twelve quarters, issued under Local Law 97 of 2021, and the NYC Open Data
 extract `5nux-zfmw` retrieved 2026-09-29
-**Date:** 2026-09-29 · **Revised:** 2026-09-30, coverage extended from 5 to 9 verified quarters; 2026-11-03, coverage extended from 9 to 11 after hand verification of the combined first report
+**Date:** 2026-09-29 · **Revised:** 2026-09-30, coverage extended from 5 to 9 verified quarters; 2026-11-03, coverage extended from 9 to 11 after hand verification of the combined first report; 2026-12-31, wording corrected (note below)
 
 > **Update, 2026-12-26.** The live file was read again. The three rows in §2 are unchanged. The file now also
 > has `2026 Qtr 3` (January–March 2026) and `2026 Qtr 4` (April–June 2026). The four fiscal year 2026
@@ -15,6 +15,12 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > other three have not been compared yet. That brings the total to twelve of the file's fifteen quarterly rows checked. Neither new row adds to the count of households
 > choosing to forego shelter, so the file's quarterly total is still 29 and the reconciled figure is still 43. The
 > other totals below describe the thirteen quarterly rows in the 2026-09-29 extract; §3.1 gives them for all fifteen.
+
+> **Correction of wording, 2026-12-31.** Earlier versions said two quarters were "missing from the file". That was not
+> precise. The file **has rows labeled** for both quarters. What does not appear, in those rows or any others, is the set of
+> **figures the City's PDF reports give** for them. Earlier versions also described the repeated figures as a "copied" or
+> "dropped" row. The record shows that figures repeat; it does not show how that happened. "Floor" is now "reconciled
+> count", because unchecked rows could move the total either way. No figure or total changed.
 
 > **On method.** This finding compares two documents the City published. It does not assert a cause,
 > and it does not assert which of the two is correct — only that they disagree, and by how much.
@@ -29,23 +35,23 @@ extract `5nux-zfmw` retrieved 2026-09-29
 > New York City publishes its Local Law 97 pet-in-shelter data twice: as quarterly PDF reports on
 > `nyc.gov`, and as a machine-readable file on NYC Open Data.
 >
-> **Eleven of the thirteen quarterly rows can now be checked against a published PDF. Six match
+> **Twelve of the file's fifteen quarterly rows have been checked against a published PDF. Seven match
 > on all three fields compared. Two more match except that the PDF leaves the forego-shelter cell blank. Three do not — and they are consecutive.** **Three of the four fiscal year 2024 quarters**
 > (October 2023 through June 2024) disagree with the City's own reports.
 >
-> **Two quarters are missing from the machine-readable file altogether.** October–December 2023 and
-> January–March 2024 both have published PDFs; neither quarter's figures appear anywhere in the data
-> file.
+> **For two of those quarters, the reported figures appear nowhere in the file.** The file has rows labeled for
+> October–December 2023 and January–March 2024, so the quarterly records exist. But the applicant and pet counts in the
+> City's PDFs for those quarters do not match those rows, or any other row.
 >
 > The variable this affects most is the one the entire policy question rests on. The published file
 > reports **29** households that chose to forego shelter in its quarterly rows (October 2022 on; a separate row for 2022 reports 26 more). Reconciled against the City's own PDFs, the
 > figure is **43**.
 >
-> **About a third of the households recorded in the quarterly reports as choosing to forego shelter are missing from the file
-> a researcher, a journalist, or a Council staffer would actually download.** The data does not record
+> **Fourteen of those 43 households, about a third, are not reflected in the quarterly rows of the file
+> a researcher, a journalist, or a Council staffer would download.** The data does not record
 > why a household chose to forego shelter, or where it went.
 >
-> The defect is **localized, not general.** That is what makes it correctable, and it is why this
+> The mismatch is **localized, not general.** That should make it easier to check, and it is why this
 > finding is stated as a data-quality problem rather than as a reason to distrust the series.
 
 ---
@@ -88,23 +94,26 @@ Counts from 1 to 4 are shown as "<5" (rule F).
 **Nine of the twelve checked rows have no conflicting figure**: seven match on all three fields in this table, and
 two match on the two fields the PDF fills in. The two
 combined-report rows carry the borough-column exception in §5.3. The file is not generally unreliable.
-On these three fields, the failure is confined to three consecutive rows in fiscal year 2024.
+On these three fields, the mismatches are confined to three consecutive rows in fiscal year 2024.
 
-### 2.1 What is in the three bad rows
+### 2.1 What is in the three rows that do not match
 
-The data file's FY2024 block appears to carry the **FY24 Q4 record, duplicated**, while the true
-FY24 Q2 and FY24 Q3 records are absent:
+All three rows are present in the file. The figures inside them differ from the PDF for the same period. In
+two rows, they match the PDF for a **different** period:
 
 | Open Data row | What the PDF for that period says | What the row actually contains |
 |---|---|---|
-| `2024 Qtr 2` | 13,526 applicants, fewer than 5 pet households | the FY24 Q4 record (12,274 applicants, fewer than 5 pet households, and the same species and placement fields) |
-| `2024 Qtr 3` | 10,824 applicants, **17** pet households, **14 foregoing shelter**, 8.57 avg days | the FY25 Q1 record (11,901 applicants, fewer than 5 pet households) |
-| `2024 Qtr 4` | 12,274 applicants, fewer than 5 pet households | the same pet figures, but applicants **11,874**, which matches no published report |
+| `2024 Qtr 2` | 13,526 applicants, fewer than 5 pet households | figures that match the FY24 Q4 report (12,274 applicants, fewer than 5 pet households, and the same species and placement fields) |
+| `2024 Qtr 3` | 10,824 applicants, **17** pet households, **14 foregoing shelter**, 8.57 avg days | figures that match the FY25 Q1 report (11,901 applicants, fewer than 5 pet households) |
+| `2024 Qtr 4` | 12,274 applicants, fewer than 5 pet households | the same pet figures, but applicants **11,874**, which matches none of the reports checked |
 
 `2024 Qtr 2` and `2024 Qtr 4` are identical on **every** data field — species, boroughs, placements,
 forego counts — and differ only in applicant count. `2024 Qtr 3` and `2025 Qtr 1` are identical
-including applicant count. Two quarters of independent human experience cannot coincide in every
-respect. This is consistent with a copied row; only DHS can confirm it.
+including applicant count.
+
+**What this does not show.** Matching figures are an observation, not an explanation. Many of these cells are zero or
+under 5, so some agreement between quarters could happen by chance. This project has not established why the figures
+repeat, or at what step. Only DHS or the Open Data publisher can say.
 
 ### 2.2 The consequential one
 
@@ -122,8 +131,8 @@ For January through March 2024 it reports:
 | Placement | family 12; friend and other fewer than 5 each |
 
 Searching the Open Data file for `Total Applicants = 10,824` returns **zero rows**. Searching for a
-2024-labelled row with `Had Pet = 17` returns **zero rows**. This quarter is not filed under a
-different label. It is not in the file.
+2024-labelled row with `Had Pet = 17` returns **zero rows**. The file does have a row labeled for this
+quarter (`2024 Qtr 3`). It is this report's figures that were not found, under that label or any other.
 
 ---
 
@@ -138,14 +147,13 @@ Reconciled means: where a published PDF exists for a row, the PDF's figures repl
 | Would have entered shelter with pet if allowed | 96 | **106** | +10 |
 | Total applicants | 168,660 | **169,235** | +575 |
 
-**The errors run in both directions**, which is consistent with a copied row rather than a systematic
-bias: `2024 Qtr 2` shows more pet households than its PDF (both are under 5), while `2024 Qtr 3`
+**The differences run in both directions:** `2024 Qtr 2` shows more pet households than its PDF (both are under 5), while `2024 Qtr 3`
 shows fewer than 5 against the PDF's 17, and none of the PDF's 14 foregoing households.
 
 The +12 and +10 rest partly on the FY24 Q2 PDF's counts under 5, which rule F keeps out of this document;
 those cells can be traced in the City's PDF (§9) and in the transcription in `scripts/reconcile_ll97.py`.
 
-**These figures remain a floor.** Two quarterly rows cannot yet be checked: `2026 Qtr 1` and `2026 Qtr 2`,
+**These figures are not final.** As of 2026-11-03, two quarterly rows could not be checked (the first has since been checked, §4.3): `2026 Qtr 1` and `2026 Qtr 2`,
 the two most recent, have no published PDF located (§4). *Corrected 2026-10-15 (audit defect D15) to count
 four rows, matching Finding 6 §4. Updated 2026-11-03 to two, in both findings, after the hand verification
 recorded in §5. The reconciled figures above do not change, because the combined-report rows match the file
@@ -231,8 +239,8 @@ report are blank (Brooklyn, Manhattan, foster care provider, nonprofit provider,
 each. The report does not say whether a blank means zero or missing.
 
 This adds one checked row and changes no total: the file still shows 29, and the reconciled figure is still 43.
-Three rows have not been compared with a report: `2026 Qtr 2`, `2026 Qtr 3` and `2026 Qtr 4`. The statements in §1, §3, §4 and §7
-that count eleven checked rows, or say this report was not located, describe what was known by 2026-11-03.
+Three rows have not been compared with a report: `2026 Qtr 2`, `2026 Qtr 3` and `2026 Qtr 4`. The statements in §3 and §4
+that count fewer checked rows, or say this report was not located, describe what was known by 2026-11-03.
 
 ---
 
@@ -354,8 +362,8 @@ Every report in the series carries this footnote, verbatim:
 > discrepancies in the data are attributable to applicant reporting."*
 
 Stated as a matter of record: the report's only declared source of error is the person answering the
-question. **The discrepancies documented in §2 are between two City publications and cannot be
-attributed to applicant reporting.** The applicants answered once.
+question. **The discrepancies documented in §2 are between two City publications of the same quarters.** The footnote
+describes how answers were collected. It does not, by itself, explain why two publications of those answers differ.
 
 ---
 
@@ -374,13 +382,12 @@ Only DHS can say which publication is authoritative. The questions are narrow an
 | Which borough split is correct for `2023 Qtr 2` and `2023 Qtr 3`, where the City's two publications of the same quarter disagree (§5.3)? | DHS / DSS |
 | Does the combined-report comparison in §5 hold against the 2026-09-29 extract cited here, not only the 2026-03-16 snapshot? | **Re-run the comparison — open task** |
 
-**This looks correctable, and naming it is not an accusation.** Publication pipelines
-drop and duplicate rows; that eight of eleven checked rows have no conflicting figure suggests the pipeline works and
-one fiscal year's load did not.
+**This looks correctable, and naming it is not an accusation.** Nine of the twelve checked rows have no conflicting
+figure, and all three mismatches fall in one fiscal year. This project does not know what caused them.
 
-The reason it matters is that the dropped rows are not random. The missing quarter carries the
-**second-largest quarterly forego count in the series**, and the variable it moves by 48% is the one any
-policy argument would cite.
+It matters because of which figures are affected. The January–March 2024 report has the **second-largest quarterly
+forego count among the quarters checked**. Including it raises the total by 48%, and that total is the one a policy
+argument would be likely to cite.
 
 ### 7.1 Asking the City to correct it
 
@@ -409,11 +416,10 @@ This finding establishes something narrower and more immediate: **the number the
 machine-readable quarterly rows is about a third lower than the count of households recorded as choosing to
 forego shelter in the City's own PDF reports.**
 
-Every other finding argues that the measurement is aimed at the wrong place. This one shows that
-where it is aimed, it is not arriving intact.
+The other findings ask what the measurement covers. This one shows that, for three quarters, the City's two
+publications of that measurement do not agree.
 
-It is also the cheapest thing in this project to fix, and the only finding whose remedy requires no
-legislation at all.
+A correction or an explanation from the City could resolve it, and neither would appear to need new legislation.
 
 ---
 
@@ -435,8 +441,9 @@ legislation at all.
 
 **Reproduction** — `scripts/reconcile_ll97.py` reads the Open Data extract (download it first; see the
 script's USAGE) and the PDF figures transcribed in the script. It re-derives the PDF matching (§2), the
-duplicate rows (§2.1), the fiscal labels (§6.1) and the reconciled floors for pet households, forego and
-would-have-entered (§3). The total-applicants line and §5 are not computed by the script. Counts under 5
+rows with repeated figures (§2.1), the fiscal labels (§6.1) and the reconciled counts for pet households, forego,
+would-have-entered and total applicants (§3). It does not include the FY26 Q1 report (§4.3) or compute §5.
+`tests/test_reconcile_ll97.py` checks the arithmetic. Counts under 5
 are printed as "<5".
 
 **Cross-references**

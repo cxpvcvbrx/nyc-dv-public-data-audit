@@ -105,8 +105,8 @@ the same sentence), and **what is not known**. Evidence tiers follow the
 - **Evidence.** Faver and Strand report that over a fourth of 41 pet-owning women who had been abused said concern
   for their pets affected their decision to leave or stay†
   ([J Interpers Violence, 2003](https://doi.org/10.1177/0886260503258028)). In this
-  repository, [Finding 4](findings/FINDING_04_data_integrity.md) records that the City's own homeless-shelter pet
-  data understates households who chose to forgo shelter.
+  repository, [Finding 4](findings/FINDING_04_data_integrity.md) records that the City's homeless-shelter pet
+  data file shows fewer households choosing to forgo shelter than the City's own reports do (29 and 43).
 - **Not known.** How many NYC DV survivors delay leaving because of a pet. Local Law 97 of 2021 does not reach HRA
   DV shelters ([Finding 1](findings/FINDING_01_statutory_scope.md)).
 

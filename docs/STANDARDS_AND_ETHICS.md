@@ -9,8 +9,8 @@ How this project handles public data about domestic violence (DV) services, and 
 ## In plain language
 
 - **Everything here comes from public sources.** No case files, no survivor records, and nothing obtained by logging in, paying, or getting around a website's protections.
-- **Public does not automatically mean safe.** Harmless public records can become dangerous when combined, for example if they help someone work out where a survivor or a confidential shelter is. This project is built to prevent that.
-- **We publish counts, not people.** Numbers are grouped by borough, ZIP code, community district, or precinct, and by year (a few city reports are by quarter). Very small counts (under 5) are hidden because they can point to one household, and a few more are hidden so the small ones cannot be worked out by subtraction.
+- **Public does not automatically mean safe.** Public records that look harmless can become dangerous when combined, for example if they help someone work out where a survivor or a confidential shelter is. This project is built to lower that risk; it cannot remove it.
+- **We publish counts, not people.** Numbers are grouped by borough, ZIP code, community district, or precinct, and by year (a few city reports are by quarter). Very small counts (under 5) are hidden because they can point to one household, and a few more are hidden to make the small ones harder to work out by subtraction.
 - **No addresses, map coordinates, exact times, or names of people are published.** Dates are reduced to the year. The only phone numbers published are public organization hotlines. Shelter locations are treated as confidential even when a public record mentions them.
 - **Public money stays visible.** Contract amounts are published as totals by agency, vendor, category and year, because communities have a right to see how DV services are funded.
 - **Computers do the math; people check it.** Numbers are calculated by code that anyone can read. The AI that explains the data runs on the author's own computer. Cloud AI assistants help with code and writing and only see files already published here. Every result is reviewed by a person.

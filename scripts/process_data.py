@@ -2,8 +2,8 @@
 """
 process_data.py -- Privacy sanitizer for the NYC DV Crisis Infrastructure project.
 
-Reads local raw files from  raw/  (never published) and writes aggregate,
-non-identifying tables to  processed/public/  (the only data folder meant for GitHub).
+Reads local raw files from  raw/  (never published) and writes aggregate
+tables, designed to lower re-identification risk, to  processed/public/  (the only data folder meant for GitHub).
 
 Sanitization rules A-G (full text: docs/SANITIZATION_RULES.md):
   A  Direct identifiers removed: record keys, names, phones, emails, contact fields.

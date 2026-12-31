@@ -124,7 +124,7 @@ The award's stated scope, per the OVC award record, is three-part:
 | | Figure |
 |---|---|
 | Families with pets this **one federal award** projects serving, **per year** | **125** |
-| Households that reported a pet at **DHS shelter intake** across the quarterly Local Law 97 rows, Oct 2022 – Dec 2025 (about three years; reconciled floor, Finding 4 §3) | **126** |
+| Households that reported a pet at **DHS shelter intake** across the quarterly Local Law 97 rows, Oct 2022 – Dec 2025 (about three years; reconciled count, Finding 4 §3) | **126** |
 
 These are **not the same population** and the comparison is not a like-for-like one. The award funds
 domestic violence shelter and transitional housing; the Local Law 97 series counts applicants to the

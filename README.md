@@ -3,7 +3,7 @@
 **Language / Idioma:** English · [Español](#español)
 
 > **In memory, and in respect.**
-> This work exists because people have been hurt and killed by someone close to them, and because families, children and the animals they loved have lost safety, home and each other. We remember them. We will not turn their lives into case studies. This project uses only public counts, grouped so no person or household can be identified.
+> This work exists because people have been hurt and killed by someone close to them, and because families, children and the animals they loved have lost safety, home and each other. We remember them. We will not turn their lives into case studies. This project uses only public counts, grouped to lower the risk that anyone could be identified.
 >
 > We write for survivors, for those in an active situation, for the advocates who stand beside them, and for those who can change the systems around them. Their grief, their courage and their own words belong to them.
 >
@@ -34,7 +34,33 @@ New York City shares a lot of public information about help for domestic violenc
 - Who can use it: families, adults on their own, children?
 - What do public contract and grant records show about pets and DV shelter?
 
-We only count things. We never show who anyone is or where they live. We don't guess why things are the way they are; we show what the public records say.
+We only count things. We don't publish anyone's name or home address. We don't guess why things are the way they are; we show what the public records say.
+
+## Research summary
+*For reviewers, employers and partners who want the short version.*
+
+**Question.** Does New York City's downloadable data on shelter applicants with pets match the reports the City publishes about the same people and dates?
+
+**Answer.** Not for three quarters in a row. [Finding 4](docs/findings/FINDING_04_data_integrity.md) has every row.
+
+| Verified finding | Detail |
+|---|---|
+| **Three mismatches, all in fiscal year 2024** | `2024 Qtr 2`, `Qtr 3` and `Qtr 4` (October 2023 to June 2024) differ from the City's PDF reports. Nine of the twelve quarters checked have no conflicting figure. |
+| **29 becomes 43** | The file's quarterly rows add up to 29 households that chose to forgo shelter. Using the PDF figures for the quarters checked, the count is 43. The whole difference is in one quarter, January to March 2024: the file shows 0 and the report shows 14. |
+| **The rows exist; the reported figures don't appear in them** | The file has a row for every one of these quarters. For `Qtr 2` and `Qtr 3`, the applicant and pet counts in the PDF appear in no row of the file. |
+| **Some rows repeat the same figures** | Two pairs of rows match on every field, one of them apart from the applicant total. The record doesn't show why. |
+
+**Method.** I compared two official City publications of the same data, row by row, on three fields. PDF figures were typed in by hand. A [Python script](scripts/reconcile_ll97.py) redoes the matching and the totals, and [tests](tests/test_reconcile_ll97.py) check its arithmetic. I sent the City a correction request on December 26, 2026 ([status](docs/findings/FINDING_04_data_integrity.md#71-asking-the-city-to-correct-it)).
+
+**What I did.** I set the research questions, the privacy rules and what gets published. I ran the pipeline on the raw data on my own computer, opened a City report by hand that automated tools couldn't reach, and reviewed the results.
+
+**What AI did.** Claude wrote and changed much of the code, tests and text, and helped with research and audits. Google Gemini drafted early versions. A local model explains tables but doesn't produce figures ([full disclosure](#ai-assistance--transparency)).
+
+**Limits.**
+- The comparison shows that two publications disagree. It doesn't show which one is right, or why. Only the City can say.
+- Three newer quarters haven't been compared with a report yet.
+- These counts cover people who applied for homeless shelter and reported a pet. They don't measure everyone affected, and they don't cover the City's domestic violence shelters.
+- The privacy steps lower the risk of identifying someone. They can't remove it ([remaining risk](docs/AGGREGATION_RISK.md#remaining-risk)).
 
 ## What this project is
 
@@ -49,7 +75,7 @@ against what it actually publishes, and documents the difference.
 
 | | |
 |---|---|
-| **Core challenge** | Every input is public and individually harmless. The risk is *aggregation* — joining public facts until they point at one person or one confidential shelter. The pipeline is designed against that, not against any single field. |
+| **Core challenge** | Every input is public, and most look harmless on their own. The risk is *aggregation* — joining public facts until they point at one person or one confidential shelter. The pipeline is designed against that, not against any single field. |
 | **Stack** | Python 3.10+, pandas, requests · Socrata / NYC Open Data API · Ollama (local LLM, offline) · HTML/JavaScript dashboard · Git, GitHub Actions |
 | **Engineering** | Rule-based sanitizer with pre-write guardrails · deny-by-default `.gitignore` allowlist · provenance logging (source, filter, timestamp, row count, checksum per pull) · manual review of every published file · 13 CI checks on every pull request, including a whole-history secret scan and a small-count check on every published file ([`guardrails.yml`](.github/workflows/guardrails.yml)) · reproduction scripts for Findings 4 and 7 |
 | **Governance** | Documented sanitization rules with stated reasons · claims standard with evidence tiers · threat model (who might misuse the data, and how) · logged errors and corrections · bilingual (EN/ES) review of published text |
@@ -105,7 +131,7 @@ Findings 4 and 7 have reproduction scripts; the others list their sources and me
 | [1](docs/findings/FINDING_01_statutory_scope.md) | The City's pet-in-shelter reporting law reaches homeless shelters only. It does not reach domestic violence shelters. | Statutory text, NYC Admin. Code §§ 21-301, 21-327 |
 | [2](docs/findings/FINDING_02_federal_funding.md) | A dedicated federal grant program for pet-inclusive DV shelter has existed since 2018. Cities are eligible to apply. A NYC nonprofit has won one. | 34 U.S.C. § 20127; OVC solicitations and award records |
 | [3](docs/findings/FINDING_03_contract_record.md) | City contract titles name animal work in about 80 awards, and none of the awards counted is in social services ([how they were counted](docs/findings/FINDING_03_contract_record.md)). | City Record contract awards, 53,447 rows |
-| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports. Two quarters are missing from it.** | Eleven DHS quarterly PDFs vs. NYC Open Data `5nux-zfmw`; twelve quarters checked |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **The City's machine-readable file does not match its own published PDF reports in three quarters. For two of them, the reported figures appear in no row of the file.** | Eleven DHS PDF reports vs. NYC Open Data `5nux-zfmw`; twelve quarters checked |
 | [6](docs/findings/FINDING_06_textual_reading.md) | The statute records no City action, has no value for a pet staying with its household, and never asks why separation occurred. | Local Law 97 of 2021, enacted text |
 | [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | From 2020 to 2023, boroughs with more domestic incident reports also tended to have more 311 animal-abuse reports, mostly because of borough size. The Bronx has the lowest ratio of animal-abuse reports to domestic incident reports. The data shows the difference, not its cause. | ENDGBV fact sheet data, 311 and NYPD tables published here; `scripts/compare_dv_pet.py` |
 
@@ -126,11 +152,12 @@ Supporting analysis: [policy analysis](docs/findings/POLICY_ANALYSIS.md) ·
 New York City publishes its Local Law 97 pet data twice — as quarterly PDFs and as a machine-readable
 Open Data file. **They disagree.** The quarter of January–March 2024 appears in the City's own PDF,
 reporting 17 households with a pet and **14 that chose to forgo shelter** (as recorded on the pet
-questionnaire). That quarter is **not in the Open Data file at all**, and the file additionally
-contains duplicated rows.
+questionnaire). The Open Data file has a row labeled for that
+quarter, but **the report's figures are not in it, or in any other row**. That row shows fewer than 5 households with a pet
+and 0 forgoing shelter. Some rows in the file also repeat the same figures. The record does not show why.
 
-The published file reports 29 households forgoing shelter in its quarterly rows (October 2022 on; a separate row for 2022 reports 26 more). Reconciled against the
-two quarters verified missing, the floor is **43**. See [Finding 4](docs/findings/FINDING_04_data_integrity.md),
+The published file reports 29 households forgoing shelter in its quarterly rows (October 2022 on; a separate row for 2022 reports 26 more). Using the PDF
+figures for the quarters checked, the count is **43**. See [Finding 4](docs/findings/FINDING_04_data_integrity.md),
 reproducible with `python scripts/reconcile_ll97.py` after downloading the Open Data extract (see the
 script's usage notes).
 
@@ -141,7 +168,7 @@ script's usage notes).
 2. **The borough field is not where survivors live.** The City's PDFs state that borough of entry is
    *"based on the intake center location."* Do not map it as client geography. This project does not
    publish a borough map of this dataset.
-3. **Every total here is a floor.** On December 26, 2026, the City's file had fifteen quarterly rows.
+3. **These totals are not final.** They count only the people the City recorded, and they could change. On December 26, 2026, the City's file had fifteen quarterly rows.
    Twelve have been checked against a PDF. The three newest have not been checked yet.
 
 ## Privacy & Safety First
@@ -156,14 +183,14 @@ Survivor safety comes before analytical convenience. Every design decision follo
   - **C — Time:** no exact times; dates are reduced to the year. Exception: the citywide pets-in-shelter report is shown by quarter, as the City publishes it.
   - **D — Funding:** contract amounts are published as totals by agency, vendor, category, and year — they are public accountability data.
   - **E — Shelter details:** nothing that could help locate a confidential shelter or narrow down which shelters accept pets. Shelter-related facilities are shown by borough only; contract titles are never published.
-  - **F — Small counts:** any count below 5 is hidden ("suppressed"). A hidden cell means the true count is between 1 and 4. A few more cells are hidden on purpose ("secondary suppression") so the small ones cannot be worked out by subtraction. The approved files in `processed/` follow the same rule. *Correction, December 2026:* earlier versions of one table (`processed/equity_nyc_clean_base.csv`, indicators from a City report) showed 810 counts from 1 to 4 because a check missed some labels. The current file hides them; the earlier versions are still in this repository's history. None of them is about domestic violence, and none names a person.
+  - **F — Small counts:** any count below 5 is hidden ("suppressed"). A hidden cell means the true count is between 1 and 4. A few more cells are hidden on purpose ("secondary suppression") to make the small ones harder to work out by subtraction. The approved files in `processed/` follow the same rule. *Correction, December 2026:* earlier versions of one table (`processed/equity_nyc_clean_base.csv`, indicators from a City report) showed 810 counts from 1 to 4 because a check missed some labels. The current file hides them; the earlier versions are still in this repository's history. None of them is about domestic violence, and none names a person.
   - **G — Demographics:** age, sex, and race are published by borough only.
   - Full rules, reasons, and per-dataset decisions: [`docs/SANITIZATION_RULES.md`](docs/SANITIZATION_RULES.md).
-- **Main risk:** every input is already public. The danger is *aggregation*: joining harmless public records until they point to one survivor. Risk types and what we do about each: [`docs/AGGREGATION_RISK.md`](docs/AGGREGATION_RISK.md).
+- **Main risk:** every input is already public. The danger is *aggregation*: joining public records that look harmless until they point to one survivor. Risk types and what we do about each: [`docs/AGGREGATION_RISK.md`](docs/AGGREGATION_RISK.md).
 - **Standards and ethics:** which laws and standards apply directly and which are adopted voluntarily, and our ethical commitments: [`docs/STANDARDS_AND_ETHICS.md`](docs/STANDARDS_AND_ETHICS.md). This is not legal advice.
 - **Responsible disclosure:** if a public record could expose a survivor or a confidential shelter, it is reported privately to the publisher and never published, not even after it is fixed ([`docs/RESPONSIBLE_DISCLOSURE.md`](docs/RESPONSIBLE_DISCLOSURE.md), with blank templates).
 - **Threat model and cost of friction:** how public data could be misused, with each risk labeled by a standard security ID and by its risk to survivors ([`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)); and how obstacles on public help websites add up to harm, measured with passive, one-visit-per-page checks whose per-site results are never published ([`docs/COST_OF_FRICTION.md`](docs/COST_OF_FRICTION.md)).
-- **A cost this project states openly:** suppressing counts under 5 protects individuals and, in a dataset this small, also hides much of it. The method that makes publication safe is the same method that makes the population statistically invisible. See [`docs/DATA_ARCHITECTURE.md`](docs/DATA_ARCHITECTURE.md) §2.1.
+- **A cost this project states openly:** suppressing counts under 5 lowers the risk to individuals and, in a dataset this small, also hides much of it. The method that makes publication safer is the same method that makes the population statistically invisible. See [`docs/DATA_ARCHITECTURE.md`](docs/DATA_ARCHITECTURE.md) §2.1.
 - **Audit:** a line-by-line privacy and security audit is in [`docs/audit/AUDIT_REPORT.md`](docs/audit/AUDIT_REPORT.md), with open items the owner still has to resolve.
 
 ## What's in This Repository
@@ -203,7 +230,7 @@ Survivor safety comes before analytical convenience. Every design decision follo
 
 ## Pipeline
 1. **Collect (local only):** public datasets are downloaded into `raw/`. `fetch_raw_opendata.py` does this for the NYC Open Data sources and `fetch_web_sources.py` for the web sources W24–W26 in `docs/SOURCES.md`. Some raw files used by the sanitizer were downloaded by hand; their sources are being added to `docs/SOURCES.md`.
-2. **Sanitize:** `process_data.py` applies rules A–G, groups data into non-identifying areas, and hides counts under 5. Before writing any file it stops if it finds a forbidden column (such as an address, coordinate, record number, or contact field), a date with a time of day, demographics below borough level, or a visible count under 5. This is done in code, not by an AI model, so it can be repeated and checked.
+2. **Sanitize:** `process_data.py` applies rules A–G, groups data into larger areas to lower the risk of identifying anyone, and hides counts under 5. Before writing any file it stops if it finds a forbidden column (such as an address, coordinate, record number, or contact field), a date with a time of day, demographics below borough level, or a visible count under 5. This is done in code, not by an AI model, so it can be repeated and checked.
 3. **Review:** a person reads the outputs before they are committed, including a bilingual (English/Spanish) review of text fields.
 4. **Analyze:** a [public dashboard](docs/dashboard/index.html), built by `scripts/build_dashboard.py` from the published tables only, and a local, offline AI model (Ollama). Raw data is never sent to cloud AI services; cloud AI (Claude) works only with the files in this repository.
 
@@ -287,7 +314,7 @@ Certifications: CompTIA CySA+ · Splunk Core · GIAC GFACT.
 ## Español
 
 > **En memoria y con respeto.**
-> Este trabajo existe porque hay personas que han sido lastimadas o asesinadas por alguien cercano, y porque familias, niñas, niños y los animales que amaban han perdido su seguridad, su hogar y su compañía. Las recordamos. No vamos a convertir sus vidas en casos de estudio. Este proyecto usa solamente conteos públicos, agrupados de modo que no se pueda identificar a ninguna persona ni hogar.
+> Este trabajo existe porque hay personas que han sido lastimadas o asesinadas por alguien cercano, y porque familias, niñas, niños y los animales que amaban han perdido su seguridad, su hogar y su compañía. Las recordamos. No vamos a convertir sus vidas en casos de estudio. Este proyecto usa solamente conteos públicos, agrupados para reducir el riesgo de que se pueda identificar a alguien.
 >
 > Escribimos para las personas sobrevivientes, para las defensoras y los defensores que las acompañan, y para quienes pueden cambiar los sistemas que las rodean. Su dolor, su valentía y sus propias palabras les pertenecen.
 >
@@ -323,7 +350,33 @@ La Ciudad de Nueva York comparte mucha información pública sobre la ayuda para
 - ¿Quién puede usarla: familias, personas adultas solas, niñas y niños?
 - ¿A dónde va el dinero público?
 
-Solo contamos. Nunca mostramos quién es nadie ni dónde vive. No adivinamos por qué las cosas son como son; mostramos lo que dicen los registros públicos.
+Solo contamos. No publicamos el nombre ni la dirección de la casa de nadie. No adivinamos por qué las cosas son como son; mostramos lo que dicen los registros públicos.
+
+### Resumen de la investigación
+*Para quienes revisan, contratan o colaboran y quieren la versión corta.*
+
+**Pregunta.** ¿Los datos descargables de la Ciudad sobre solicitantes de albergue con mascotas coinciden con los informes que la Ciudad publica sobre las mismas personas y fechas?
+
+**Respuesta.** No en tres trimestres seguidos. El [Hallazgo 4](docs/findings/FINDING_04_data_integrity.md) (en inglés) muestra cada fila.
+
+| Hallazgo verificado | Detalle |
+|---|---|
+| **Tres diferencias, todas en el año fiscal 2024** | `2024 Qtr 2`, `Qtr 3` y `Qtr 4` (octubre de 2023 a junio de 2024) no coinciden con los informes en PDF de la Ciudad. Nueve de los doce trimestres revisados no tienen ninguna cifra en conflicto. |
+| **De 29 a 43** | Las filas trimestrales del archivo suman 29 hogares que decidieron renunciar al albergue. Con las cifras de los PDF para los trimestres revisados, son 43. Toda la diferencia está en un trimestre, de enero a marzo de 2024: el archivo muestra 0 y el informe muestra 14. |
+| **Las filas existen; las cifras de los informes no aparecen en ellas** | El archivo tiene una fila para cada uno de estos trimestres. Para `Qtr 2` y `Qtr 3`, los conteos de solicitantes y de mascotas del PDF no aparecen en ninguna fila del archivo. |
+| **Algunas filas repiten las mismas cifras** | Dos pares de filas coinciden en todos los campos; en uno de ellos solo cambia el total de solicitantes. El registro no muestra por qué. |
+
+**Método.** Comparé dos publicaciones oficiales de la Ciudad con los mismos datos, fila por fila, en tres campos. Las cifras de los PDF se escribieron a mano. Un [programa en Python](scripts/reconcile_ll97.py) repite la comparación y los totales, y unas [pruebas](tests/test_reconcile_ll97.py) revisan sus cálculos. Le envié a la Ciudad una solicitud de corrección el 26 de diciembre de 2026.
+
+**Lo que hice yo.** Definí las preguntas, las reglas de privacidad y lo que se publica. Procesé los datos originales en mi propia computadora, abrí a mano un informe de la Ciudad al que las herramientas automáticas no podían entrar, y revisé los resultados.
+
+**Lo que hizo la inteligencia artificial.** Claude escribió y cambió gran parte del código, las pruebas y los textos, y ayudó con la investigación y las auditorías. Google Gemini redactó versiones iniciales. Un modelo local explica las tablas, pero no produce cifras ([más detalles](#uso-de-inteligencia-artificial)).
+
+**Límites.**
+- La comparación muestra que dos publicaciones no coinciden. No muestra cuál es la correcta ni por qué. Solo la Ciudad puede decirlo.
+- Tres trimestres más recientes todavía no se han comparado con un informe.
+- Estos conteos incluyen a personas que solicitaron albergue para personas sin hogar y dijeron tener una mascota. No miden a todas las personas afectadas ni incluyen los albergues de la Ciudad para sobrevivientes de violencia doméstica.
+- Las medidas de privacidad reducen el riesgo de identificar a alguien. No pueden eliminarlo.
 
 ### Hallazgos
 
@@ -332,7 +385,7 @@ Solo contamos. Nunca mostramos quién es nadie ni dónde vive. No adivinamos por
 | [1](docs/findings/FINDING_01_statutory_scope.md) | La ley municipal que exige informar sobre mascotas en albergues abarca únicamente los albergues para personas sin hogar. No abarca los albergues para sobrevivientes de violencia doméstica. | Texto legal, Código Administrativo de NYC §§ 21-301, 21-327 |
 | [2](docs/findings/FINDING_02_federal_funding.md) | Desde 2018 existe un programa federal de subvenciones dedicado específicamente a albergues para sobrevivientes con mascotas. Las ciudades pueden solicitar sus subvenciones. Una organización sin fines de lucro de Nueva York ya recibió una de ellas. | 34 U.S.C. § 20127; convocatorias y registros de adjudicación de la OVC |
 | [3](docs/findings/FINDING_03_contract_record.md) | La Ciudad detalla trabajo relacionado con animales en los títulos de unos 80 contratos, y ninguno de los contados es de servicios sociales ([cómo se contaron](docs/findings/FINDING_03_contract_record.md), en inglés). | Registro de contratos del City Record, 53,447 filas |
-| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF que la propia Ciudad publica. Faltan dos trimestres.** | Once informes trimestrales del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron doce trimestres |
+| [4](docs/findings/FINDING_04_data_integrity.md) | **El archivo de datos abiertos de la Ciudad no coincide con los informes en PDF de la propia Ciudad en tres trimestres. En dos de ellos, las cifras del informe no aparecen en ninguna fila del archivo.** | Once informes en PDF del DHS frente a NYC Open Data `5nux-zfmw`; se verificaron doce trimestres |
 | [6](docs/findings/FINDING_06_textual_reading.md) | La ley no registra ninguna acción de la Ciudad, no tiene ninguna opción para que la mascota permanezca con su familia, y nunca pregunta por qué ocurrió la separación. | Ley Local 97 de 2021, texto promulgado |
 | [7](docs/findings/FINDING_07_dv_vs_animal_reports.md) | De 2020 a 2023, los condados con más informes de incidentes domésticos también tendían a tener más denuncias de maltrato animal al 311, sobre todo por el tamaño de cada condado. El Bronx tiene la razón más baja entre denuncias de maltrato animal e informes de incidentes domésticos. Los datos muestran la diferencia, no su causa. | Datos de ENDGBV y tablas del 311 y de la policía (NYPD) publicadas aquí; `scripts/compare_dv_pet.py` |
 
@@ -341,11 +394,13 @@ Solo contamos. Nunca mostramos quién es nadie ni dónde vive. No adivinamos por
 La Ciudad de Nueva York publica los datos de la Ley Local 97 sobre mascotas de dos maneras: como
 informes trimestrales en PDF y como un archivo de datos abiertos. **No coinciden.** El trimestre de
 enero a marzo de 2024 aparece en el PDF de la propia Ciudad, con 17 hogares con mascota y **14 que
-decidieron renunciar al albergue** (según lo registrado en el cuestionario sobre mascotas). Ese trimestre **no está en el
-archivo de datos abiertos**, que además contiene filas duplicadas.
+decidieron renunciar al albergue** (según lo registrado en el cuestionario sobre mascotas). El archivo de datos abiertos
+tiene una fila para ese trimestre, pero **las cifras del informe no están en ella ni en ninguna otra fila**. Esa fila muestra
+menos de 5 hogares con mascota y 0 que renunciaron al albergue. Algunas filas del archivo también repiten las mismas
+cifras. El registro no muestra por qué.
 
-El archivo publicado reporta 29 hogares que renunciaron al albergue en sus filas trimestrales (desde octubre de 2022; una fila aparte de 2022 reporta 26 más). Al reconciliarlo con los dos
-trimestres que se verificaron como faltantes, el mínimo es **43**.
+El archivo publicado reporta 29 hogares que renunciaron al albergue en sus filas trimestrales (desde octubre de 2022; una fila aparte de 2022 reporta 26 más). Con las cifras de los PDF para los
+trimestres revisados, el total es **43**.
 
 ### Tres advertencias para quien reutilice estos datos
 
@@ -356,7 +411,7 @@ trimestres que se verificaron como faltantes, el mínimo es **43**.
    la Ciudad señalan que el condado de entrada *"se basa en la ubicación del centro de admisión"*. No
    debe usarse como geografía de las personas atendidas. Este proyecto no publica ningún mapa por
    condado de este conjunto de datos.
-3. **Todas las cifras aquí son mínimos.** El 26 de diciembre de 2026, el archivo de la Ciudad tenía
+3. **Estos totales no son definitivos.** Cuentan solo a las personas que la Ciudad registró, y podrían cambiar. El 26 de diciembre de 2026, el archivo de la Ciudad tenía
    quince filas trimestrales. Doce se verificaron contra un PDF. Las tres más recientes
    todavía no se han verificado.
 
@@ -370,17 +425,17 @@ La seguridad de las personas sobrevivientes está por encima de la comodidad ana
 - Se eliminan nombres, números de teléfono, correos electrónicos y números de registro. (Las líneas de ayuda públicas de las organizaciones se mantienen a propósito).
 - No se publican direcciones, coordenadas, la hora exacta de los reportes ni ninguna información que
   pueda ayudar a ubicar un albergue (refugio) confidencial. Las fechas se reducen al año, excepto en el informe municipal de mascotas en albergues, que se muestra por trimestre. Los contratos se publican solo como totales (por dependencia, proveedor, categoría y año), sin títulos.
-- Las cifras menores de 5 se ocultan, y se ocultan algunas más a propósito para que no se puedan calcular por resta. Esto también se aplica a los archivos aprobados en `processed/`. Los datos de edad, sexo y raza se publican solo por condado. Los códigos postales que corresponden a un solo edificio se agrupan como "Otro".
+- Las cifras menores de 5 se ocultan, y se ocultan algunas más a propósito para que sea más difícil calcularlas por resta. Esto también se aplica a los archivos aprobados en `processed/`. Los datos de edad, sexo y raza se publican solo por condado. Los códigos postales que corresponden a un solo edificio se agrupan como "Otro".
 - *Corrección, diciembre de 2026:* versiones anteriores de una tabla (`processed/equity_nyc_clean_base.csv`, con indicadores de un informe de la Ciudad) mostraban 810 cifras de 1 a 4 porque una revisión no detectó algunas etiquetas. El archivo actual las oculta; las versiones anteriores siguen en el historial de este repositorio. Ninguna trata de violencia doméstica ni nombra a una persona.
 - Las reglas de protección de datos (reglas A–G) se aplican con código a los archivos de `processed/public/`,
   no con inteligencia artificial. Los archivos aprobados en `processed/` también se revisan con código.
 - Un archivo solo se publica después de una revisión de privacidad y si aparece por nombre en `.gitignore`.
-- **Riesgo principal:** todos los datos ya son públicos. El peligro es combinar datos inofensivos hasta señalar a una persona o un lugar. Más detalles (en inglés): `docs/AGGREGATION_RISK.md`.
+- **Riesgo principal:** todos los datos ya son públicos. El peligro es combinar datos que parecen inofensivos hasta señalar a una persona o un lugar. Más detalles (en inglés): `docs/AGGREGATION_RISK.md`.
 - **Divulgación responsable:** si un registro público puede revelar a una persona sobreviviente o un albergue confidencial, se avisa en privado a quien lo publicó y nunca se publica, ni siquiera después de corregirse. Más detalles: [`docs/RESPONSIBLE_DISCLOSURE.md`](docs/RESPONSIBLE_DISCLOSURE.md) (incluye un resumen en español y plantillas en español).
 - **Modelo de amenazas y costo de la fricción:** cómo podrían usarse mal los datos públicos y cómo los obstáculos en los sitios web de ayuda se suman hasta causar daño. La herramienta de este proyecto visita cada página pública una sola vez y nunca publica resultados por sitio. Más detalles (en inglés): [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) y [`docs/COST_OF_FRICTION.md`](docs/COST_OF_FRICTION.md) (este último incluye un resumen en español).
 - **Flujo de trabajo de crisis con mascotas:** ejemplo desidentificado, por funciones, de cómo una persona defensora y una persona sobreviviente pueden actuar en las primeras 48 horas; no es asesoría legal. Más detalles: [`docs/PET_CRISIS_WORKFLOW.md`](docs/PET_CRISIS_WORKFLOW.md) (incluye un resumen en español).
-- **Un costo que este proyecto reconoce abiertamente:** ocultar las cifras menores de 5 protege a las
-  personas y, en un conjunto de datos tan pequeño, también oculta buena parte de él. El mismo método que hace segura la publicación es el que
+- **Un costo que este proyecto reconoce abiertamente:** ocultar las cifras menores de 5 reduce el riesgo para las
+  personas y, en un conjunto de datos tan pequeño, también oculta buena parte de él. El mismo método que hace más segura la publicación es el que
   vuelve estadísticamente invisible a esta población.
 
 ### Límites de este trabajo
