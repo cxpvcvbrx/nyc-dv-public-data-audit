@@ -91,7 +91,7 @@ caused it.
 ### 2.5 Nothing follows anyone out the door
 
 For the **household**: the statute records days foregone. It does not record what happened
-afterward. The 29 households in the published data who declined shelter are counted at the moment
+afterward. The 29 households in the published quarterly rows who declined shelter (43 when reconciled, Finding 4 §3) are counted at the moment
 of declining and never again.
 
 For the **animal**: placement is recorded at intake. Subparagraph (e) asks whether the household
@@ -158,7 +158,7 @@ shows — no plan, no target, no response, no review.
 
 Reading the published series through the text:
 
-- **126 households** reported a pet at intake (reconciled floor, Finding 4 §3).
+- **126 households** reported a pet at intake (reconciled count, Finding 4 §3).
 - **106 of them — 84% —** said they would have entered *with* the animal had it been permitted.
 - **43 households** chose to forego shelter (the data does not record why).
 - **0 animals** are recorded as surrendered to an animal shelter in any quarterly report; the single
@@ -188,9 +188,9 @@ Every one of those figures is the City's own, produced by an instrument the Coun
 > error is recorded rather than silently fixed, per the project's claims standard.
 >
 > **The counts above are also higher than this document originally carried** (114 / 96 / 29). They
-> are not revised estimates. Finding 4 establishes that the City's machine-readable file is missing two
-> quarters that appear in the City's own PDFs, and the figures here now include them (126 / 106 / 43,
-> Finding 4 §3). They remain **floors**: two quarterly rows cannot yet be checked (no PDF located;
+> are not revised estimates. Finding 4 shows that for two quarters, the figures in the City's own PDFs
+> do not appear in its machine-readable file, although rows for those quarters exist. The figures here use the PDFs (126 / 106 / 43,
+> Finding 4 §3). They are **not final**: some quarterly rows have not been checked against a report (Finding 4 §4.3;
 > *updated 2026-11-03 from four, after the hand verification recorded in Finding 4 §5*).
 
 ---

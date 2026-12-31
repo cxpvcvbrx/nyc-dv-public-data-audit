@@ -53,14 +53,14 @@ this project can no longer answer.
 Small-cell suppression is a real protection and it is also, here, in direct tension with the
 research question.
 
-Households entering DV-adjacent shelter with pets number **2 to 17 per quarter**. That is precisely
-the magnitude k=5 exists to erase. The method protects the population by making the population
+Homeless-shelter applicants with a pet number from **under 5 to 34 per quarter** ([Finding 4](findings/FINDING_04_data_integrity.md) §2), and
+many cells are under 5. The method lowers the risk to these households by making the population
 statistically invisible — and the invisibility is itself the finding the project is trying to
 document.
 
 This is not a flaw to fix. It is a property to state. Two consequences follow:
 
-- **Never infer from a suppressed cell.** A blank means 1–4, and writing "few" or "almost none" is
+- **Never infer from a suppressed cell.** A blank marked "under 5" means 1–4, a blank marked "secondary" means 5 or more, and writing "few" or "almost none" is
   reconstruction by other means.
 - **The argument cannot rest on the counts.** It rests on the *structural* facts — a statute whose
   scope stops at an agency line, a contract record with no line item, a charter-mandated report with
@@ -71,9 +71,11 @@ the reverse.
 
 ### 2.2 What rung 4 costs specifically
 
-Reducing to year erases the most striking thing in the pets-in-shelter data: **Q1 2026 shows an
-average of 55.33 days foregone, against 7–12.5 in surrounding quarters.** At annual grain that
-disappears into a mean. A winter signal — if that's what it is — is invisible.
+Reducing to year would erase differences between quarters in the pets-in-shelter data. Any seasonal pattern would
+disappear into a yearly total.
+
+*Correction, 2026-12-31: an earlier version quoted an average for one quarter and suggested a winter pattern. The
+average described fewer than 5 households, which rule F hides, and `2026 Qtr 1` is July–September 2025, not winter.*
 
 The LL97 source is published quarterly and is already aggregate, so quarterly grain is available
 without breaching rule C. **Don't annualize it.** Rule C exists to destroy daily-life patterns, and

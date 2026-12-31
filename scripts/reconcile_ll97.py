@@ -3,10 +3,9 @@
 reconcile_ll97.py — Reconcile the NYC Open Data Local Law 97 pets-in-shelter extract
 against the figures printed in the City's own quarterly PDF reports.
 
-Reproduces the PDF-to-extract matching, the duplicate rows, the fiscal-quarter labels and the
-reconciled floor totals in docs/findings/FINDING_04_data_integrity.md. It does not recompute the
-total-applicants line or apply corrections to rows that match under the wrong label (those are
-flagged MISLABELED for a person to check).
+Reproduces the PDF-to-extract matching, the rows with repeated figures, the fiscal-quarter labels and
+the reconciled totals in docs/findings/FINDING_04_data_integrity.md. It keeps two questions apart:
+does the extract have a ROW labeled for a quarter, and do the PDF's FIGURES appear in any row?
 
 WHY THIS EXISTS
     The City publishes this data twice: as quarterly PDF reports and as a
@@ -16,6 +15,7 @@ WHY THIS EXISTS
 
 WHAT IT DOES NOT DO
     It does not decide which publication is correct. That is DHS's to state.
+    It does not explain why figures differ or repeat. The two sources do not show that.
     It writes no data file. It prints a report in which every count from 1 to 4 is shown as "<5"
     (rule F), so its output can be shared. The City extract it reads is row-level City data that
     includes small counts, so it is kept in raw/ (local only, never committed).
@@ -85,15 +85,15 @@ PDF_REPORTS = {
                     forego=2, days=12.50, would=8),
 }
 
-# Rows present in the extract for which no published PDF was located at the URL pattern the
-# other reports in the series use (HTTP 404 when checked; date of the check to be recorded in
-# FINDING_04 section 9). These rows cannot be checked against a PDF.
+# Rows with no PDF at the URL pattern the other reports use (HTTP 404 when checked). The FY26 Q1
+# report was later found on another City site and checked by hand (FINDING_04 section 4.3); its
+# figures have not been added to PDF_REPORTS, so this script does not check that row.
 NO_PDF_LOCATED = ("2026 Qtr 1", "2026 Qtr 2")
 
 # The combined first report covers three periods at once (its own footnote explains why)
 # and is a three-column table. Its body figures were read by automated extraction, which
 # is less reliable on multi-column layouts, so the rows below are NOT used for
-# reconciliation and are flagged for hand-verification instead. See FINDING_04 section 5.
+# reconciliation here. They were verified by hand on 2026-10-08. See FINDING_04 section 5.
 NEEDS_HAND_VERIFICATION = ("2022 ANNUAL", "2023 Qtr 2", "2023 Qtr 3")
 
 COL_APPLICANTS = "Total Applicants"
@@ -169,18 +169,20 @@ def match_pdfs(q: pd.DataFrame) -> list[dict]:
             "applicants": p["applicants"],
             "had_pet": show(p["had_pet"]),
             "forego": show(p["forego"]),
+            "row_with_this_label": bool((q["label"] == expected_label(name)).any()),
             "matching_rows": rows,
-            "status": ("MISSING" if len(hits) == 0
-                       else "DUPLICATED" if len(hits) > 1
+            "status": ("FIGURES_NOT_FOUND" if len(hits) == 0
+                       else "FIGURES_IN_SEVERAL_ROWS" if len(hits) > 1
                        else "matched" if rows[0] == expected_label(name)
-                       else "MISLABELED"),
+                       else "FIGURES_UNDER_ANOTHER_LABEL"),
         })
     return out
 
 
-def find_duplicates(q: pd.DataFrame) -> list[dict]:
-    """Rows identical on every data field. Applicant count is compared separately
-    because a pair differing only there is still a copy."""
+def find_repeated_rows(q: pd.DataFrame) -> list[dict]:
+    """Rows whose figures are identical on every data field. Applicant count is compared
+    separately, so a pair differing only there is still listed. This reports that figures
+    repeat; it does not show why."""
     ignore = {COL_YEAR, COL_QTR, "label"}
     data_cols = [c for c in q.columns if c not in ignore and c != COL_APPLICANTS]
     groups: dict[tuple, list[tuple[str, int]]] = {}
@@ -199,50 +201,43 @@ def expected_label(report_name: str) -> str:
     return f"20{fy.removeprefix('FY')} Qtr {qn.removeprefix('Q')}"
 
 
-def corrected_totals(q: pd.DataFrame, missing: list[dict]) -> dict:
-    """Published totals, and the floor after reconciling quarters verified missing.
+def reconciled_totals(q: pd.DataFrame) -> dict:
+    """Published totals, and the totals after using the PDF's figures where a PDF was checked.
 
-    A missing quarter is not simply added. Its slot in the extract is already
-    occupied by a row — a copy of some other quarter — and that impostor's values are
-    in the published totals. So for each missing quarter we SUBTRACT whatever sits at
-    its label and ADD the figures the City's own PDF prints. Adding without
-    subtracting double-counts the displaced copy.
+    For each PDF, the extract row labeled for that quarter is REPLACED, not added to: its values
+    come out and the PDF's go in, so no quarter is counted twice. A blank PDF cell is not
+    zero, so the extract's value is kept there.
 
-    'Floor', not 'correction': quarters without a retrieved PDF are unchecked, and
-    the duplicate pairs mean at least one more row carries data from elsewhere.
+    "Reconciled", not "corrected" or "floor": this does not show which publication is right, and
+    rows not yet checked could move a total up or down.
     """
-    pub = {
-        "had_pet": int(q[COL_HAD_PET].sum()),
-        "forego": int(q[COL_FOREGO].sum()),
-        "would": int(q[COL_WOULD].sum()),
-    }
-    add = {"had_pet": 0, "forego": 0, "would": 0}
-    removed = {"had_pet": 0, "forego": 0, "would": 0}
-    displaced: list[dict] = []
+    fields = {"had_pet": COL_HAD_PET, "forego": COL_FOREGO, "would": COL_WOULD,
+              "applicants": COL_APPLICANTS}
+    published = {k: int(q[c].sum()) for k, c in fields.items()}
+    change = dict.fromkeys(fields, 0)
+    differing: list[dict] = []
+    no_row: list[str] = []
 
-    for m in missing:
-        p = PDF_REPORTS[m["report"]]
-        add["had_pet"] += p["had_pet"] or 0
-        add["forego"] += p["forego"] or 0
-        add["would"] += p["would"] or 0
-
-        slot = expected_label(m["report"])
-        impostor = q[q["label"] == slot]
-        if len(impostor) == 1:
-            r = impostor.iloc[0]
-            vals = {"had_pet": as_int(r[COL_HAD_PET]),
-                    "forego": as_int(r[COL_FOREGO]),
-                    "would": as_int(r[COL_WOULD])}
-            for k in removed:
-                removed[k] += vals[k]
-            displaced.append({"report": m["report"], "slot": slot, "values": vals})
+    for name, p in PDF_REPORTS.items():
+        label = expected_label(name)
+        rows = q[q["label"] == label]
+        if len(rows) != 1:
+            no_row.append(name)
+            continue
+        row = {k: as_int(rows.iloc[0][c]) for k, c in fields.items()}
+        diffs = {k: p[k] - row[k] for k in fields if p[k] is not None and p[k] != row[k]}
+        for k, d in diffs.items():
+            change[k] += d
+        if diffs:
+            differing.append({"report": name, "row": label,
+                              "fields": {k: {"extract": show(row[k]), "pdf": show(p[k])} for k in diffs}})
 
     return {
-        "published": pub,
-        "floor": {k: pub[k] - removed[k] + add[k] for k in pub},
-        "added_from_missing_quarters": add,
-        "removed_displaced_copies": removed,
-        "displaced_rows": [{**d, "values": {k: show(v) for k, v in d["values"].items()}} for d in displaced],
+        "published": published,
+        "reconciled": {k: published[k] + change[k] for k in fields},
+        "change": change,
+        "rows_that_differ": differing,
+        "reports_without_one_labeled_row": no_row,
     }
 
 
@@ -256,9 +251,8 @@ def main() -> int:
 
     q = quarterly_rows(load_extract(args.csv))
     matches = match_pdfs(q)
-    dupes = find_duplicates(q)
-    missing = [m for m in matches if m["status"] == "MISSING"]
-    totals = corrected_totals(q, missing)
+    repeated = find_repeated_rows(q)
+    totals = reconciled_totals(q)
 
     calendar = []
     for _, r in q.iterrows():
@@ -275,7 +269,7 @@ def main() -> int:
             "source_note": SOURCE_NOTE,
             "extract": str(args.csv),
             "pdf_matches": matches,
-            "duplicate_groups": dupes,
+            "repeated_rows": repeated,
             "totals": totals,
             "fiscal_calendar": calendar,
             "quarters_checked": len(PDF_REPORTS),
@@ -292,23 +286,26 @@ def main() -> int:
     print(f"quarterly rows in extract: {len(q)}   quarters checked against a PDF: {len(PDF_REPORTS)}")
 
     print("\n" + "-" * w)
-    print("1. DOES EACH PDF APPEAR IN THE EXTRACT?")
+    print("1. DO EACH PDF'S FIGURES APPEAR IN THE EXTRACT?")
     print("-" * w)
     for m in matches:
-        where = ", ".join(m["matching_rows"]) if m["matching_rows"] else "*** NO ROW MATCHES ***"
-        flag = {"MISSING": "  <-- MISSING", "DUPLICATED": "  <-- APPEARS TWICE",
-                "MISLABELED": f"  <-- UNDER ANOTHER LABEL (expected {expected_label(m['report'])})"}.get(m["status"], "")
+        where = ", ".join(m["matching_rows"]) if m["matching_rows"] else "none has these figures"
+        label = expected_label(m["report"])
+        flag = {"FIGURES_NOT_FOUND": (f"  <-- row '{label}' exists, with other figures" if m["row_with_this_label"]
+                                      else f"  <-- and no row is labeled '{label}'"),
+                "FIGURES_IN_SEVERAL_ROWS": "  <-- same figures in more than one row",
+                "FIGURES_UNDER_ANOTHER_LABEL": f"  <-- UNDER ANOTHER LABEL (expected {label})"}.get(m["status"], "")
         print(f"  {m['report']}  {m['period_on_pdf']}")
         print(f"     applicants={m['applicants']:>6}  had_pet={m['had_pet']:>3}  "
               f"forego={m['forego']:>4}")
         print(f"     extract row: {where}{flag}")
 
     print("\n" + "-" * w)
-    print("2. DUPLICATED ROWS WITHIN THE EXTRACT")
+    print("2. ROWS WITH REPEATED FIGURES (the extract does not show why)")
     print("-" * w)
-    if not dupes:
+    if not repeated:
         print("  none")
-    for g in dupes:
+    for g in repeated:
         note = " (differ only in Total Applicants)" if g["identical_except_applicants"] else ""
         print(f"  identical on every data field{note}:")
         for r in g["rows"]:
@@ -317,23 +314,22 @@ def main() -> int:
     print("\n" + "-" * w)
     print("3. EFFECT ON THE HEADLINE NUMBERS")
     print("-" * w)
-    pub, floor = totals["published"], totals["floor"]
-    print(f"  {'measure':<38} {'published':>10} {'floor':>10} {'change':>10}")
+    pub, rec = totals["published"], totals["reconciled"]
+    print(f"  {'measure':<38} {'published':>10} {'reconciled':>10} {'change':>10}")
     for key, name in (("had_pet", "households reporting a pet"),
                       ("forego", "CHOSE TO FOREGO SHELTER"),
-                      ("would", "would have entered with pet")):
-        delta = floor[key] - pub[key]
-        change = f"{delta:+d}"
-        print(f"  {name:<38} {show(pub[key]):>10} {show(floor[key]):>10} {change:>10}")
-    for d in totals["displaced_rows"]:
-        v = d["values"]
-        print(f"\n  Row '{d['slot']}' holds a copy of another quarter, not {d['report']}.")
-        print(f"  Its values (had_pet={v['had_pet'] or 0}, forego={v['forego'] or 0}, "
-              f"would={v['would']}) were removed before adding the PDF's, so the")
-        print(f"  displaced copy is not counted twice.")
-    print("\n  'Floor' means: this reconciles only the quarters verified against a retrieved")
-    print("  PDF. Unchecked quarters may hold more. These are not estimates and they are")
-    print("  not final totals — the true totals are not knowable from this file.")
+                      ("would", "would have entered with pet"),
+                      ("applicants", "total applicants")):
+        change = f"{totals['change'][key]:+d}"
+        print(f"  {name:<38} {show(pub[key]):>10} {show(rec[key]):>10} {change:>10}")
+    for d in totals["rows_that_differ"]:
+        print(f"\n  Row '{d['row']}' differs from the {d['report']} report on: {', '.join(d['fields'])}.")
+    if totals["reports_without_one_labeled_row"]:
+        print(f"\n  Not reconciled (no single row with that label): "
+              f"{', '.join(totals['reports_without_one_labeled_row'])}")
+    print("\n  'Reconciled' means the PDF's figures replace the extract's in the rows checked. Rows")
+    print("  not checked could move a total up or down. These are not final totals, and this does")
+    print("  not show which publication is right.")
 
     print("\n" + "-" * w)
     print("4. WHAT EACH FILE LABEL ACTUALLY COVERS (fiscal, not calendar)")

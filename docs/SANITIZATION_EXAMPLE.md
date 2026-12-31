@@ -140,10 +140,10 @@ against the *combination*, which is the only thing that actually poses the risk.
 
 ### 4.1 The cost, stated plainly
 
-Rule F protects that person. It also deletes most of this dataset. Several quarters of the Local
-Law 97 series report between 2 and 17 households — well under the k=5 threshold in most cells.
+Rule F lowers the risk to that person. It also hides much of this dataset. Several quarters of the Local
+Law 97 series report fewer than 5 households with a pet.
 
-**The same method that makes publication safe makes this population statistically invisible.** This
+**The same method that makes publication safer makes this population statistically invisible.** This
 project does not resolve that tension, because it does not think it can be resolved at this sample
 size. It states it, prominently, everywhere the suppressed data appears, and treats the invisibility
 itself as one of the findings rather than as a footnote. See
@@ -155,16 +155,16 @@ itself as one of the findings rather than as a footnote. See
 
 ```bash
 python scripts/process_data.py          # rebuild every published table from raw/
-python scripts/verify_allowlisted.py    # independently re-check each published file
+python scripts/checks/run_all.py        # re-check the published files
 ```
 
 `process_data.py` **raises and writes nothing** if it finds a forbidden column, a datetime carrying a
-time of day, demographics below borough level, or a visible count under 5. `verify_allowlisted.py`
-runs afterward as a separate check with its own copy of the rules, so a bug in the sanitizer does not
-silently authorize its own output. Each run writes `SANITIZATION_LOG.md` with rows in, rows out, and
+time of day, demographics below borough level, or a visible count under 5. `run_all.py`
+checks the published files again, and the same checks run on every pull request. Some of them import their rules from
+`process_data.py`, so they are a second look, not a fully independent one. Each run writes `SANITIZATION_LOG.md` with rows in, rows out, and
 cells suppressed.
 
-Neither script can be satisfied by a file that was hand-edited into place. That is intentional.
+These checks catch rule violations. They cannot prove how a file was made, and they do not replace a person's review.
 
 ---
 
@@ -189,11 +189,11 @@ rendición de cuentas.
 `suppressed = True`. Esto significa que el valor real está entre 1 y 4.
 
 **Por qué las reglas se escriben contra la *combinación* de datos:** casi todos los campos del
-registro de entrada son inofensivos por separado. El riesgo aparece al unirlos. A quien ya
+registro de entrada parecen inofensivos por separado. El riesgo aparece al unirlos. A quien ya
 conoce a una persona puede bastarle una sola pista más. Por eso las reglas no son una lista de campos
 peligrosos, sino una defensa contra la agregación.
 
-**El costo, dicho con claridad:** ocultar las cifras menores de 5 protege a esa persona y, en un
-conjunto de datos tan pequeño, también borra la mayor parte de él. El mismo método que hace segura la
+**El costo, dicho con claridad:** ocultar las cifras menores de 5 reduce el riesgo para esa persona y, en un
+conjunto de datos tan pequeño, también oculta buena parte de él. El mismo método que hace más segura la
 publicación es el que vuelve estadísticamente invisible a esta población. Este proyecto no resuelve
 esa tensión; la documenta y la trata como uno de sus hallazgos.

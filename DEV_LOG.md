@@ -1,5 +1,20 @@
 # Development Log & Milestone Tracking
 
+## [2026-12-31] - Accuracy review and research summary (branch `claude/accuracy-and-research-summary`)
+* **Why:** the owner reports that a separate review confirmed the three fiscal year 2024 mismatches and the change from 29 to 43, and asked for four corrections.
+* **Missing figures, not missing rows:** the City's file has rows labeled for October–December 2023 and January–March 2024. The figures in the City's PDFs for those quarters appear in no row. Finding 4, Finding 6 and the README (EN/ES) now say so.
+* **No cause claimed:** text that explained the repeated figures as a copied or dropped row is removed from Finding 4 and `scripts/reconcile_ll97.py`. They now state that figures repeat and that the cause is not established.
+* **Privacy wording:** statements that no one can be identified now say the rules lower the risk (README EN/ES, standards, rules, threat model, worked example EN/ES, data architecture). One clause of the owner's opening note changed in each language, at the owner's request.
+* **Research summary (README EN/ES):** verified findings, method, the owner's part, AI's part, and limits.
+* **"Floor" is now "reconciled count":** rows not yet checked could move a total up or down.
+* **Also corrected:** `docs/DATA_ARCHITECTURE.md` §2.2 quoted an average for fewer than 5 households (rule F hides these) and called a July–September quarter winter, and §2.1 gave the wrong quarterly range. `docs/SANITIZATION_EXAMPLE.md` §5 named a script that is not in this repository.
+* **`scripts/reconcile_ll97.py`:** now computes the total-applicants line too. In `--json`, `floor` is now `reconciled`, `duplicate_groups` is now `repeated_rows`, and the status names changed.
+* **Tests:** new `tests/test_reconcile_ll97.py` and `tests/test_public_claims.py`.
+* **Not changed:** no figure or total in Finding 4, no data file, no sanitization rule, no `.gitignore` entry, no dashboard file.
+* **Owner must run locally:** `python scripts/reconcile_ll97.py` on the downloaded extract, to confirm the published totals (29, 114, 96 and 168,660) with the updated script. The cloud session does not have that file.
+* **Open, needs the owner:** `scripts/reconcile_ll97.py` holds some counts under 5, typed from the City's published PDFs. Its output hides them, but the code shows them. Earlier versions of `docs/DATA_ARCHITECTURE.md` stay in the history.
+* Made by Claude (cloud coding session) at the owner's request.
+
 ## [2026-12-26] - FY26 Q1 report checked; what small numbers mean (branch `claude/finding4-fy26q1`)
 * **Finding 4 §4.3:** the owner downloaded the FY26 Q1 report by hand. All 15 printed figures match the file. Twelve of fifteen quarterly rows are now checked; 29 and 43 do not change.
 * **Finding 4 §1.1:** says that these numbers count the people the City recorded, not everyone affected.

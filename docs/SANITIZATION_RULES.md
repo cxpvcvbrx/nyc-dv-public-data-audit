@@ -10,10 +10,10 @@ conflict, the rule wins and the limitation is documented.
 ---
 
 ## 1. Threat model
-All inputs are already public. The main risk is **aggregation**: combining harmless public records in a way that
+All inputs are already public. The main risk is **aggregation**: combining public records that look harmless in a way that
 could help someone find a survivor, a household, or a confidential shelter. The risk types and how each is handled
 are in [`AGGREGATION_RISK.md`](AGGREGATION_RISK.md); which standards apply is in
-[`STANDARDS_AND_ETHICS.md`](STANDARDS_AND_ETHICS.md). Every rule below exists to break those links before data is published.
+[`STANDARDS_AND_ETHICS.md`](STANDARDS_AND_ETHICS.md). Every rule below exists to weaken those links before data is published. None of them guarantees anonymity (§6).
 
 ## 2. Data layers
 | Layer | Location | Public? | Contents |
